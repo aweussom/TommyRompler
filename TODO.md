@@ -8,4 +8,4 @@
 - Interpolation: four-point Hermite now; a windowed sinc at load for unlooped samples (the closed program's sampler does this) would be cleaner.
 - Streaming from disk, if the orchestral banks outgrow RAM.
 - A panel; today the host's generic one.
-- Upright for TommyTiano: Kawai or one of VSCO's, by ear (listening page).
+- Upright for TommyPiano: Kawai or one of VSCO's, by ear (listening page).

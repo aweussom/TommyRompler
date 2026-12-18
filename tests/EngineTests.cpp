@@ -322,3 +322,16 @@ TEST_CASE ("An SFZ plays a MIDI file", "[.file]")
     REQUIRE (w != nullptr);
     CHECK (w->writeFromAudioSampleBuffer (out, 0, out.getNumSamples()));
 }
+
+TEST_CASE ("probe: kits", "[.probe]")
+{
+    const juce::File folder (juce::SystemStats::getEnvironmentVariable ("KITS", {}));
+    for (const auto& d : folder.findChildFiles (juce::File::findDirectories, false))
+    {
+        const auto i = ts::readSfz (d.getChildFile (d.getFileName() + ".sfz").getFullPathName().toStdString());
+        std::string unknown;
+        for (const auto& u : i.unknown)
+            unknown += u + " ";
+        WARN (d.getFileName() << ": " << i.regions.size() << " regions, " << i.errors.size() << " errors, unknown: " << unknown);
+    }
+}

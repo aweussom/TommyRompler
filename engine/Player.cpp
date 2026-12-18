@@ -115,12 +115,15 @@ void Player::start (const Loaded& l, int key, int velocity, double gain)
         for (auto& v : voices_)
             if (v.stage != Stage::Done && v.region != nullptr && v.region->r.offBy == r.group && !v.released)
             {
-                v.released = true;
-                v.envMul = r.offMode == OffMode::Normal ? v.envMul : std::pow (0.001, 1.0 / std::max (1.0, v.region->r.offTime * rate_));
+                // the voice shut off says how: its own release, or its off_time
                 if (v.region->r.offMode == OffMode::Normal)
                     release (v);
                 else
+                {
+                    v.released = true;
                     v.stage = Stage::Release;
+                    v.envMul = std::pow (0.001, 1.0 / std::max (1.0, v.region->r.offTime * rate_));
+                }
             }
 
     Voice& v = freeVoice();

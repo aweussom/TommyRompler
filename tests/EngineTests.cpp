@@ -310,6 +310,8 @@ void send (ts::Channel& c, std::initializer_list<int> bytes)
     std::vector<uint8_t> m;
     for (const int b : bytes)
         m.push_back (uint8_t (b));
+    while (c.pending()) // as offline: what is wanted is read before the next event
+        c.load();
     c.midi (m.data(), m.size());
     while (c.pending())
         c.load();
@@ -431,4 +433,17 @@ TEST_CASE ("A sample path is tidied: doubled slashes, . and .. go", "[sfz]")
     const auto i = ts::parseSfz ("<control> default_path=..\\kits\\ <region> sample=./a/../b.wav", "D:/x/y/");
     REQUIRE (i.regions.size() == 1);
     CHECK (i.regions[0].sample == "D:/x/kits/b.wav");
+}
+
+TEST_CASE ("A channel given its mode before it is prepared still starts at volume 100", "[channel]")
+{
+    Shelf shelf ("melodic * * * piano.sfz\n", { { "piano.sfz", 0 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Channel c (library, pool);
+    c.setMode (ts::Channel::Mode::Melodic); // as rompler render does
+    c.prepare (kRate, 512);
+    send (c, { 0x90, 57, 100 });
+    CHECK (level (c) > -20);
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // rompler - TommyRompler on the command line, offline, no sound card:
-//   rompler render <x.sfz> <in.mid> <out.wav>                    every channel through one SFZ instrument (the sampling tool's tests use it)
+//   rompler render <x.sfz> <in.mid> <out.wav> [--rate hz]        every channel through one SFZ instrument, at volume 127 (0 dB) until
+//                                                                  the file sets it (the sampling tool's tests use it)
 //   rompler play <in.mid> <out.wav> [options]                    a GM/XG synth: each channel its instrument by bank and program
 //     --library <folder or map>   more instruments (after those of libraries.txt and TOMMYROMPLER_LIBRARIES; may come again)
 //     --stems <folder>            also each channel by itself, ch01.wav ... ch16.wav
@@ -121,6 +122,11 @@ int main (int argc, char* argv[])
         else if (modes.count (c))
             ch.setMode (modes[c]);
         ch.prepare (rate, kBlock);
+        if (single) // an SFZ as it is: 0 dB through the channel, not GM's volume 100 (-4.2 dB)
+        {
+            const uint8_t volume[] { uint8_t (0xB0 | (c - 1)), 7, 127 };
+            ch.midi (volume, 3);
+        }
     }
     const double end = events.getEndTime() + tail;
     const int total = int (end * rate) + kBlock;
@@ -160,6 +166,7 @@ int main (int argc, char* argv[])
     {
         const auto& m = events.getEventPointer (next)->message;
         renderTo (std::min (total, int (m.getTimeStamp() * rate)));
+        settle(); // what earlier events asked for, before this one plays
         if (m.isSysEx())
         {
             std::vector<uint8_t> raw (size_t (m.getRawDataSize()));

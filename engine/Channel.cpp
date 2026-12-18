@@ -23,8 +23,11 @@ void Channel::prepare (double rate, int maxBlock)
     block_ = maxBlock;
     if (current_ != nullptr)
         current_->prepare (rate, maxBlock);
-    if (wanted_.load() < 0)
+    if (!started_) // the defaults, once; a mode set before keeps its choice
+    {
+        started_ = true;
         reset();
+    }
 }
 
 Address Channel::address() const
@@ -111,8 +114,10 @@ void Channel::midi (const uint8_t* d, size_t size)
         return;
     if (const int c = (d[0] & 0x0F) + 1; c != channel_)
     {
-        channel_ = c; // drums or not may follow the channel
-        want ({ msb_, lsb_, program_ });
+        const bool before = drums();
+        channel_ = c;
+        if (drums() != before) // drums or not may follow the channel
+            want ({ msb_, lsb_, program_ });
     }
     const int a = size > 1 ? d[1] & 127 : 0, b = size > 2 ? d[2] & 127 : 0;
     Player* p = current_;

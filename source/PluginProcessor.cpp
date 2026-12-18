@@ -96,6 +96,8 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
             channel_.render (l + at, r + at, when - at);
         }
         at = std::max (at, when);
+        if (offline && channel_.pending())
+            loadNow();
         channel_.midi (meta.data, size_t (meta.numBytes));
     }
     if (offline && channel_.pending())

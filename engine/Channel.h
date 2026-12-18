@@ -56,6 +56,7 @@ private:
     Mode mode_ = Mode::Auto;
     double rate_ = 48000;
     int block_ = 512;
+    bool started_ = false;
     int channel_ = 0;
     int msb_ = 0, lsb_ = 0, program_ = 0;
     std::array<int, 128> cc_ {};

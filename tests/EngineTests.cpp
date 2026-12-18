@@ -638,6 +638,93 @@ TEST_CASE ("Sixteen parts: each channel its own instrument; SysEx to all; level,
     }
 }
 
+TEST_CASE ("The plug-in with sixteen parts: every channel plays, a part can have its own output, a project keeps the instruments", "[multi]")
+{
+    // with no library on the machine it stays silent but does not fail; the checks of sound need one
+    const auto sixteen = [] (PluginProcessor& p) { p.state.getParameter ("parts")->setValueNotifyingHost (1.0f); };
+    PluginProcessor p;
+    sixteen (p);
+    p.setNonRealtime (true);
+    p.enableAllBuses();
+    p.prepareToPlay (kRate, 512);
+    REQUIRE (p.getTotalNumOutputChannels() == 2 + 2 * 16);
+    juce::AudioBuffer<float> b (p.getTotalNumOutputChannels(), 512);
+    juce::MidiBuffer m;
+    m.addEvent (juce::MidiMessage::programChange (4, 33), 0);
+    m.addEvent (juce::MidiMessage::noteOn (1, 60, (juce::uint8) 127), 0);
+    m.addEvent (juce::MidiMessage::noteOn (4, 40, (juce::uint8) 127), 0);
+    m.addEvent (juce::MidiMessage::noteOn (10, 38, (juce::uint8) 127), 0);
+    p.processBlock (b, m);
+    REQUIRE (p.multiReady());
+    CHECK (p.multi().part (3).address().program == 33);
+    CHECK (p.multi().part (9).drums());
+    const bool library = !p.multi().part (0).instrument().empty();
+    if (library)
+    {
+        // every bus is on: each part sounds on its own output, and nothing in the mix
+        CHECK (b.getMagnitude (0, 0, 512) == 0.0f);
+        for (const int c : { 0, 3, 9 })
+            CHECK (b.getMagnitude (2 + 2 * c, 0, 512) > 0.001f);
+        CHECK (b.getMagnitude (2 + 2 * 1, 0, 512) == 0.0f);
+    }
+    juce::MemoryBlock saved;
+    p.getStateInformation (saved);
+
+    PluginProcessor q; // a project opened again: its parts come back, and with the buses off all goes into the mix
+    q.setNonRealtime (true);
+    q.setStateInformation (saved.getData(), int (saved.getSize()));
+    q.prepareToPlay (kRate, 512);
+    juce::AudioBuffer<float> c (q.getTotalNumOutputChannels(), 512);
+    juce::MidiBuffer n;
+    n.addEvent (juce::MidiMessage::noteOn (4, 40, (juce::uint8) 127), 0);
+    q.processBlock (c, n);
+    REQUIRE (q.multiReady());
+    CHECK (q.multi().part (3).address().program == 33);
+    if (library)
+        CHECK (c.getMagnitude (0, 0, 512) > 0.001f);
+}
+
+TEST_CASE ("The plug-in with sixteen parts: a part's level, pan, mute and solo", "[multi]")
+{
+    PluginProcessor p;
+    p.state.getParameter ("parts")->setValueNotifyingHost (1.0f);
+    p.setNonRealtime (true);
+    p.prepareToPlay (kRate, 512);
+    const auto play = [&] {
+        juce::AudioBuffer<float> b (2, 4096);
+        juce::MidiBuffer m;
+        m.addEvent (juce::MidiMessage::controllerEvent (1, 120, 0), 0);
+        m.addEvent (juce::MidiMessage::noteOn (1, 60, (juce::uint8) 127), 0);
+        juce::AudioBuffer<float> block (2, 512);
+        for (int at = 0; at < 4096; at += 512)
+        {
+            block.clear();
+            p.processBlock (block, m);
+            m.clear();
+            for (int k = 0; k < 2; ++k)
+                b.copyFrom (k, at, block, k, 0, 512);
+        }
+        return std::pair { b.getRMSLevel (0, 1024, 3072), b.getRMSLevel (1, 1024, 3072) };
+    };
+    const auto set = [&] (const char* id, float v) { p.state.getParameter (id)->setValueNotifyingHost (p.state.getParameter (id)->convertTo0to1 (v)); };
+    const auto [l0, r0] = play();
+    if (p.multi().part (0).instrument().empty())
+        return; // no library on this machine
+    set ("p1_level", -6.0f);
+    CHECK (db (play().first / l0) == Catch::Approx (-6).margin (0.2));
+    set ("p1_level", 0.0f);
+    set ("p1_pan", 100.0f);
+    const auto [l1, r1] = play();
+    CHECK (l1 < 1e-6f);
+    CHECK (db (r1 / r0) == Catch::Approx (0).margin (0.5));
+    set ("p1_pan", 0.0f);
+    set ("p1_mute", 1.0f);
+    CHECK (play().first < 1e-6f);
+    set ("p1_mute", 0.0f);
+    set ("p2_solo", 1.0f);
+    CHECK (play().first < 1e-6f);
+}
+
 // an SFZ or a whole GM/XG song and a MIDI file to a WAV: build/rompler.exe (tools/Render.cpp)
 
 TEST_CASE ("probe: kits", "[.probe]")

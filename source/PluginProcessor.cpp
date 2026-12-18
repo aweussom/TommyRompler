@@ -6,13 +6,41 @@
 namespace
 {
 const juce::StringArray kModes { "Auto", "Melodic", "Drums" }; // saved in projects: new ones at the end
+const juce::StringArray kParts { "1", "16" };
 
+juce::String partId (int c, const char* what) { return "p" + juce::String (c + 1) + "_" + what; }
+
+// saved in projects: the order and the ids are frozen, new ones at the end
 juce::AudioProcessorValueTreeState::ParameterLayout layout()
 {
     juce::AudioProcessorValueTreeState::ParameterLayout l;
     l.add (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { "mode", 1 }, "Mode", kModes, 0));
+    l.add (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { "parts", 2 }, "Parts", kParts, 0));
+    for (int c = 0; c < ts::Multi::kParts; ++c)
+    {
+        const auto name = "Part " + juce::String (c + 1) + " ";
+        l.add (std::make_unique<juce::AudioParameterFloat> (juce::ParameterID { partId (c, "level"), 2 }, name + "Level",
+                                                            juce::NormalisableRange<float> (-60.0f, 6.0f, 0.1f), 0.0f,
+                                                            juce::AudioParameterFloatAttributes().withLabel ("dB")));
+        l.add (std::make_unique<juce::AudioParameterFloat> (juce::ParameterID { partId (c, "pan"), 2 }, name + "Pan",
+                                                            juce::NormalisableRange<float> (-100.0f, 100.0f, 1.0f), 0.0f));
+        l.add (std::make_unique<juce::AudioParameterBool> (juce::ParameterID { partId (c, "mute"), 2 }, name + "Mute", false));
+        l.add (std::make_unique<juce::AudioParameterBool> (juce::ParameterID { partId (c, "solo"), 2 }, name + "Solo", false));
+    }
     return l;
 }
+} // namespace
+
+juce::AudioProcessor::BusesProperties PluginProcessor::buses()
+{
+    auto b = BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo());
+    for (int c = 1; c <= ts::Multi::kParts; ++c) // each part out on its own, when the host turns it on
+        b = b.withOutput ("Part " + juce::String (c), juce::AudioChannelSet::stereo(), false);
+    return b;
+}
+
+namespace
+{
 
 juce::File shippedLibrary()
 {
@@ -34,10 +62,17 @@ const ts::Library& PluginProcessor::library()
 }
 
 PluginProcessor::PluginProcessor()
-    : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo())), Thread ("TommyRompler loader"),
-      state (*this, nullptr, "TommyRompler", layout()), channel_ (library(), rompler::sharedPool())
+    : AudioProcessor (buses()), Thread ("TommyRompler loader"), state (*this, nullptr, "TommyRompler", layout()),
+      channel_ (library(), rompler::sharedPool()), multi_ (library(), rompler::sharedPool())
 {
     mode_ = state.getRawParameterValue ("mode");
+    parts_ = state.getRawParameterValue ("parts");
+    for (int c = 0; c < ts::Multi::kParts; ++c)
+    {
+        int k = 0;
+        for (const char* what : { "level", "pan", "mute", "solo" })
+            mix_[size_t (c)][size_t (k++)] = state.getRawParameterValue (partId (c, what));
+    }
     channel_.prepare (48000, 512);
     startThread (juce::Thread::Priority::low);
 }
@@ -46,7 +81,30 @@ PluginProcessor::~PluginProcessor() { stopThread (2000); }
 
 bool PluginProcessor::isBusesLayoutSupported (const BusesLayout& l) const
 {
-    return l.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
+    if (l.getMainOutputChannelSet() != juce::AudioChannelSet::stereo())
+        return false;
+    for (int b = 1; b < l.outputBuses.size(); ++b)
+        if (!l.outputBuses[b].isDisabled() && l.outputBuses[b] != juce::AudioChannelSet::stereo())
+            return false;
+    return true;
+}
+
+void PluginProcessor::makeMulti()
+{
+    multi_.prepare (rate_, block_);
+    for (int c = 0; c < ts::Multi::kParts; ++c) // what a project had: its bank and program, as the part's channel would have had them
+    {
+        const auto parts = juce::StringArray::fromTokens (restore_[size_t (c)], "/", "");
+        if (parts.size() != 3)
+            continue;
+        const uint8_t status = uint8_t (0xB0 | c), program = uint8_t (0xC0 | c);
+        const uint8_t msb[] { status, 0, uint8_t (parts[0].getIntValue() & 127) }, lsb[] { status, 32, uint8_t (parts[1].getIntValue() & 127) },
+            pc[] { program, uint8_t (parts[2].getIntValue() & 127) };
+        multi_.midi (msb, 3);
+        multi_.midi (lsb, 3);
+        multi_.midi (pc, 2);
+    }
+    multiReady_ = true;
 }
 
 void PluginProcessor::loadNow()
@@ -55,13 +113,21 @@ void PluginProcessor::loadNow()
     while (channel_.pending())
         if (const auto problem = channel_.load(); !problem.empty())
             DBG ("TommyRompler: " << problem);
+    if (multiReady_ && multi_.pending())
+        if (const auto problems = multi_.load(); !problems.empty())
+            DBG ("TommyRompler: " << problems);
 }
 
 void PluginProcessor::run()
 {
     while (!threadShouldExit())
     {
-        if (channel_.pending())
+        if (sixteen() && !multiReady_)
+        {
+            const juce::ScopedLock lock (loading_);
+            makeMulti();
+        }
+        if (channel_.pending() || (multiReady_ && multi_.pending()))
             loadNow();
         wait (10);
     }
@@ -70,7 +136,24 @@ void PluginProcessor::run()
 void PluginProcessor::prepareToPlay (double rate, int block)
 {
     const juce::ScopedLock lock (loading_);
+    rate_ = rate;
+    block_ = block;
     channel_.prepare (rate, block);
+    if (multiReady_)
+        multi_.prepare (rate, block);
+    else if (sixteen())
+        makeMulti();
+}
+
+void PluginProcessor::deliver (const uint8_t* data, size_t size)
+{
+    if (sixteen())
+    {
+        if (multiReady_)
+            multi_.midi (data, size);
+    }
+    else
+        channel_.midi (data, size);
 }
 
 void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
@@ -85,6 +168,52 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
     float* l = buffer.getWritePointer (0);
     float* r = buffer.getWritePointer (1);
     const bool offline = isNonRealtime();
+    const bool many = sixteen();
+    if (many && !multiReady_ && offline) // offline nothing may be lost: the parts are made here, before the first sound
+    {
+        const juce::ScopedLock lock (loading_);
+        makeMulti();
+    }
+    std::array<float*, 2 * ts::Multi::kParts> outs {};
+    if (many)
+    {
+        for (int c = 0; c < ts::Multi::kParts; ++c)
+        {
+            auto& m = multi_.mix (c);
+            const auto& p = mix_[size_t (c)];
+            m.gain = juce::Decibels::decibelsToGain (p[0]->load(), -60.0f);
+            m.pan = p[1]->load() / 100.0f;
+            m.mute = p[2]->load() > 0.5f;
+            m.solo = p[3]->load() > 0.5f;
+            if (const auto* bus = getBus (false, c + 1); bus != nullptr && bus->isEnabled() && bus->getNumberOfChannels() == 2)
+            {
+                const int first = getChannelIndexInProcessBlockBuffer (false, c + 1, 0);
+                if (first + 1 < buffer.getNumChannels())
+                    outs[size_t (2 * c)] = buffer.getWritePointer (first), outs[size_t (2 * c + 1)] = buffer.getWritePointer (first + 1);
+            }
+        }
+    }
+    const auto pending = [&] { return many ? multiReady_.load() && multi_.pending() : channel_.pending(); };
+    const auto load = [&] { // offline: read, and take up at once
+        loadNow();
+        if (many && multiReady_)
+            while (multi_.pending())
+            {
+                multi_.render (nullptr, nullptr, nullptr, 0);
+                loadNow();
+            }
+    };
+    const auto render = [&] (int from, int n) {
+        if (!many)
+            channel_.render (l + from, r + from, n);
+        else if (multiReady_)
+        {
+            std::array<float*, 2 * ts::Multi::kParts> at {};
+            for (size_t k = 0; k < at.size(); ++k)
+                at[k] = outs[k] != nullptr ? outs[k] + from : nullptr;
+            multi_.render (l + from, r + from, at.data(), n);
+        }
+    };
     int at = 0, systemOnSent = -1;
     for (auto it = midi.begin(); it != midi.end(); ++it) // each event on its own frame
     {
@@ -92,9 +221,9 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
         const int when = juce::jlimit (0, buffer.getNumSamples(), meta.samplePosition);
         if (when > at)
         {
-            if (offline && channel_.pending()) // offline the instrument is read before the next sound: nothing is lost
-                loadNow();
-            channel_.render (l + at, r + at, when - at);
+            if (offline && pending()) // offline the instrument is read before the next sound: nothing is lost
+                load();
+            render (at, when - at);
         }
         at = std::max (at, when);
         if (meta.samplePosition != systemOnSent) // a System On goes first among the events at its moment (ts::Channel::isSystemOn)
@@ -102,18 +231,18 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
             systemOnSent = meta.samplePosition;
             for (auto j = it; j != midi.end() && (*j).samplePosition == meta.samplePosition; ++j)
                 if (ts::Channel::isSystemOn ((*j).data, size_t ((*j).numBytes)))
-                    channel_.midi ((*j).data, size_t ((*j).numBytes));
+                    deliver ((*j).data, size_t ((*j).numBytes));
         }
         if (ts::Channel::isSystemOn (meta.data, size_t (meta.numBytes)))
             continue;
-        if (offline && channel_.pending())
-            loadNow();
-        channel_.midi (meta.data, size_t (meta.numBytes));
+        if (offline && pending())
+            load();
+        deliver (meta.data, size_t (meta.numBytes));
     }
-    if (offline && channel_.pending())
-        loadNow();
+    if (offline && pending())
+        load();
     if (buffer.getNumSamples() > at)
-        channel_.render (l + at, r + at, buffer.getNumSamples() - at);
+        render (at, buffer.getNumSamples() - at);
 }
 
 void PluginProcessor::getStateInformation (juce::MemoryBlock& dest)
@@ -122,6 +251,11 @@ void PluginProcessor::getStateInformation (juce::MemoryBlock& dest)
     const auto a = channel_.address();
     tree.setProperty ("channel", channel_.channel(), nullptr);
     tree.setProperty ("address", juce::String (a.text()), nullptr);
+    for (int c = 0; c < ts::Multi::kParts; ++c) // the sixteen parts' instruments, when they are in use
+        if (multiReady_)
+            tree.setProperty ("part" + juce::String (c + 1), juce::String (multi_.part (c).address().text()), nullptr);
+        else if (restore_[size_t (c)].isNotEmpty())
+            tree.setProperty ("part" + juce::String (c + 1), restore_[size_t (c)], nullptr);
     if (const auto xml = tree.createXml())
         copyXmlToBinary (*xml, dest);
 }
@@ -133,6 +267,20 @@ void PluginProcessor::setStateInformation (const void* data, int size)
         return;
     const auto tree = juce::ValueTree::fromXml (*xml);
     state.replaceState (tree);
+    {
+        suspendProcessing (true); // first, then the loader's lock: offline the audio thread takes that lock too
+        {
+            const juce::ScopedLock lock (loading_);
+            for (int c = 0; c < ts::Multi::kParts; ++c)
+                restore_[size_t (c)] = tree.getProperty ("part" + juce::String (c + 1)).toString();
+            if (multiReady_) // in use already: given now
+            {
+                multiReady_ = false;
+                makeMulti();
+            }
+        }
+        suspendProcessing (false);
+    }
     // the instrument it had, read now, so the first notes of a song find it
     const int c = juce::jlimit (1, 16, int (tree.getProperty ("channel", 1)));
     const auto parts = juce::StringArray::fromTokens (tree.getProperty ("address").toString(), "/", "");

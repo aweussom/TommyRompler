@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// PluginProcessor.h - TommyRompler: one MIDI channel of a GM/XG synth, one copy per track. Bank select and program choose the
+// PluginProcessor.h - TommyRompler: a GM/XG synth. "Parts" 1: one MIDI channel, one copy per track (as JJazzLab uses it). "Parts" 16:
+// all sixteen channels in one copy, as a sound module or a multi-timbral sampler, each part with its level, pan, mute and solo, into the
+// mix or out on an output of its own ("Part 1" .. "Part 16", off until the host turns them on). Bank select and program choose the
 // instrument from the libraries (Libraries.h); it is read on a thread of its own, or at once when the host renders offline.
 #pragma once
 
-#include <Channel.h>
+#include <Multi.h>
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
@@ -15,6 +17,8 @@ public:
 
     juce::AudioProcessorValueTreeState state;
     ts::Channel& channel() { return channel_; }
+    ts::Multi& multi() { return multi_; }
+    bool multiReady() const { return multiReady_.load(); } // sixteen parts chosen and made ready by the loader
     /** The library every copy shares, read once in a process. */
     static const ts::Library& library();
 
@@ -38,11 +42,22 @@ public:
     void setStateInformation (const void*, int) override;
 
 private:
+    static BusesProperties buses();
     void run() override; // the loader
     void loadNow();
+    bool sixteen() const { return parts_->load() > 0.5f; }
+    void makeMulti(); // the loader's (or offline the audio thread's): prepares the sixteen parts, then gives them what a project had
+    void deliver (const uint8_t* data, size_t size);
 
     ts::Channel channel_;
+    ts::Multi multi_;
+    std::atomic<bool> multiReady_ { false };
+    double rate_ = 48000;
+    int block_ = 512;
+    std::array<juce::String, 16> restore_; // the addresses a project had for the sixteen parts, until they are made
     std::atomic<float>* mode_ = nullptr;
+    std::atomic<float>* parts_ = nullptr;
+    std::array<std::array<std::atomic<float>*, 4>, 16> mix_ {}; // each part's level (dB), pan, mute, solo
     int modeSet_ = -1;
     juce::CriticalSection loading_; // the loader thread, or offline the audio thread: one at a time
 };

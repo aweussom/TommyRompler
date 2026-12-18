@@ -13,6 +13,25 @@
 - CPU (not urgent): at 4e414ea a torture test (160 drum strokes a second, block 64) costs 1.5 % of a block in the middle, 3.3 % at 999 of
   1000, 6.4 % at worst; the closed program's old player 0.4 / 1.0 / 3.5. Next: float envelopes and gains per block.
 
+## What sampled Yamaha voices need from the engine (measured 2026-12-18; not urgent)
+
+The user will sample about 167 Genos voices. A survey of 2,928 factory styles (Genos, Genos 2, PSR-SX900/SX920, Tyros 5, drums left out)
+shows what playing them back takes. Done marks what the engine has today.
+
+1. Velocity zones that choose a playing style (Mega Voice): 82 voices, 5.6 M notes, about 10 of 16 bands of 8 used per voice. A zone is
+   a technique (dead, mute, slide, hammer, harmonic, short, legato, glide, shake, growl), not only louder. **Done**: lovel/hivel.
+2. Noise keys from 96 up, always one-shot: 18 % of Mega Voice notes. **Done**: loop_mode=one_shot.
+3. No key switches: no voice uses notes outside its range as switches. Nothing to do.
+4. The ART buttons CC80/81/82 (Super Articulation 2 voices only: 4,476 / 2,154 / 144 messages in about 40 voices). Each picks an
+   articulation for the next key-on or key-off: bend in fast, medium or slow, gliss, grace, shake, growl, pizzicato, staccato, trill. That
+   takes legato triggers (**done**: trigger=legato) and recorded transitions chosen by a CC (missing: an SFZ locc80/hicc80 on a region,
+   and a release-side articulation). A note-on while the last still sounds: 30 % of S.Art2 notes.
+5. Pitch bend smooth, over the range the part sets by RPN 0. **Missing**: the range comes only from the region (bend_up/bend_down);
+   RPN 101/100 + CC6/38 must set it. Pedal steel slides only by bend: about 10 bend messages per note, 48 % of its notes bound.
+6. Controllers. CC11 everywhere (5 M messages): **done**. CC74 cutoff and CC71 resonance on pads and synths (0.5 M): **missing**.
+   CC73 attack and CC72 release as XG envelope offsets: **missing**. CC1 modulation on organs and woodwinds: **missing**. CC64 never
+   appears inside the patterns.
+
 ## What the Genos styles play, and what is missing (2026-12-18)
 
 `docs/genos-style-voices.tsv`: every voice on the accompaniment channels 9-16 of the 550 Genos factory styles, by how many styles use it

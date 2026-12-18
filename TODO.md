@@ -10,6 +10,12 @@
 - The closed program's switch-over: render TommyDrums' kits through `rompler render` and through the closed program's Sampler.cpp and compare
   (the sampling tool's playback tests can take another player).
 
+- A GM/XG sound module, all 16 channels from one MIDI input port (the user, 2026-12-18: not important). MIDI-only arranger programs
+  (SRA, github.com/imzzdenis/sra) send 16 channels to an external synth and cannot host a VST3. Half of it is there: `rompler play` already
+  plays 16 channels of a MIDI file through the same engine. Missing: MIDI in from a port (loopMIDI), audio out at a few ms of buffer with
+  nothing rendered ahead, and loading each channel's instrument without a gap (a note waits for its instrument, so a program change on the
+  fly is silent until read).
+
 - CPU (not urgent): at 4e414ea a torture test (160 drum strokes a second, block 64) costs 1.5 % of a block in the middle, 3.3 % at 999 of
   1000, 6.4 % at worst; the closed program's old player 0.4 / 1.0 / 3.5. Next: float envelopes and gains per block.
 

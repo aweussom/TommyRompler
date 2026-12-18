@@ -8,6 +8,7 @@
 //     --drums <n>                 channel n is drums whatever its bank (again for more); --melodic <n> the other way
 //     --rate <hz> (48000)  --tail <seconds> (3)
 // Writes 32-bit float WAV: a hot kit peaks above 0 dBFS, and a fixed-point file would clip it. Tells which instrument each channel took, and what it could not find.
+#include <cmath>
 #include <Channel.h>
 #include <Libraries.h>
 #include <Sfz.h>
@@ -175,7 +176,7 @@ int main (int argc, char* argv[])
     for (; next < events.getNumEvents(); ++next)
     {
         const auto& m = events.getEventPointer (next)->message;
-        renderTo (std::min (total, int (m.getTimeStamp() * rate)));
+        renderTo (std::min (total, int (std::llround (m.getTimeStamp() * rate)))); // rounded: 8.2 s is 393599.99999 samples
         settle(); // what earlier events asked for, before this one plays
         if (m.isSysEx())
         {

@@ -41,6 +41,8 @@ class SamplePool
 public:
     explicit SamplePool (std::unique_ptr<SampleReader> reader) : reader_ (std::move (reader)) {}
     std::shared_ptr<const Sample> get (const std::string& path, std::string& error);
+    /** The sample at another rate, by a long windowed sinc, made once and kept like the others. Not on the audio thread. */
+    std::shared_ptr<const Sample> atRate (const std::string& path, const std::shared_ptr<const Sample>& sample, double rate);
     /** Lets go of samples no region uses any more. */
     void trim();
     size_t bytes() const;

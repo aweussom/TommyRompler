@@ -447,3 +447,61 @@ TEST_CASE ("A channel given its mode before it is prepared still starts at volum
     send (c, { 0x90, 57, 100 });
     CHECK (level (c) > -20);
 }
+
+TEST_CASE ("XG part mode makes a channel drums, with the setup it names", "[channel]")
+{
+    Shelf shelf ("melodic * * * piano.sfz\ndrums * * * kit.sfz\n", { { "piano.sfz", 0 }, { "kit.sfz", -6 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Channel c (library, pool);
+    c.prepare (kRate, 512);
+    send (c, { 0xF0, 0x43, 0x10, 0x4C, 0x08, 0x00, 0x07, 0x02, 0xF7 }); // part 1: drum setup 1
+    send (c, { 0xF0, 0x43, 0x10, 0x4C, 0x30, 38, 0x02, 64, 0xF7 });   // setup 1 (30), key 38: 64
+    send (c, { 0xB0, 7, 127 });
+    send (c, { 0x90, 38, 127 });
+    CHECK (c.drums());
+    CHECK (level (c) == Catch::Approx (-6 - 11.9 - 3.0).margin (0.6)); // the kit, the key's level; a sine's RMS is 3 dB under its peak
+}
+
+TEST_CASE ("An unlooped sample at another rate is made at the output's rate: a tone keeps its pitch, closely", "[sfz]")
+{
+    // 19 kHz recorded at 48 kHz, played at 44.1 kHz: the long sinc keeps it within a hair of a pure tone
+    juce::TemporaryFile wav (".wav");
+    {
+        juce::AudioBuffer<float> b (1, 48000);
+        for (int i = 0; i < 48000; ++i)
+            b.setSample (0, i, 0.5f * float (std::sin (2 * 3.14159265358979 * 19000.0 * i / 48000.0)));
+        std::unique_ptr<juce::OutputStream> out = std::make_unique<juce::FileOutputStream> (wav.getFile());
+        juce::WavAudioFormat f;
+        auto w = f.createWriterFor (out, juce::AudioFormatWriterOptions().withSampleRate (48000).withNumChannels (1).withBitsPerSample (24));
+        REQUIRE (w != nullptr);
+        w->writeFromAudioSampleBuffer (b, 0, 48000);
+    }
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Player p;
+    p.load (ts::parseSfz ("<region> sample=" + wav.getFile().getFullPathName().replaceCharacter ('\\', '/').toStdString() + " pitch_keycenter=60 ampeg_release=0.01", ""), pool);
+    p.prepare (44100, 512);
+    p.controller (7, 127);
+    p.noteOn (60, 127);
+    std::vector<float> l (44100), r (44100);
+    for (int at = 0; at < 44100; at += 512)
+        p.render (l.data() + at, r.data() + at, std::min (512, 44100 - at));
+    // the best fitting 19 kHz sine over 0.1 to 0.9 s, and what is left
+    double sc = 0, ss = 0, cc = 0, cs = 0, xs = 0, xc = 0;
+    for (int i = 4410; i < 39690; ++i)
+    {
+        const double ph = 2 * 3.14159265358979 * 19000.0 * i / 44100.0, s = std::sin (ph), c = std::cos (ph);
+        ss += s * s, cc += c * c, cs += c * s, xs += l[size_t (i)] * s, xc += l[size_t (i)] * c;
+    }
+    const double det = ss * cc - cs * cs, a = (xs * cc - xc * cs) / det, b = (xc * ss - xs * cs) / det;
+    double worst = 0;
+    for (int i = 4410; i < 39690; ++i)
+    {
+        const double ph = 2 * 3.14159265358979 * 19000.0 * i / 44100.0;
+        worst = std::max (worst, std::abs (l[size_t (i)] - (a * std::sin (ph) + b * std::cos (ph))));
+    }
+    (void) sc;
+    CHECK (std::hypot (a, b) == Catch::Approx (0.5).margin (0.01)); // in the middle, each side at full level
+    CHECK (worst < 0.0004);
+}

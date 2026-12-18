@@ -36,10 +36,26 @@ Address Channel::address() const
     return w < 0 ? Address {} : Address { w >> 16 & 127, w >> 8 & 127, w & 127 };
 }
 
+float Channel::keyGain (int key) const
+{
+    const int s = setup();
+    return s < 0 ? 1.0f : setupGain_[size_t (s)][size_t (key & 127)];
+}
+
+int Channel::setup() const
+{
+    const int part = channel_ >= 1 ? partMode_[size_t (channel_ - 1)] : -1;
+    if (part == 2 || part == 3)
+        return part - 2;
+    return channel_ == 10 ? 0 : channel_ == 9 ? 1 : -1;
+}
+
 bool Channel::drums() const
 {
     if (mode_ != Mode::Auto)
         return mode_ == Mode::Drums;
+    if (const int part = channel_ >= 1 ? partMode_[size_t (channel_ - 1)] : -1; part >= 0)
+        return part != 0;
     if (msb_ == 126 || msb_ == 127)
         return true;
     return (channel_ == 9 || channel_ == 10) && msb_ == 0;
@@ -61,7 +77,9 @@ void Channel::reset()
     cc_[10] = 64;
     cc_[11] = 127;
     bend_ = 8192;
-    keyGain_.fill (1.0f);
+    for (auto& s : setupGain_)
+        s.fill (1.0f);
+    partMode_.fill (-1);
     if (current_ != nullptr)
     {
         current_->allSoundOff();
@@ -77,7 +95,7 @@ void Channel::apply (Player& p) const
         p.controller (n, cc_[size_t (n)]);
     p.pitchBend (bend_);
     for (int k = 0; k < 128; ++k)
-        p.setKeyGain (k, keyGain_[size_t (k)]);
+        p.setKeyGain (k, keyGain (k));
 }
 
 void Channel::midi (const uint8_t* d, size_t size)
@@ -95,16 +113,28 @@ void Channel::midi (const uint8_t* d, size_t size)
             reset();
             return;
         }
-        // XG drum setup: F0 43 1n 4C 3s kk pp vv F7; setup 0 belongs to channel 10, setup 1 to channel 9; pp 02 is the level
+        // XG part mode: F0 43 1n 4C 08 pp 07 mm F7, part pp (from 0, the channel it listens on): normal, drum, drum setup 1 or 2
+        if (size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && d[4] == 0x08 && d[5] < 16 && d[6] == 0x07)
+        {
+            const bool before = drums();
+            partMode_[d[5]] = d[7] & 127;
+            if (drums() != before)
+                want ({ msb_, lsb_, program_ });
+            if (current_ != nullptr)
+                for (int k = 0; k < 128; ++k)
+                    current_->setKeyGain (k, keyGain (k));
+            return;
+        }
+        // XG drum setup: F0 43 1n 4C 3s kk pp vv F7; setup 0 (30) is channel 10's, setup 1 (31) channel 9's, or as the part mode says;
+        // pp 02 is the level
         if (size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && (d[4] & 0xF0) == 0x30 && d[6] == 0x02)
         {
-            const int setup = d[4] & 0x0F, mine = channel_ == 10 ? 0 : channel_ == 9 ? 1 : -1;
-            if (setup == mine)
+            if (const int s = d[4] & 0x0F; s < 2)
             {
                 const float level = float (d[7] & 127) / 127.0f;
-                keyGain_[d[5] & 127] = level * level;
+                setupGain_[size_t (s)][d[5] & 127] = level * level;
                 if (current_ != nullptr)
-                    current_->setKeyGain (d[5] & 127, level * level);
+                    current_->setKeyGain (d[5] & 127, keyGain (d[5] & 127));
             }
         }
         return;
@@ -116,6 +146,9 @@ void Channel::midi (const uint8_t* d, size_t size)
     {
         const bool before = drums();
         channel_ = c;
+        if (current_ != nullptr) // its drum setup may follow the channel
+            for (int k = 0; k < 128; ++k)
+                current_->setKeyGain (k, keyGain (k));
         if (drums() != before) // drums or not may follow the channel
             want ({ msb_, lsb_, program_ });
     }

@@ -20,7 +20,7 @@ namespace ts
 class Player
 {
 public:
-    static constexpr int kVoices = 256;
+    static constexpr int kVoices = 128; // enough (the closed program's measure); the newest takes the oldest released, then the oldest
 
     /** Finds every region's sample. Returns what went wrong; the regions whose sample is there still play. */
     std::vector<std::string> load (const Instrument& instrument, SamplePool& pool);
@@ -46,7 +46,8 @@ private:
     struct Loaded
     {
         Region r;
-        std::shared_ptr<const Sample> sample;
+        std::shared_ptr<const Sample> sample, source; // what plays (an unlooped one at the output's rate), and as read
+        double scale = 1;                              // frames played per frame read: offset and end were given in the latter
         LoopMode mode = LoopMode::NoLoop;
         int64_t loopStart = 0, loopEnd = 0, end = 0; // frames, inclusive
         int sequence = 0;                            // notes it was eligible for, for round robin
@@ -77,6 +78,7 @@ private:
     Voice& freeVoice();
 
     std::vector<Loaded> regions_;
+    SamplePool* pool_ = nullptr;
     std::array<Voice, kVoices> voices_ {};
     std::array<bool, 128> keyDown_ {};
     std::array<uint64_t, 128> keyTime_ {};  // when each key went down

@@ -27,6 +27,7 @@ std::vector<std::string> Player::load (const Instrument& instrument, SamplePool&
 {
     std::vector<std::string> errors (instrument.errors.begin(), instrument.errors.end());
     allSoundOff();
+    pool_ = &pool;
     regions_.clear();
     regions_.reserve (instrument.regions.size());
     for (const auto& r : instrument.regions)
@@ -40,7 +41,7 @@ std::vector<std::string> Player::load (const Instrument& instrument, SamplePool&
         }
         Loaded l;
         l.r = r;
-        l.sample = sample;
+        l.sample = l.source = sample;
         l.end = r.end >= 0 ? std::min<int64_t> (r.end, sample->frames - 1) : sample->frames - 1;
         l.loopStart = r.loopStart >= 0 ? r.loopStart : sample->loopStart;
         l.loopEnd = r.loopEnd >= 0 ? r.loopEnd : sample->loopEnd;
@@ -57,6 +58,21 @@ std::vector<std::string> Player::load (const Instrument& instrument, SamplePool&
 void Player::prepare (double rate, int maxBlock)
 {
     rate_ = rate;
+    // an unlooped sample is made at the output's rate once, by a long sinc: at its own pitch it then plays as recorded
+    for (auto& l : regions_)
+        if (pool_ != nullptr && l.mode == LoopMode::NoLoop && l.source->rate != rate)
+        {
+            const int64_t end = l.r.end >= 0 ? std::min<int64_t> (l.r.end, l.source->frames - 1) : l.source->frames - 1;
+            l.sample = pool_->atRate (l.r.sample, l.source, rate);
+            l.scale = rate / l.source->rate;
+            l.end = std::min<int64_t> (int64_t (std::llround ((end + 1) * l.scale)) - 1, l.sample->frames - 1);
+        }
+        else if (l.sample != l.source && l.mode == LoopMode::NoLoop && l.source->rate == rate)
+        {
+            l.sample = l.source;
+            l.scale = 1;
+            l.end = l.r.end >= 0 ? std::min<int64_t> (l.r.end, l.source->frames - 1) : l.source->frames - 1;
+        }
     for (auto& s : scratch_)
         s.assign (size_t (std::max (maxBlock, kChunk)), 0.0f);
     allSoundOff();
@@ -133,7 +149,7 @@ void Player::start (const Loaded& l, int key, int velocity, double gain)
     v.velocity = velocity;
     v.keyDown = true;
     v.started = clock_;
-    v.position = double (std::clamp<int64_t> (r.offset, 0, l.end));
+    v.position = std::clamp (double (r.offset) * l.scale, 0.0, double (l.end));
     const double semitones = (key - r.keycenter) * r.keytrack / 100.0 + r.transpose + r.tune / 100.0;
     v.ratio = std::pow (2.0, semitones / 12.0) * l.sample->rate / rate_;
 

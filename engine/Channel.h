@@ -61,7 +61,10 @@ private:
     int msb_ = 0, lsb_ = 0, program_ = 0;
     std::array<int, 128> cc_ {};
     int bend_ = 8192;
-    std::array<float, 128> keyGain_ {};
+    std::array<std::array<float, 128>, 2> setupGain_ {}; // the two XG drum setups' key levels, kept whichever channel is this one
+    float keyGain (int key) const;
+    std::array<int, 16> partMode_ {}; // XG part mode by channel: -1 none said, 0 normal, 1 drum, 2 drum setup 1 (4C 30), 3 setup 2 (4C 31)
+    int setup() const;                // which drum setup is this channel's, or -1
 
     // what is wanted, packed (msb << 16 | lsb << 8 | program, + 1 << 24 for drums); what load() read last
     std::atomic<int> wanted_ { -1 }, loaded_ { -2 };

@@ -91,10 +91,25 @@ int main (int argc, char* argv[])
     }
 
     ts::Library library;
-    if (single) // one instrument for every channel and every program
+    if (single) // one instrument for every channel and every program, drums or not
     {
+        // what cannot be played fails here, and is named: a missing sample, an #include not found, no region
+        const auto sfz = juce::File (args[1]).getFullPathName();
+        const auto instrument = ts::readSfz (sfz.toStdString());
+        ts::Player probe;
+        auto errors = probe.load (instrument, rompler::sharedPool());
+        if (instrument.regions.empty())
+            errors.push_back ("no <region> in " + sfz.toStdString());
+        for (const auto& u : instrument.unknown)
+            std::cerr << "not played: " << u << "\n";
+        if (!errors.empty())
+        {
+            for (const auto& e : errors)
+                std::cerr << e << "\n";
+            return 1;
+        }
         const auto map = juce::File::createTempFile (".tsv");
-        map.replaceWithText ("melodic * * * " + juce::File (args[1]).getFullPathName() + "\n");
+        map.replaceWithText ("melodic * * * " + sfz + "\ndrums * * * " + sfz + "\n");
         library.add (map.getFullPathName().toStdString());
         map.deleteFile();
     }
@@ -117,9 +132,7 @@ int main (int argc, char* argv[])
     {
         channels.push_back (std::make_unique<ts::Channel> (library, rompler::sharedPool()));
         auto& ch = *channels.back();
-        if (single)
-            ch.setMode (ts::Channel::Mode::Melodic);
-        else if (modes.count (c))
+        if (modes.count (c))
             ch.setMode (modes[c]);
         ch.prepare (rate, kBlock);
         if (single) // an SFZ as it is: 0 dB through the channel, not GM's volume 100 (-4.2 dB)

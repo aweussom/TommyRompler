@@ -147,7 +147,7 @@ std::string preprocess (const std::string& text, const std::string& folder, std:
             const auto file = folder + slashes (trimmed.substr (a + 1, b - a - 1));
             std::string included;
             if (!readFile (file, included))
-                result.errors.push_back ("cannot read " + file);
+                result.errors.push_back ("#include: cannot read " + file);
             else
                 out += preprocess (included, folder, defines, result, depth + 1) + "\n";
             continue;

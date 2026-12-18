@@ -65,7 +65,7 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
 
 void PluginProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
-    juce::ValueTree state ("TommySampler");
+    juce::ValueTree state ("TommyRompler");
     state.setProperty ("sfz", path_, nullptr);
     if (const auto xml = state.createXml())
         copyXmlToBinary (*xml, dest);

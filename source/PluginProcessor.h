@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// PluginProcessor.h - TommySampler: one SFZ instrument for now; the 16 channels of a GM synth come next.
+// PluginProcessor.h - TommyRompler: one SFZ instrument for now; the 16 channels of a GM synth come next.
 #pragma once
 
 #include <Player.h>

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# TommySampler - plays SFZ instruments, VST3 for Windows 11. Build: pwsh -File ..\..\common\build.ps1 sampler\TommySampler
+# TommyRompler - plays sample sets by bank and program (a rompler), VST3 for Windows 11. Build: pwsh -File ..\..\common\build.ps1 sampler\TommyRompler
 # engine/ is a library of its own under the MIT licence (engine/LICENSE): other programs take it in as it is.
 cmake_minimum_required(VERSION 3.25)
-project(TommySampler VERSION 0.1.0 LANGUAGES C CXX RC)
+project(TommyRompler VERSION 0.1.0 LANGUAGES C CXX RC)
 include(../../common/cmake/TommyInstrument.cmake) # JUCE, the compiler's options
 
 # the engine: its own code and JUCE's sound file reading, nothing of the plug-in's
@@ -12,7 +12,7 @@ target_compile_options(SamplerEngine PRIVATE /utf-8 /W4 /arch:AVX2 /fp:precise)
 target_compile_definitions(SamplerEngine PRIVATE _USE_MATH_DEFINES NOMINMAX JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
 target_link_libraries(SamplerEngine PRIVATE juce::juce_audio_formats juce::juce_recommended_config_flags)
 
-juce_add_plugin(TommySampler PRODUCT_NAME "TommySampler" COMPANY_NAME "Aweussom" BUNDLE_ID "com.aweussom.TommySampler"
+juce_add_plugin(TommyRompler PRODUCT_NAME "TommyRompler" COMPANY_NAME "Aweussom" BUNDLE_ID "com.aweussom.TommyRompler"
   PLUGIN_MANUFACTURER_CODE Awsm PLUGIN_CODE TmSm FORMATS VST3 VST3_CATEGORIES Instrument Sampler
   IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE EDITOR_WANTS_KEYBOARD_FOCUS FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
 
@@ -22,11 +22,11 @@ target_include_directories(Plugin INTERFACE source)
 target_compile_options(Plugin INTERFACE /utf-8 /Zc:__cplusplus /Zc:preprocessor /bigobj /arch:AVX2)
 target_compile_definitions(Plugin INTERFACE _USE_MATH_DEFINES NOMINMAX JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(Plugin INTERFACE SamplerEngine juce::juce_audio_utils juce::juce_audio_processors juce::juce_recommended_config_flags)
-target_link_libraries(TommySampler PRIVATE Plugin)
+target_link_libraries(TommyRompler PRIVATE Plugin)
 
 include(FetchContent)
 FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.8.1 GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(Catch2)
 add_executable(Tests tests/EngineTests.cpp "${TOMMY_COMMON}/tests/Main.cpp")
 target_link_libraries(Tests PRIVATE Plugin Catch2::Catch2)
-target_compile_definitions(Tests PRIVATE JucePlugin_Name="TommySampler" JUCE_STANDALONE_APPLICATION=0 JUCE_MODAL_LOOPS_PERMITTED=1)
+target_compile_definitions(Tests PRIVATE JucePlugin_Name="TommyRompler" JUCE_STANDALONE_APPLICATION=0 JUCE_MODAL_LOOPS_PERMITTED=1)

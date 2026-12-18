@@ -1,4 +1,4 @@
-# TommySampler: credits
+# TommyRompler: credits
 
 - Engine: ours, MIT (`engine/LICENSE`). Ideas from [sfizz](https://github.com/sfztools/sfizz) (BSD-2-Clause) and from the closed program's
   sampler (the user's own).

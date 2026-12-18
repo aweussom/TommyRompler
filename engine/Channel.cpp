@@ -100,6 +100,14 @@ void Channel::apply (Player& p) const
         p.setKeyGain (k, keyGain (k));
 }
 
+bool Channel::isSystemOn (const uint8_t* d, size_t size)
+{
+    // GM System On F0 7E xx 09 01 F7; XG System On F0 43 1n 4C 00 00 7E 00 F7
+    return size >= 6 && d[0] == 0xF0
+           && ((d[1] == 0x7E && d[3] == 0x09 && d[4] == 0x01)
+               || (size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && d[4] == 0 && d[5] == 0 && d[6] == 0x7E));
+}
+
 void Channel::midi (const uint8_t* d, size_t size)
 {
     if (size == 0)
@@ -107,10 +115,7 @@ void Channel::midi (const uint8_t* d, size_t size)
     takeUp(); // an instrument read since the last block plays this note
     if (d[0] == 0xF0)
     {
-        // GM System On F0 7E xx 09 01 F7; XG System On F0 43 1n 4C 00 00 7E 00 F7
-        const bool gmOn = size >= 6 && d[1] == 0x7E && d[3] == 0x09 && d[4] == 0x01;
-        const bool xgOn = size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && d[4] == 0 && d[5] == 0 && d[6] == 0x7E;
-        if (gmOn || xgOn)
+        if (isSystemOn (d, size))
         {
             reset();
             return;
@@ -159,7 +164,9 @@ void Channel::midi (const uint8_t* d, size_t size)
     switch (status)
     {
         case 0x90:
-            if (p != nullptr)
+            // a note for an instrument not yet read waits: before, the one it had played it (the user heard "a piano sound" for a kit's
+            // first bars, 2026-12-18)
+            if (p != nullptr && (b == 0 || heldFor_.load() == wanted_.load()))
                 b > 0 ? p->noteOn (a, b) : p->noteOff (a);
             break;
         case 0x80:
@@ -209,6 +216,7 @@ void Channel::takeUp()
             current_->allSoundOff();
         Player* old = current_;
         current_ = p;
+        heldFor_.store (nextFor_);
         apply (*current_);
         if (old != nullptr)
             retired_.store (old); // the loader emptied it before it handed over p
@@ -238,7 +246,10 @@ std::string Channel::load()
         path = sf2Preset (path, a.msb, a.program, isDrums);
     std::string problem;
     if (path == path_ && handed_ && !path.empty())
-        return {}; // the same instrument under another address
+    {
+        heldFor_.store (w); // the same instrument under another address: it plays it already
+        return {};
+    }
     path_ = path;
     handed_ = true;
     auto player = std::make_unique<Player>();
@@ -252,6 +263,7 @@ std::string Channel::load()
             problem = path + ": " + errors.front() + (errors.size() > 1 ? " (and " + std::to_string (errors.size() - 1) + " more)" : "");
     }
     player->prepare (rate_, block_);
+    nextFor_ = w;
     next_.store (player.release());
     return problem;
 }

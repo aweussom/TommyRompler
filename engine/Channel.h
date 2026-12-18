@@ -31,7 +31,11 @@ public:
     void setStartVolume (int v) { startVolume_ = v; }
     void prepare (double rate, int maxBlock);
 
-    /** One MIDI message: a channel message (its channel is taken as this one's), or a whole SysEx from F0 to F7. */
+    /** GM or XG System On. A host gives one first among messages at the same moment: a song's two tracks may put it after the bank and
+        program at the same tick, and it would wipe them. */
+    static bool isSystemOn (const uint8_t* d, size_t size);
+    /** One MIDI message: a channel message (its channel is taken as this one's), or a whole SysEx from F0 to F7. A note waits for its
+        instrument: until the one wanted is read and taken up, it is not played (nothing else is played in its place). */
     void midi (const uint8_t* data, size_t size);
     /** Adds n frames to l and r. */
     void render (float* l, float* r, int n);
@@ -72,6 +76,8 @@ private:
     // what is wanted, packed (msb << 16 | lsb << 8 | program, + 1 << 24 for drums); what load() read last
     std::atomic<int> wanted_ { -1 }, loaded_ { -2 };
     Player* current_ = nullptr;                                      // the audio thread's
+    int nextFor_ = -1;                                               // what next_ was read for (written before next_)
+    std::atomic<int> heldFor_ { -3 };                                // what current_ plays: a note for anything else waits
     std::atomic<Player*> next_ { nullptr }, retired_ { nullptr };    // handed over, and handed back to be deleted
     std::string path_; // the loader's
     bool handed_ = false;

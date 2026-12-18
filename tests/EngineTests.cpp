@@ -507,6 +507,52 @@ TEST_CASE ("The plug-in offline: a program and a note at the same moment, the no
         CHECK (b.getMagnitude (0, 512) > 0.01f);
 }
 
+TEST_CASE ("A note waits for its instrument: until the one wanted is read, nothing else plays it", "[channel]")
+{
+    // the user heard "a piano sound" for a drum kit's first bars: the instrument from before played its notes while the kit was read
+    Shelf shelf ("melodic * * 0 piano.sfz\nmelodic * * 33 bass.sfz\n", { { "piano.sfz", 0 }, { "bass.sfz", -12 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Channel c (library, pool);
+    c.prepare (kRate, 512);
+    send (c, { 0x90, 60, 127 });
+    CHECK (level (c) > -10); // the piano, read
+    const uint8_t program[] { 0xC0, 33 }, note[] { 0x90, 62, 127 }, off[] { 0x90, 60, 0 }, sound[] { 0xB0, 120, 0 };
+    c.midi (off, 2);
+    c.midi (sound, 3);
+    c.midi (program, 2); // the bass, not read yet
+    c.midi (note, 3);
+    CHECK (level (c) < -100);
+    while (c.pending())
+        c.load();
+    c.midi (note, 3);
+    CHECK (level (c) > -25); // read: it plays
+}
+
+TEST_CASE ("The plug-in: a GM System On at the same moment as the bank and program goes first, and keeps them", "[channel]")
+{
+    // a song's two tracks at tick 0: the bank and program on one, GM System On on the other, after them (JJazzLab, 2026-12-18)
+    for (const bool offline : { false, true })
+    {
+        PluginProcessor p;
+        p.setNonRealtime (offline);
+        p.prepareToPlay (kRate, 512);
+        juce::AudioBuffer<float> b (2, 512);
+        juce::MidiBuffer m;
+        m.addEvent (juce::MidiMessage::controllerEvent (10, 0, 127), 0);
+        m.addEvent (juce::MidiMessage::controllerEvent (10, 32, 8), 0);
+        m.addEvent (juce::MidiMessage::programChange (10, 73), 0);
+        const uint8_t gm[] { 0xF0, 0x7E, 0x7F, 0x09, 0x01, 0xF7 };
+        m.addEvent (gm, 6, 0);
+        p.processBlock (b, m);
+        const auto a = p.channel().address();
+        CHECK (a.msb == 127);
+        CHECK (a.lsb == 8);
+        CHECK (a.program == 73);
+    }
+}
+
 // an SFZ or a whole GM/XG song and a MIDI file to a WAV: build/rompler.exe (tools/Render.cpp)
 
 TEST_CASE ("probe: kits", "[.probe]")

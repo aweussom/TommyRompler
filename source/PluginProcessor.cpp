@@ -85,9 +85,10 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
     float* l = buffer.getWritePointer (0);
     float* r = buffer.getWritePointer (1);
     const bool offline = isNonRealtime();
-    int at = 0;
-    for (const auto meta : midi) // each event on its own frame
+    int at = 0, systemOnSent = -1;
+    for (auto it = midi.begin(); it != midi.end(); ++it) // each event on its own frame
     {
+        const auto meta = *it;
         const int when = juce::jlimit (0, buffer.getNumSamples(), meta.samplePosition);
         if (when > at)
         {
@@ -96,6 +97,15 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
             channel_.render (l + at, r + at, when - at);
         }
         at = std::max (at, when);
+        if (meta.samplePosition != systemOnSent) // a System On goes first among the events at its moment (ts::Channel::isSystemOn)
+        {
+            systemOnSent = meta.samplePosition;
+            for (auto j = it; j != midi.end() && (*j).samplePosition == meta.samplePosition; ++j)
+                if (ts::Channel::isSystemOn ((*j).data, size_t ((*j).numBytes)))
+                    channel_.midi ((*j).data, size_t ((*j).numBytes));
+        }
+        if (ts::Channel::isSystemOn (meta.data, size_t (meta.numBytes)))
+            continue;
         if (offline && channel_.pending())
             loadNow();
         channel_.midi (meta.data, size_t (meta.numBytes));

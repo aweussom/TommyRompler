@@ -12,4 +12,8 @@
 - Audio thread: `Player::render` and the MIDI calls allocate nothing. `load` and `prepare` happen with the audio stopped.
 - CC120, CC121 and CC123 act at once; nothing is kept from one song to the next (a host seeking sends them, then the whole state).
 - A release is never shorter than 5 ms.
+- A GM or XG System On goes first among the messages at its moment: a song's tracks may put it after the bank and program at the same
+  tick (JJazzLab, 2026-12-18).
+- A note waits for its instrument: until the one wanted is read, nothing plays it, never the instrument from before (the user heard "a
+  piano sound" for a kit's first bars, 2026-12-18).
 - Tests open no sound card: `common/build.ps1 sampler/TommyRompler -Test`.

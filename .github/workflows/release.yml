@@ -1,0 +1,13 @@
+# Builds TommyRompler on GitHub with TommyCommon's workflow: a tag v1.2.3 makes that release; "Run workflow" only builds, to try.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+jobs:
+  plugin:
+    uses: aweussom/TommyCommon/.github/workflows/plugin.yml@main
+    with:
+      folder: sampler/TommyRompler
+    permissions:
+      contents: write

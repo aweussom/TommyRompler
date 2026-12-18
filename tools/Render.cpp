@@ -9,12 +9,13 @@
 //     --rate <hz> (48000)  --tail <seconds> (3)
 // Writes 32-bit float WAV: a hot kit peaks above 0 dBFS, and a fixed-point file would clip it. Tells which instrument each channel took, and what it could not find.
 #include <cmath>
-#include <Channel.h>
+#include <Multi.h>
 #include <Libraries.h>
 #include <Sfz.h>
 
 #include <juce_audio_formats/juce_audio_formats.h>
 
+#include <array>
 #include <iostream>
 #include <map>
 
@@ -128,17 +129,17 @@ int main (int argc, char* argv[])
         return fail ("cannot read " + midiFile.getFullPathName());
 
     constexpr int kBlock = 128;
-    std::vector<std::unique_ptr<ts::Channel>> channels;
+    ts::Multi synth (library, rompler::sharedPool());
     for (int c = 1; c <= 16; ++c)
     {
-        channels.push_back (std::make_unique<ts::Channel> (library, rompler::sharedPool()));
-        auto& ch = *channels.back();
+        auto& ch = synth.part (c - 1);
         if (modes.count (c))
             ch.setMode (modes[c]);
         if (single) // an SFZ as it is: 0 dB through the channel, also after a System On, not GM's volume 100 (-4.2 dB)
             ch.setStartVolume (127);
-        ch.prepare (rate, kBlock);
     }
+    synth.prepare (rate, kBlock);
+    std::array<bool, 16> used {}; // a channel is told about once it has had a message
     const double end = events.getEndTime() + tail;
     const int total = int (end * rate) + kBlock;
     std::vector<juce::AudioBuffer<float>> parts (16);
@@ -150,13 +151,13 @@ int main (int argc, char* argv[])
     std::map<int, std::string> told; // channel: what it was told last
     auto settle = [&] {
         for (int c = 0; c < 16; ++c)
-            while (channels[size_t (c)]->pending())
+            while (synth.part (c).pending())
             {
-                const auto problem = channels[size_t (c)]->load();
-                auto& ch = *channels[size_t (c)];
+                const auto problem = synth.part (c).load();
+                auto& ch = synth.part (c);
                 const auto text = (ch.drums() ? "drums " : "") + ch.address().text() + " -> " + (ch.instrument().empty() ? "(none)" : ch.instrument())
                                   + (problem.empty() ? "" : "  ! " + problem);
-                if (ch.channel() > 0 && told[c] != text)
+                if (used[size_t (c)] && told[c] != text)
                     std::cout << "ch" << (c + 1) << " " << text << "\n";
                 told[c] = text;
                 float l[kBlock] {}, r[kBlock] {};
@@ -168,8 +169,10 @@ int main (int argc, char* argv[])
         while (at < frame)
         {
             const int n = std::min (kBlock, frame - at);
+            std::array<float*, 32> outs {};
             for (int c = 0; c < 16; ++c)
-                channels[size_t (c)]->render (parts[size_t (c)].getWritePointer (0, at), parts[size_t (c)].getWritePointer (1, at), n);
+                outs[size_t (2 * c)] = parts[size_t (c)].getWritePointer (0, at), outs[size_t (2 * c + 1)] = parts[size_t (c)].getWritePointer (1, at);
+            synth.render (nullptr, nullptr, outs.data(), n);
             at += n;
         }
     };
@@ -178,15 +181,9 @@ int main (int argc, char* argv[])
         const auto& m = events.getEventPointer (next)->message;
         renderTo (std::min (total, int (std::llround (m.getTimeStamp() * rate)))); // rounded: 8.2 s is 393599.99999 samples
         settle(); // what earlier events asked for, before this one plays
-        if (m.isSysEx())
-        {
-            std::vector<uint8_t> raw (size_t (m.getRawDataSize()));
-            std::memcpy (raw.data(), m.getRawData(), raw.size());
-            for (auto& ch : channels)
-                ch->midi (raw.data(), raw.size());
-        }
-        else if (m.getChannel() > 0)
-            channels[size_t (m.getChannel() - 1)]->midi (m.getRawData(), size_t (m.getRawDataSize()));
+        if (m.getChannel() > 0)
+            used[size_t (m.getChannel() - 1)] = true;
+        synth.midi (m.getRawData(), size_t (m.getRawDataSize()));
         // an instrument is read before the next moment of sound, as a host rendering offline would
         if (next + 1 == events.getNumEvents() || events.getEventPointer (next + 1)->message.getTimeStamp() > m.getTimeStamp())
             settle();

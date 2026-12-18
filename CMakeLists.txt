@@ -6,7 +6,7 @@ project(TommyRompler VERSION 0.1.0 LANGUAGES C CXX RC)
 include(../../common/cmake/TommyInstrument.cmake) # JUCE, the compiler's options
 
 # the engine: its own code and JUCE's sound file reading, nothing of the plug-in's
-add_library(SamplerEngine STATIC engine/Sfz.cpp engine/Samples.cpp engine/Player.cpp engine/Library.cpp engine/Channel.cpp engine/Sf2.cpp
+add_library(SamplerEngine STATIC engine/Sfz.cpp engine/Samples.cpp engine/Player.cpp engine/Library.cpp engine/Channel.cpp engine/Multi.cpp engine/Sf2.cpp
   engine/JuceReader.cpp)
 target_include_directories(SamplerEngine PUBLIC engine)
 target_compile_options(SamplerEngine PRIVATE /utf-8 /W4 /arch:AVX2 /fp:precise)

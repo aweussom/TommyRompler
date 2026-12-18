@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <PluginProcessor.h>
+#include <Multi.h>
 #include <Player.h>
 #include <Sf2.h>
 #include <Sfz.h>
@@ -550,6 +551,90 @@ TEST_CASE ("The plug-in: a GM System On at the same moment as the bank and progr
         CHECK (a.msb == 127);
         CHECK (a.lsb == 8);
         CHECK (a.program == 73);
+    }
+}
+
+TEST_CASE ("Sixteen parts: each channel its own instrument; SysEx to all; level, pan, mute, solo and an output of its own", "[multi]")
+{
+    Shelf shelf ("melodic * * 0 piano.sfz\nmelodic * * 33 bass.sfz\ndrums * * * kit.sfz\n", { { "piano.sfz", 0 }, { "bass.sfz", -12 }, { "kit.sfz", -24 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Multi m (library, pool);
+    m.prepare (kRate, 512);
+    const auto settle = [&] {
+        while (m.pending())
+        {
+            m.load();
+            float l[1] {}, r[1] {};
+            m.render (l, r, nullptr, 0);
+        }
+    };
+    const auto play = [&] (std::initializer_list<std::vector<uint8_t>> messages, float* const* outs = nullptr) {
+        settle();
+        for (const auto& b : messages)
+            m.midi (b.data(), b.size());
+        std::vector<float> l (size_t (0.1 * kRate)), r (l.size());
+        for (size_t at = 0; at < l.size(); at += 512)
+            m.render (l.data() + at, r.data() + at, outs, int (std::min<size_t> (512, l.size() - at)));
+        for (int c = 0; c < 16; ++c) // quiet again for the next
+        {
+            const uint8_t off[] { uint8_t (0xB0 | c), 120, 0 };
+            m.midi (off, 3);
+        }
+        return std::pair { db (rms (l, 0.05)), db (rms (r, 0.05)) };
+    };
+    settle();
+    CHECK (m.part (9).drums());   // channel 10: a kit from the start
+    CHECK (!m.part (0).drums());
+    for (int c = 0; c < 16; ++c)
+    {
+        const uint8_t full[] { uint8_t (0xB0 | c), 7, 127 };
+        m.midi (full, 3);
+    }
+    const double piano = play ({ { 0x90, 60, 127 } }).first;
+    CHECK (piano > -10);
+    CHECK (play ({ { 0x99, 38, 127 } }).first - piano == Catch::Approx (-24).margin (0.5)); // channel 10: the kit
+    m.midi (std::array<uint8_t, 2> { 0xC3, 33 }.data(), 2); // channel 4 the bass; channel 1 stays the piano
+    CHECK (play ({ { 0x93, 60, 127 } }).first - piano == Catch::Approx (-12).margin (0.5));
+    CHECK (play ({ { 0x90, 60, 127 } }).first - piano == Catch::Approx (0).margin (0.5));
+
+    SECTION ("a SysEx goes to every part: GM System On puts each back on its default")
+    {
+        m.midi (std::array<uint8_t, 6> { 0xF0, 0x7E, 0x7F, 0x09, 0x01, 0xF7 }.data(), 6);
+        settle();
+        CHECK (m.part (3).address().program == 0);
+        CHECK (m.part (9).drums());
+    }
+    SECTION ("level, pan, mute and solo")
+    {
+        m.mix (0).gain = 0.5f;
+        CHECK (play ({ { 0x90, 60, 127 } }).first - piano == Catch::Approx (-6.02).margin (0.1));
+        m.mix (0).gain = 1.0f;
+        m.mix (0).pan = 1.0f; // right: the left side goes
+        const auto [l, r] = play ({ { 0x90, 60, 127 } });
+        CHECK (l < -100);
+        CHECK (r - piano == Catch::Approx (0).margin (0.5));
+        m.mix (0).pan = 0.0f;
+        m.mix (0).mute = true;
+        CHECK (play ({ { 0x90, 60, 127 } }).first < -100);
+        m.mix (0).mute = false;
+        m.mix (3).solo = true; // a solo elsewhere: channel 1 goes quiet, channel 4 plays
+        CHECK (play ({ { 0x90, 60, 127 } }).first < -100);
+        CHECK (play ({ { 0x93, 60, 127 } }).first - piano == Catch::Approx (-12).margin (0.5));
+    }
+    SECTION ("an output of its own: not in the mix")
+    {
+        std::vector<float> ownL (size_t (0.1 * kRate)), ownR (ownL.size());
+        std::array<float*, 32> outs {};
+        outs[2 * 0] = ownL.data(), outs[2 * 0 + 1] = ownR.data();
+        // the helper renders in blocks of 512 from the start of the buffers it is given: one block is enough for this check
+        settle();
+        m.midi (std::array<uint8_t, 3> { 0x90, 60, 127 }.data(), 3);
+        std::vector<float> l (512), r (512);
+        m.render (l.data(), r.data(), outs.data(), 512);
+        CHECK (db (rms (l)) < -100);
+        CHECK (db (rms (std::vector<float> (ownL.begin(), ownL.begin() + 512))) > -20);
     }
 }
 

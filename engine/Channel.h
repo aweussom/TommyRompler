@@ -46,6 +46,8 @@ public:
     std::string load();
 
     int channel() const { return channel_; } // 1..16, 0 before any message
+    /** Which channel this is, before any message: drums or not, and the drum setup, follow it. */
+    void setChannel (int c);
     Address address() const;                 // the wanted one
     bool drums() const;
     const std::string& instrument() const { return path_; } // the loader's last; "" if none fitted

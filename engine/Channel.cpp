@@ -63,6 +63,14 @@ bool Channel::drums() const
     return (channel_ == 9 || channel_ == 10) && msb_ == 0;
 }
 
+void Channel::setChannel (int c)
+{
+    const bool before = drums();
+    channel_ = c;
+    if (drums() != before)
+        want ({ msb_, lsb_, program_ });
+}
+
 void Channel::want (Address a) { wanted_.store (pack (a, drums())); }
 
 void Channel::setMode (Mode m)

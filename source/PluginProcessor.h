@@ -26,6 +26,10 @@ public:
     juce::String instrumentName (int part) const;
     /** The library every copy shares, read once in a process. */
     static const ts::Library& library();
+    /** What the library can play, for the browser: read once with it. */
+    static const std::vector<ts::Item>& items();
+    /** Plays an item on a part (0..15), or on the one channel (-1): its bank MSB, LSB and program, as a host would send them. */
+    void choose (int part, const ts::Item&);
 
     void prepareToPlay (double rate, int block) override;
     void releaseResources() override {}

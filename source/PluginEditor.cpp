@@ -25,7 +25,19 @@ PluginEditor::PluginEditor (PluginProcessor& p) : AudioProcessorEditor (p), proc
     addAndMakeVisible (mode_);
     modeAttachment_ = std::make_unique<State::ComboBoxAttachment> (p.state, "mode", mode_);
     single_.setColour (juce::Label::textColourId, tw::colours::text);
+    single_.onClick = [this] { browse (-1); };
+    single_.setMouseCursor (juce::MouseCursor::PointingHandCursor);
     addAndMakeVisible (single_);
+    chooseSingle_.setTooltip ("Choose what this channel plays, by category.");
+    chooseSingle_.onClick = [this] { browse (-1); };
+    addAndMakeVisible (chooseSingle_);
+    browser_ = std::make_unique<Browser> (
+        PluginProcessor::items(), [this] (const ts::Item& item) { processor_.choose (browsing_, item); },
+        [this] {
+            browsing_ = -2;
+            browser_->setVisible (false);
+        });
+    addChildComponent (*browser_);
 
     for (int c = 0; c < 16; ++c)
     {
@@ -34,7 +46,9 @@ PluginEditor::PluginEditor (PluginProcessor& p) : AudioProcessorEditor (p), proc
         row.number.setJustificationType (juce::Justification::centred);
         row.number.setColour (juce::Label::textColourId, tw::colours::text);
         row.name.setColour (juce::Label::textColourId, tw::colours::text);
-        row.name.setTooltip ("What this channel plays, chosen by its bank and program from the libraries.");
+        row.name.setTooltip ("What this channel plays. Click to choose, by category.");
+        row.name.onClick = [this, c] { browse (c); };
+        row.name.setMouseCursor (juce::MouseCursor::PointingHandCursor);
         row.out.setColour (juce::Label::textColourId, tw::colours::dim);
         row.out.setJustificationType (juce::Justification::centred);
         row.out.setTooltip ("Where it goes: the mix, or an output of its own when the host turns that on.");
@@ -98,12 +112,29 @@ PluginEditor::~PluginEditor()
     setLookAndFeel (nullptr);
 }
 
+void PluginEditor::browse (int part)
+{
+    browsing_ = part;
+    const bool drums = part >= 0 ? processor_.multi().part (part).drums() : processor_.channel().drums();
+    const auto a = part >= 0 ? processor_.multi().part (part).address() : processor_.channel().address();
+    browser_->show (part >= 0 ? "Channel " + juce::String (part + 1) : juce::String ("The channel"), a, drums);
+    browser_->setBounds (getLocalBounds());
+    browser_->setVisible (true);
+    browser_->toFront (true);
+}
+
 void PluginEditor::layout()
 {
+    if (browsing_ != -2 && (browsing_ >= 0) != processor_.sixteenParts()) // the parts changed under it
+    {
+        browser_->setVisible (false);
+        browsing_ = -2;
+    }
     const bool sixteen = processor_.sixteenParts();
     shownSixteen_ = sixteen;
     mode_.setVisible (!sixteen);
     single_.setVisible (!sixteen);
+    chooseSingle_.setVisible (!sixteen);
     for (int c = 0; c < 16; ++c)
     {
         auto& row = *rows_[size_t (c)];
@@ -129,7 +160,10 @@ void PluginEditor::resized()
 {
     parts_.setBounds (getWidth() - kMargin - 90, 16, 90, 26);
     mode_.setBounds (getWidth() - kMargin - 90 - 10 - 110, 16, 110, 26);
-    single_.setBounds (kMargin, kHeader + kHeading, getWidth() - 2 * kMargin, 28);
+    chooseSingle_.setBounds (getWidth() - kMargin - 100, kHeader + kHeading, 100, 28);
+    single_.setBounds (kMargin, kHeader + kHeading, getWidth() - 3 * kMargin - 100, 28);
+    if (browser_ != nullptr)
+        browser_->setBounds (getLocalBounds());
     layout();
 }
 

@@ -100,4 +100,5 @@ def main(ins):
     print(f"library/gm-discord.tsv: {len(out)} lines; Mega Voices with no kind: {', '.join(unplaced) or 'none'}")
 
 
-main(sys.argv[1])
+if __name__ == "__main__":
+    main(sys.argv[1])

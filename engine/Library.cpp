@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <tuple>
 #include <sstream>
 
 namespace fs = std::filesystem;
@@ -128,6 +129,33 @@ void Library::addMap (const std::string& file)
         }
         std::istringstream words (line);
         std::string kind, msb, lsb, program, sfz;
+        if (line.rfind ("label", 0) == 0)
+        {
+            words >> kind >> msb >> lsb >> program;
+            std::string rest;
+            std::getline (words, rest);
+            rest.erase (0, rest.find_first_not_of (" \t"));
+            std::vector<std::string> parts;
+            for (size_t from = 0;;)
+            {
+                const auto tab = rest.find ('\t', from);
+                parts.push_back (rest.substr (from, tab == std::string::npos ? std::string::npos : tab - from));
+                if (tab == std::string::npos)
+                    break;
+                from = tab + 1;
+            }
+            Address a;
+            if (kind != "label" || !number (msb, a.msb) || !number (lsb, a.lsb) || !number (program, a.program) || parts.size() != 3
+                || parts[0].empty() || parts[2].empty())
+            {
+                problems_.push_back (where + "a label is: label <msb> <lsb> <program> <category><TAB><type><TAB><name>: " + line);
+                continue;
+            }
+            if (std::find (categories_.begin(), categories_.end(), parts[0]) == categories_.end())
+                categories_.push_back (parts[0]);
+            labels_.push_back ({ a, { parts[0], parts[1], parts[2] } });
+            continue;
+        }
         words >> kind >> msb >> lsb >> program;
         std::getline (words, sfz);
         sfz.erase (0, sfz.find_first_not_of (" \t"));
@@ -196,6 +224,78 @@ std::string Library::find (Address a, bool drums) const
     for (const auto& e : entries_)
         if (e.drums && e.msb != 126)
             return e.sfz;
+    return {};
+}
+namespace
+{
+bool kitAddress (Address a) { return a.msb == 126 || a.msb == 127; }
+} // namespace
+
+std::vector<Item> Library::items() const
+{
+    std::vector<Item> out;
+    std::map<std::tuple<bool, int, int, int>, size_t> at;
+    for (const auto& e : entries_)
+    {
+        if (e.low < 0 || (e.drums && (e.msb < 0 || e.lsb < 0)))
+            continue;
+        for (int p = e.low; p <= e.high; ++p)
+        {
+            const Address a { std::max (e.msb, 0), std::max (e.lsb, 0), p };
+            const auto key = std::make_tuple (e.drums, a.msb, a.lsb, a.program);
+            if (!at.count (key))
+            {
+                at[key] = out.size();
+                out.push_back ({ e.drums, a, {}, {}, {}, {} });
+            }
+        }
+    }
+    for (auto& i : out)
+    {
+        i.sfz = find (i.address, i.drums); // the one that plays there
+        auto stem = fromPath (toPath (i.sfz).stem()); // a kit folder's name after its numbers, else the file's
+        if (stem.size() > 12 && stem[3] == '-' && stem[7] == '-' && stem[11] == '-')
+            stem = stem.substr (12);
+        i.name = stem;
+        for (const auto& [a, label] : labels_) // the later wins
+            if (a == i.address && kitAddress (a) == i.drums)
+            {
+                i.category = label.category;
+                i.type = label.type;
+                i.name = label.name;
+            }
+    }
+    auto rank = [&] (const std::string& c) {
+        const auto f = std::find (categories_.begin(), categories_.end(), c);
+        return c.empty() ? int (categories_.size()) + 1 : int (f - categories_.begin());
+    };
+    std::stable_sort (out.begin(), out.end(), [&] (const Item& a, const Item& b) {
+        if (rank (a.category) != rank (b.category))
+            return rank (a.category) < rank (b.category);
+        if (a.drums != b.drums)
+            return b.drums;
+        if (a.type != b.type)
+            return a.type < b.type;
+        return a.name < b.name;
+    });
+    return out;
+}
+
+std::string Library::nameOf (Address a, bool drums) const
+{
+    if (kitAddress (a) != drums)
+        return {};
+    // only what plays at the address itself, not a stand-in for it (a kit not there gives the standard kit)
+    bool there = false;
+    for (const auto& e : entries_)
+        there = there
+             || (e.drums == drums && (e.msb == a.msb || (!drums && e.msb < 0)) && (e.lsb == a.lsb || (!drums && e.lsb < 0)) && e.low >= 0
+                 && a.program >= e.low && a.program <= e.high);
+    if (!there)
+        return {};
+    for (auto l = labels_.rbegin(); l != labels_.rend(); ++l)
+        if (l->first == a)
+            return l->second.name;
     return {};
 }
 } // namespace ts

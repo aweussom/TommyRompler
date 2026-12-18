@@ -6,14 +6,16 @@
 - Notes above 95 on a Mega Voice channel (JJazzLab's note, 2026-12-18): find out whether they are pitches.
 - A parameter table in the bundle for JJazzLab, as TommyFX has: today only "Mode" (Auto | Melodic | Drums).
 - Interpolation: four-point Hermite now; a windowed sinc at load for unlooped samples would be cleaner.
-- Streaming from disk, if the banks outgrow RAM. A panel; today the host's generic one.
+- Streaming from disk, if the banks outgrow RAM.
 - The closed program's switch-over: render TommyDrums' kits through `rompler render` and through the closed program's Sampler.cpp and compare
   (the sampling tool's playback tests can take another player).
 
 - Sixteen parts (the user, 2026-12-18: "noe som ligner veldig mye på Kontakt/Halion", with the sixteen channels in the plug-in too):
   done in the engine (ts::Multi), the plug-in (Parts 1 | 16, outputs Part 1..16) and the program TommyRompler.exe. Open:
   - the installer: put TommyRompler.exe in, with a Start menu entry;
-  - a part's instrument chosen from a list of the libraries' names, and an SFZ or SF2 loaded into a part from a file, as Kontakt does;
+  - the browser (categories, types, a list; labels in the maps, `tools/make_labels.py`) is done. Open: an SFZ or SF2 loaded into a part
+    from a file, as Kontakt does (the part then plays the file, not an address; kept in the project); the rack shows the bank MSB only,
+    not the LSB;
   - Auto takes channel 9 as drums as well (Yamaha's styles): a plain GM file with a melody on channel 9 gets a kit. A choice per part;
   - a program change on the fly is silent until the instrument is read (a note waits for its instrument): read ahead what a song asks.
 

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <PluginProcessor.h>
+#include <PluginEditor.h>
 #include <Multi.h>
 #include <Player.h>
 #include <Sf2.h>
@@ -441,6 +442,44 @@ TEST_CASE ("The library: the most exact entry wins, and kits come from their fol
     CHECK (library.find ({ 126, 0, 0 }, true).empty()); // percussion is never a stand-in
 }
 
+TEST_CASE ("The library's labels: a browser's names and categories, for the exact addresses only", "[library]")
+{
+    Shelf shelf ("melodic * * * any.sfz\nmelodic 0 0 1-2 two.sfz\nmelodic 8 0 5 own.sfz\n"
+                 "label 8 0 5\tStrings\tLive!\tWarm Strings\nlabel 0 0 1\tPiano\tRegular\tGrand One\n"
+                 "label 127 0 0\tDrum Kit\tDrums\tThe Standard\nlabel 0 0 9\tPiano\tRegular\tNot Here\n"
+                 "label 0 0 2 Piano Regular Spaces\nlabel 8 0 5\tStrings\tCool!\tWarmer Strings\n",
+                 { { "any.sfz", 0 }, { "two.sfz", 0 }, { "own.sfz", 0 } });
+    const auto kits = shelf.folder.getFile().getChildFile ("kits");
+    for (const char* kit : { "127-000-000-Standard", "127-000-001-Unlabelled" })
+        kits.getChildFile (kit).createDirectory(), kits.getChildFile (kit).getChildFile (juce::String (kit) + ".sfz").replaceWithText ("<region> sample=*sine");
+    ts::Library library;
+    library.add (shelf.folder.getFile().getFullPathName().toStdString());
+    REQUIRE (library.problems().size() == 1); // the label without tabs, told
+    CHECK (juce::String (library.problems()[0]).contains ("Spaces"));
+
+    const auto items = library.items(); // the stars give none; a range gives each; a label without an instrument gives none
+    REQUIRE (items.size() == 5);
+    auto at = [&] (size_t i, ts::Address a, bool drums, const char* name, const char* category, const char* type) {
+        INFO (i);
+        CHECK (items[i].address == a);
+        CHECK (items[i].drums == drums);
+        CHECK (items[i].name == name);
+        CHECK (items[i].category == category);
+        CHECK (items[i].type == type);
+    };
+    // the categories in the labels' order (Strings came first), the unlabelled last; a later label for an address wins
+    at (0, { 8, 0, 5 }, false, "Warmer Strings", "Strings", "Cool!");
+    at (1, { 0, 0, 1 }, false, "Grand One", "Piano", "Regular");
+    at (2, { 127, 0, 0 }, true, "The Standard", "Drum Kit", "Drums");
+    at (3, { 0, 0, 2 }, false, "two", "", "");                 // the file's name
+    at (4, { 127, 0, 1 }, true, "Unlabelled", "", "");          // the kit folder's name after its numbers
+    CHECK (library.nameOf ({ 8, 0, 5 }, false) == "Warmer Strings");
+    CHECK (library.nameOf ({ 0, 0, 2 }, false).empty());
+    CHECK (library.nameOf ({ 0, 0, 9 }, false).empty());  // labelled, but "any.sfz" plays there as a stand-in
+    CHECK (library.nameOf ({ 127, 0, 0 }, false).empty()); // a kit's label is not an instrument's
+    CHECK (juce::String (library.find ({ 8, 0, 5 }, false)).endsWith ("own.sfz")); // a label plays nothing and changes nothing
+}
+
 TEST_CASE ("A channel: the program chooses, the controllers and the kit levels carry over, GM System On starts afresh", "[channel]")
 {
     Shelf shelf ("melodic * * 0 piano.sfz\nmelodic * * 33 bass.sfz\ndrums * * * kit.sfz\n", { { "piano.sfz", 0 }, { "bass.sfz", -12 }, { "kit.sfz", -24 } });
@@ -751,6 +790,16 @@ TEST_CASE ("snapshot: the panel to a PNG (TOMMYROMPLER_SNAPSHOT)", "[.snapshot]"
     out.deleteFile();
     juce::FileOutputStream stream (out);
     juce::PNGImageFormat().writeImageToStream (image, stream);
+    stream.flush();
+
+    // the browser, for channel 10 (a kit)
+    dynamic_cast<PluginEditor&> (*editor).browse (9);
+    juce::MessageManager::getInstance()->runDispatchLoopUntil (120);
+    const auto browser = editor->createComponentSnapshot (editor->getLocalBounds());
+    const auto second = out.getSiblingFile (out.getFileNameWithoutExtension() + "-browser.png");
+    second.deleteFile();
+    juce::FileOutputStream again (second);
+    juce::PNGImageFormat().writeImageToStream (browser, again);
 }
 
 // an SFZ or a whole GM/XG song and a MIDI file to a WAV: build/rompler.exe (tools/Render.cpp)

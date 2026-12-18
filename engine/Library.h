@@ -5,6 +5,11 @@
 //   $NAME = path                                   a name for a folder, used as $NAME/... below
 //   melodic  <msb> <lsb> <program>  <file.sfz>     an instrument; * for any; a program can be a range, 40-47
 //   drums    <msb> <lsb> <program>  <file.sfz>     a drum kit
+//   label    <msb> <lsb> <program>  <category><TAB><type><TAB><name>
+//                                                  what the instrument at that address is called and where a browser shows it;
+//                                                  categories are shown in the order their first label comes. Tabs, as names
+//                                                  have spaces. A label names; it plays nothing. One at MSB 126 or 127 names a
+//                                                  kit, any other an instrument, as for kit folders.
 // A kit folder is named MMM-LLL-PPP-Name (bank MSB, LSB, program, all from 0) and holds MMM-LLL-PPP-Name.sfz: such folders are found
 // directly in a library folder, or in a folder below it.
 //
@@ -23,6 +28,14 @@ struct Address
     std::string text() const;
 };
 
+/** One instrument the libraries can play, for a browser. */
+struct Item
+{
+    bool drums = false;
+    Address address;
+    std::string name, category, type, sfz; // category "" when no label gives one
+};
+
 class Library
 {
 public:
@@ -32,6 +45,12 @@ public:
         the same as 127; then the bank's first kit, the standard kit 127/0/0, any kit. Percussion (126) is never a stand-in. */
     std::string find (Address a, bool drums) const;
     size_t size() const { return entries_.size(); }
+    /** Everything a program change reaches, one per address and kind: a kit folder, or a map line with its program (or range) given;
+        a star in its bank is listed as 0 (GM's melodic lines are "melodic 0 * 5"). A drums line with a star is not listed. The
+        instrument is the one find() gives. Sorted by category (in the labels' order; those without one last), then type, then name. */
+    std::vector<Item> items() const;
+    /** The label's name for what plays at an address, if a label names it; else "". */
+    std::string nameOf (Address a, bool drums) const;
     const std::vector<std::string>& problems() const { return problems_; }
 
 private:
@@ -41,10 +60,16 @@ private:
         int msb = -1, lsb = -1, low = -1, high = -1; // -1: any
         std::string sfz;
     };
+    struct Label
+    {
+        std::string category, type, name;
+    };
     void addMap (const std::string& file);
     void addKits (const std::string& folder, int depth);
 
     std::vector<Entry> entries_;
+    std::vector<std::pair<Address, Label>> labels_; // a later one for the same address wins
+    std::vector<std::string> categories_; // in the order their first label came
     std::vector<std::string> problems_;
 };
 } // namespace ts

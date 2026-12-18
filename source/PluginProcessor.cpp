@@ -62,6 +62,20 @@ const ts::Library& PluginProcessor::library()
     return l;
 }
 
+const std::vector<ts::Item>& PluginProcessor::items()
+{
+    static const std::vector<ts::Item> i = library().items();
+    return i;
+}
+
+void PluginProcessor::choose (int part, const ts::Item& item)
+{
+    const int c = part >= 0 ? part : juce::jmax (0, channel_.channel() - 1);
+    send ({ uint8_t (0xB0 | c), 0, uint8_t (item.address.msb) });
+    send ({ uint8_t (0xB0 | c), 32, uint8_t (item.address.lsb) });
+    send ({ uint8_t (0xC0 | c), uint8_t (item.address.program) });
+}
+
 PluginProcessor::PluginProcessor()
     : AudioProcessor (buses()), Thread ("TommyRompler loader"), state (*this, nullptr, "TommyRompler", layout()),
       channel_ (library(), rompler::sharedPool()), multi_ (library(), rompler::sharedPool())
@@ -131,14 +145,17 @@ juce::String PluginProcessor::instrumentName (int part) const
 
 void PluginProcessor::named()
 {
-    const auto name = [] (const std::string& path) {
+    const auto name = [] (const ts::Channel& c) { // the label's name for its address, else the file's
+        const auto& path = c.instrument();
+        if (const auto labelled = library().nameOf (c.address(), c.drums()); !labelled.empty() && !path.empty())
+            return juce::String::fromUTF8 (labelled.c_str());
         return path.empty() ? juce::String() : juce::File (juce::String::fromUTF8 (path.c_str())).getFileNameWithoutExtension();
     };
-    juce::String one = name (channel_.instrument());
+    juce::String one = name (channel_);
     std::array<juce::String, 16> parts;
     if (multiReady_)
         for (int c = 0; c < ts::Multi::kParts; ++c)
-            parts[size_t (c)] = name (multi_.part (c).instrument());
+            parts[size_t (c)] = name (multi_.part (c));
     const juce::SpinLock::ScopedLockType lock (names_);
     name_ = one;
     partNames_ = parts;

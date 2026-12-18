@@ -32,6 +32,17 @@ sound files (`engine/JuceReader.cpp`). The plug-in around it is GPL-3.0-or-later
 Each part goes into the mix, or out on an output of its own: the plug-in has sixteen more stereo outputs, **Part 1** to **Part 16**,
 off until the host turns them on. A part whose output is on leaves the mix.
 
+**Choosing by name.** Click what a channel plays (or **Choose...** with one part): a browser opens with the categories along the
+top, their types below them, and the instruments in a list. A click plays it at once (it sends the bank MSB, LSB and program, so a
+project keeps it as before); **Search all** looks through every category. The names and categories come from *labels* in a library
+map, one line each, tabs between the last three fields:
+
+    label <msb> <lsb> <program>	<category>	<type>	<name>
+
+A label at MSB 126 or 127 names a kit. What has no label is listed under its file's or kit folder's name, last. `tools/make_labels.py`
+writes labels from a Cakewalk instrument definition (`.ins`) whose names carry their category in brackets, as
+`MIDIGrand (Legacy Piano Live!)`; name the file it writes in `libraries.txt`.
+
 **On its own.** `TommyRompler.exe` is the same synth as a program, with sixteen parts from the start. Choose the MIDI input port
 (loopMIDI, for example) and the sound card in its Options; a small buffer keeps live playing tight. Programs that only send MIDI can
 play it that way.

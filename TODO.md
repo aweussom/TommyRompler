@@ -10,3 +10,6 @@
 - Streaming from disk, if the banks outgrow RAM. A panel; today the host's generic one.
 - The closed program's switch-over: render TommyDrums' kits through `rompler render` and through the closed program's Sampler.cpp and compare
   (the sampling tool's playback tests can take another player).
+
+- CPU (not urgent): at 4e414ea a torture test (160 drum strokes a second, block 64) costs 1.5 % of a block in the middle, 3.3 % at 999 of
+  1000, 6.4 % at worst; the old a closed program of the user's player 0.4 / 1.0 / 3.5. Next: float envelopes and gains per block.

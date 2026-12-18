@@ -1,0 +1,640 @@
+msb	lsb	program	name	styles	notes	channels
+126	8	45	PopPercKit (Drumkit Revo!SFX)	145	51505	9 10
+127	8	73	PopDrumKit (Drumkit Revo!Drums)	115	73212	10 9
+104	21	0	CFX ConcertGrand (Piano S.Art!)	105	43028	13 12 15 14 16 9 10
+127	8	17	RockDrumKit (Drumkit Revo!Drums)	104	75475	10 9
+8	2	3	SolidGuitar2 (MegaVoice E.Guitar)	97	63003	12 13 15 16 9 14
+104	22	0	C7 StudioGrand (Piano S.Art!)	97	51183	13 12 15 16 14 11 9
+8	6	3	50sVintagePick (MegaVoice E.Guitar)	92	57903	12 13 15 16 14 11
+127	8	74	VintageOpenKit (Drumkit Revo!Drums)	86	50590	10 9
+127	8	76	JazzBrushExpanded (Drumkit Revo!Drums)	83	45534	10 16 9
+8	0	16	AcousticBass (MegaVoice Bass)	81	16862	11 12 9 13 10 16 15 14
+8	10	3	60sVintage (MegaVoice E.Guitar)	72	33152	13 12 15 14 16
+8	0	6	JazzGuitar (MegaVoice E.Guitar)	68	43703	12 13 15 11 16 14
+127	0	72	SchlagerKit (Drumkit Drums)	65	59477	10 9
+8	4	17	ActiveBassFingHarm (MegaVoice Bass)	61	10164	11
+8	2	17	VintageFlat (MegaVoice Bass)	59	10267	11 12
+8	3	17	ActiveBassFingHmrOn (MegaVoice Bass)	56	8727	11 16 13
+8	0	0	NylonGuitar (MegaVoice A.Guitar)	53	37762	12 13 16 15 9 11
+126	0	46	PopLatinKit2Comp (Drumkit Live!SFX)	52	39691	9 10
+8	5	17	ActiveBassFingSlap (MegaVoice Bass)	51	10644	11
+8	1	56	PopHorns1 (MegaVoice Brass)	49	9719	16 15 14 13
+8	2	49	KinoLarge (MegaVoice Strings)	48	11886	14 12 15 13 11 16
+8	0	105	PopHoo (MegaVoice Choir)	44	2272	14 16 15
+8	5	49	KinoLargeAmbiOctCb (MegaVoice Strings)	41	9253	14 12 16 11 13 15
+8	0	100	PopHaa (MegaVoice Choir)	41	1996	14 16 15 9
+8	3	3	SingleCoilGuitar (MegaVoice E.Guitar)	39	29891	12 13 15 16
+8	2	56	PopHorns2 (MegaVoice Brass)	38	11651	15 16 13 14 9
+8	0	56	Brass (MegaVoice Brass)	37	6939	16 15 13 14 12 9 11
+127	0	69	EDM Kit (Drumkit Drums)	35	31145	10 9
+104	7	4	SuitcaseSoft (Legacy E.Piano Cool!)	35	15417	13 12 15 16
+8	5	1	SteelGuitarTwin1 (MegaVoice A.Guitar)	34	29369	12 13 15
+8	1	2	12StringGuitar (MegaVoice A.Guitar)	33	35607	13 12 15 16
+8	1	17	VintageRound (MegaVoice Bass)	33	6502	11 12
+127	8	78	JazzStickKit (Drumkit Revo!Drums)	32	18097	10
+8	0	102	PopBaa (MegaVoice Choir)	32	2620	14 16 15 9
+104	0	60	OrchestralHorns (Brass Live!)	31	2882	16 12 13 15 14 11 9
+8	6	1	SteelGuitarTwin2 (MegaVoice A.Guitar)	28	26284	12 13 14
+126	8	42	AfroCubanKit (Drumkit Revo!SFX)	27	27035	9 10
+0	116	66	SaxSection (Woodwind Live!)	27	7702	14 15 16 13 12
+127	0	48	SymphonyKit (Drumkit Live!Drums)	26	12495	10 9
+104	0	18	AllBarsOutFast (Legacy Organ Cool!)	26	4267	14 15 13 12 16
+8	14	1	D&WarmFolkTwin1 (MegaVoice A.Guitar)	25	25504	12 13 15
+8	10	1	D-FolkGuitar (MegaVoice A.Guitar)	25	24352	12 13 15 9 16
+8	1	1	SteelAcousticPick (MegaVoice A.Guitar)	25	18807	12 13 15 16 14
+127	0	60	HouseKit (Drumkit Drums)	24	14387	9 10
+127	0	66	80sPopKit (Drumkit Drums)	23	16172	10 9
+104	1	11	Vibraphone (Percussion Sweet!)	23	4193	15 16 14 13
+8	11	1	SteelAcousticFinger (MegaVoice A.Guitar)	22	17627	12 13 15 14 16
+8	1	49	SeattleStrings (MegaVoice Strings)	22	4149	14 15 11 12 13
+8	0	82	TenorSax (MegaVoice Woodwind)	22	3178	15 16 14 13
+104	0	51	PremiumPad (Legacy Pad Regular)	22	2468	14 13
+8	0	106	PopDoo (MegaVoice Choir)	22	1341	15 14 16 9
+8	0	101	PopDaa (MegaVoice Choir)	22	1311	16 14 15 9
+104	13	0	UprightPiano (Piano S.Art!)	21	9357	13 12 14 16 15
+0	112	47	Timpani (Percussion Regular)	21	4454	9 16 13 11
+104	0	73	OrchestralFlute (Legacy Woodwind Sweet!)	21	3897	15 16 13 14
+104	2	50	ButterStrings (Pad Regular)	21	1911	14 16
+8	0	17	ElectricBass (MegaVoice Bass)	20	3485	11
+8	0	120	PopHooLegato2 (MegaVoice Choir)	20	782	14 16 15 13 9
+8	6	49	KinoLargeAmbi (MegaVoice Strings)	19	4004	14 15 13 16 12 11
+104	1	18	AllBarsOutSlow (Legacy Organ Cool!)	19	889	14 13 12
+127	8	77	VintageMutedKit (Drumkit Revo!Drums)	18	12201	10 9
+127	8	75	JazzBrushKitComp (Drumkit Revo!Drumkit Drums)	18	10688	10 9
+8	4	3	50sVintageFinger (MegaVoice E.Guitar)	18	7958	12 13 15 16
+8	4	49	KinoLargeOctCb (MegaVoice Strings)	18	5231	14 15 16
+104	21	90	HandsUp! (Synth Regular)	18	4194	13 16 12 15 14
+8	3	18	ActiveBassPick (MegaVoice Bass)	18	3746	11
+104	2	89	DarkFatSaw (Pad Regular)	18	1903	14 13 15
+104	1	17	WhiterBarsSlow (Legacy Organ Cool!)	18	1885	14 13 15 12
+8	0	115	PopHaaLegato2 (MegaVoice Choir)	18	863	14 15 16
+104	1	46	OrchestralHarp (Percussion Regular)	17	3220	15 13 16 12
+104	0	17	WhiterBarsFast (Legacy Organ Cool!)	17	2944	14 13 12 15
+104	0	57	BrightTrombone (Legacy Brass Sweet!)	17	2884	16 15 14 13 12
+104	4	57	OrchTrombonesFast (Brass Live!)	17	2646	16 12 15 14 13
+104	0	89	VP Soft (Pad Regular)	17	1858	14 12 15 11 16 9
+8	3	0	FlamencoGuitar (MegaVoice A.Guitar)	16	16214	12 13 15 14 16
+8	3	48	KinoSmall (MegaVoice Strings)	16	3587	14 13 12 16
+8	0	54	GospelChoir (MegaVoice Choir)	16	2107	16 15 14
+8	0	64	Trumpet (MegaVoice Brass)	16	2055	15 16 13 14
+104	10	88	NewHeaven (Regular)	16	2007	14 16 13 15
+104	24	90	PunchyChordz (Legacy Synth Regular)	15	4425	12 16 13 14 15
+8	8	3	SlapAmpGuitar (MegaVoice E.Guitar)	14	10386	12 15 13 16
+104	0	46	MellowHarp (Percussion Regular)	14	2962	15 13 16 10 12
+0	121	16	CurvedBars (Organ Cool!)	14	2381	14 13 16
+104	6	39	MiniSub (Legacy Bass Regular)	14	1464	11 14 15
+104	2	71	GermanClarinet (Woodwind Regular)	14	1451	15 16 14
+104	0	9	Glockenspiel (Percussion Regular)	14	1235	14 16 9 13 12
+8	0	107	PopBee (MegaVoice Choir)	14	280	14 16 15 9
+8	16	1	D&WarmFolkTwin2 (MegaVoice A.Guitar)	13	10913	12 16 15 13
+8	2	18	ActiveBassPickHmrOn (MegaVoice Bass)	13	2782	11
+104	25	27	PedalSteel (E.Guitar Regular)	13	1201	16 15 14 13
+8	0	110	PopHee (MegaVoice Choir)	13	271	14 15 16
+104	29	21	SteirischerBass (Accordion Live!)	12	10601	13 14
+127	0	57	BreakKit (Drumkit Drums)	12	6831	9 10
+0	113	45	PizzicatoStrings (Strings Live!)	12	1867	13 15 14 12 16 9
+104	7	88	BrightPadBell (Synth Regular)	12	1740	15 14 16 13
+8	6	48	KinoSmallAmbi (MegaVoice Strings)	11	2304	14 16 15 13
+8	5	18	ActiveBassPickMute (MegaVoice Bass)	11	1982	11 12
+104	18	87	DeepSub (Bass Regular)	11	1651	11 16
+104	11	89	80sWarmVCF Pad (Regular)	11	1492	14
+126	0	43	PopLatinKit1 (Drumkit Live!SFX)	10	10302	9 10
+8	4	12	Mandolin (MegaVoice A.Guitar)	10	6253	13 15 12 16
+104	20	90	Gemini (Synth Regular)	10	3469	12 16 13 15 14
+104	8	4	VintageEP (Legacy E.Piano Cool!)	10	2679	13 15 12 16 14
+8	0	49	LargeStrings (MegaVoice Strings)	10	1249	14 16 12 13
+104	4	60	OrchHornsFast (Brass Live!)	10	1231	13 12 15 14 16
+104	3	57	OrchTrombones (Brass Live!)	10	1168	15 16 12 13
+8	0	103	PopShoo (MegaVoice Choir)	10	272	14 16 9 15
+8	7	3	50sVintageSlap (MegaVoice E.Guitar)	9	4638	15 13 16 12
+8	0	3	CleanGuitar (MegaVoice E.Guitar)	9	3104	13 15 12 16
+104	10	2	CP80 ElectricGrand (E.Piano S.Art!)	9	2742	15 12 13 16 14
+104	20	87	MultiSawBass (Bass Regular)	9	1380	11 15 16
+8	0	2	HiStringGuitar (MegaVoice A.Guitar)	8	6785	13 12 15
+104	6	88	BalladComp (Synth Regular)	8	1580	14 15 16
+104	2	60	SymphonyHornsOct (Brass Live!)	8	1311	16 12 15 13
+104	0	71	OrchestralClarinet (Live!)	8	1282	12 16 14 15 13
+8	8	1	12StringPickTwin2 (MegaVoice A.Guitar)	7	6378	12 13 15 16
+8	33	20	Clavi (E.Piano S.Art!)	7	3738	16 12 15 13
+104	24	88	SoftStepper (Legacy Synth Regular)	7	3586	12 15 9 16
+127	0	27	DanceKit (Drumkit Drums)	7	3198	9 10
+104	0	12	Marimba (Percussion Regular)	7	2888	16 14 13
+104	0	105	Banjo (A.Guitar Regular)	7	2871	12 16 14 15
+127	0	58	AnalogT8Kit (Drumkit Drums)	7	2712	9 10
+127	0	89	AcousticKit (Drumkit Live!Drums)	7	2706	9 10
+104	26	87	PunchyDX (Bass Regular)	7	2050	11 16
+8	3	49	KinoLargeComp (MegaVoice Strings)	7	1732	14 15 16 11
+8	1	18	VintagePick (MegaVoice Bass)	7	1556	11 12
+104	17	38	80sSynthPopBass (Bass Regular)	7	1471	11 16
+104	11	38	FatSineResonance (Legacy Bass Regular)	7	1181	11
+0	127	17	JazzFast (Legacy Organ Cool!)	7	1011	12 15 14 16 13
+0	114	73	JazzFlute (Legacy Woodwind Sweet!)	7	923	16 14
+104	3	89	DarkLight (Pad Regular)	7	799	14 16 13
+104	0	67	BaritoneSax1 (Legacy Woodwind Regular)	7	731	15 16 14
+8	81	92	S.Artic2!ClarinetStyle    (Woodwind)	7	587	15 16 13
+0	112	45	Pizzicato (Legacy Strings Regular)	7	497	11 16
+126	0	8	NoisesKit (Legacy DrumKit SFX)	7	477	10 9
+8	32	30	AllBarsOut JS (Organ S.Art!)	7	469	14 13 15
+127	0	56	HipHopKit (Drumkit Drums)	6	4434	9 10
+127	0	68	DubstepKit (Drumkit Drums)	6	4066	10
+0	114	4	GalaxyEP (Legacy E.Piano Cool!)	6	2314	13 12
+104	6	84	TekkTune (Legacy Synth Regular)	6	2145	15 16 13 12
+127	0	67	80sR&B Kit (Drumkit Drums)	6	2100	9 10
+8	4	18	ActiveBassPickOpen (MegaVoice Bass)	6	1254	11
+104	1	122	TrancyNoise (Legacy Synth Regular)	6	1139	16 14
+0	113	40	Violin (Legacy Strings Sweet!)	6	1048	16 14 15
+104	12	38	80sDynFilterBass (Bass Regular)	6	1029	11 9
+8	34	29	ClassicBars JS (Organ S.Art!)	6	975	14 15
+8	32	113	JazzRotary JS (Organ S.Art!)	6	801	14
+104	19	24	MandolinTremolo (A.Guitar Live!)	6	710	15 16
+8	81	48	S.Artic2!CelticViolinStyle (Strings)	6	503	16 15 9
+104	1	73	FluteSection (Woodwind Regular)	6	497	16 15
+8	80	74	?	6	450	16 13 15
+104	19	25	ResonatorSlideVel (A.Guitar Live!)	6	375	14 16 15
+126	8	119	BrazilianKit (Drumkit Revo!SFX)	5	5342	9
+8	13	1	D&HardFolkTwin1 (MegaVoice A.Guitar)	5	4722	12 13 15
+8	0	1	SteelGuitar (MegaVoice A.Guitar)	5	3841	13 12
+127	0	71	TrapKit (Drumkit Drums)	5	3777	10
+104	12	5	TX Warm (E.Piano Cool!)	5	2203	12 13
+104	4	62	ResonanceComp (Legacy Synth Regular)	5	1825	13 12 15
+104	10	5	TX Bright (E.Piano Cool!)	5	1595	15 13 16 12
+104	16	84	DanceSurvivor (Synth Regular)	5	1575	15 12 16 14
+8	0	5	DistortionGuitar (MegaVoice E.Guitar)	5	1526	12 16 13
+104	28	18	TheatreTibia&Vox (Organ Regular)	5	1341	15 14
+8	0	20	ActiveBassSlap (MegaVoice Bass)	5	1328	11
+104	2	38	ClubBass (Legacy Bass Regular)	5	1285	11 16 12
+104	35	18	TheatreStringsAcmp (Organ Regular)	5	1261	12 13
+104	25	90	TrancyChordz (Legacy Synth Regular)	5	1174	15 14 13
+104	3	81	VinalogSaw (Legacy Synth Regular)	5	1134	12 15 16 13
+104	25	21	SuperMusette (Accordion Live!)	5	1130	13 16 15 14
+0	126	17	JazzSlow (Legacy Organ Cool!)	5	1116	12 14 16 15 13
+104	20	5	DX Production (E.Piano S.Art!)	5	1018	15 12 14
+104	0	13	Xylophone (Percussion Regular)	5	1002	16 13 9 14 15
+126	0	44	PopLatinKit2 (Drumkit Live!SFX)	5	996	9
+8	5	48	KinoSmallCompOctCb (MegaVoice Strings)	5	976	14 16 11
+0	114	83	RS DistortionLead (Legacy Synth Regular)	5	963	11 15 13 14
+104	33	18	TheatreOrganMix3 (Organ Regular)	5	904	16 14 12 13
+0	126	80	OrbitSine (Legacy Synth Regular)	5	835	15 13 14
+8	1	48	ClassicalStrings (MegaVoice Strings)	5	743	14 13 15 9 12 10
+0	110	17	RotarySwitch (Legacy Organ Cool!)	5	732	14 13 16 15
+104	13	61	OrchHorns&Tbns (Brass Live!)	5	705	14 15 16 13 9
+0	124	16	TheatreTrumpet (Organ Regular)	5	547	14 12 15 16
+104	2	51	LightPad (Pad Regular)	5	547	14 15
+0	112	55	OrchestraHit (Percussion Regular)	5	482	15 16
+8	0	51	MaleVoiceChoir (MegaVoice Choir)	5	479	14 16 12
+8	61	3	PedalSteelGuitar (E.Guitar S.Art!)	5	469	15 14
+104	12	60	BaritoneHornStacc (Brass Regular)	5	460	14 15
+104	13	60	BaritoneHornTen (Brass Regular)	5	439	14 15
+104	0	58	Tuba (Brass Regular)	5	401	11
+104	9	81	DancyHook (Synth Regular)	5	387	14 16
+8	82	65	?	5	239	15 16 14
+104	0	68	OrchestralOboe (Legacy Woodwind Sweet!)	5	169	16 15 10
+8	4	0	SpanishMedium (MegaVoice A.Guitar)	4	4845	12 13
+104	43	81	80sSmartStack (Synth Regular)	4	3880	12 13 15
+8	0	13	UkleleThumbDown (MegaVoice A.Guitar)	4	3435	13 15 12
+104	12	81	SimpleComp (Legacy Synth Regular)	4	3297	12 15
+104	10	62	80sSynthBrassTack (Brass Regular)	4	2827	13 12
+104	9	84	SoftChordSynth (Synth Regular)	4	2487	13 12 16 15
+104	10	84	ChordBuddy (Legacy Synth Regular)	4	1795	12 15 13
+104	16	4	SuitcaseHard (Legacy E.Piano Cool!)	4	1534	13 15 14 12
+127	0	87	PowerKit1 (Drumkit Live!Drums)	4	1480	9
+104	13	51	80sMiamiStrings (Regular)	4	1450	13 14 16
+104	17	84	HyperTrance (Synth Regular)	4	1444	13 12
+104	22	90	StraightRaver (Synth Regular)	4	1367	16 13 12
+104	26	21	SuperMusetteBass (Accordion Live!)	4	1242	16 13 14 15
+126	0	106	VocalBeatbox (Drumkit Live!SFX)	4	1241	10 9
+104	32	16	60sComboOrgan1 (Organ Cool!)	4	1143	14 13 16
+104	5	90	BrightFatSaw (Pad Regular)	4	1108	12 14
+8	44	20	70sSuitcaseBallad (E.Piano S.Art!)	4	1104	13
+104	4	90	BrightPadTrance (Pad Regular)	4	1104	14 12 15
+104	5	23	ScotsAccordion (Accordion Live!)	4	1099	14 13 15
+104	7	39	BalladBass (Legacy Bass Regular)	4	1017	15 11
+104	27	87	DarkSeqBass (Bass Regular)	4	977	11
+104	17	90	Cyclist (Legacy Synth Regular)	4	965	12 13 14 15
+104	0	16	OrganAGoGo (Organ Cool!)	4	946	13 15 16
+104	1	88	NobleMan (Pad Regular)	4	936	16 14
+8	81	73	?	4	927	13 14 16 15
+104	1	39	DarkBass (Legacy Bass Regular)	4	884	11
+0	114	59	MutedTrumpet (Legacy Brass Sweet!)	4	798	16 15 13
+104	11	90	GrowlingHook (Synth Regular)	4	776	13 15
+0	112	38	ResonanceBass (Legacy Bass Regular)	4	775	11
+0	117	57	SweetTrombone (Legacy Brass Sweet!)	4	760	16 15
+104	41	81	80sArnoldLead (Synth Regular)	4	699	16 15
+104	3	62	ClubLead (Synth Regular)	4	559	13 14
+104	14	50	80sDreamStrings (Regular)	4	517	14
+104	23	90	TranceArtist (Synth Regular)	4	512	15 12 16
+104	8	53	BoysChoirOoh (Legacy Choir Live!)	4	507	12 16 14 15
+0	115	56	Trumpet (Legacy Brass Sweet!)	4	506	15 16
+104	1	50	SoftEnsemble (Pad Regular)	4	458	14
+104	4	80	PWM Wild (Legacy Synth Regular)	4	452	16 15 13
+104	16	50	80sBalladPad (Regular)	4	447	14 15
+8	81	80	S.Artic2!JazzSaxStyle      (Woodwind)	4	378	16 12 13 15
+0	112	14	TubularBells (Percussion Regular)	4	360	16 15
+104	34	18	TheatreFluteAcmp (Organ Regular)	4	347	12 13
+104	1	101	CrossPhase (Pad Regular)	4	303	14 16
+8	80	83	?	4	234	16
+104	1	42	?	4	226	15 16 14
+0	0	55	Orchestra Hit        (Drumsound)(Strings)	4	211	15
+0	120	122	Noise (Legacy Synth Regular)	4	175	16 13
+104	4	19	Diapason (Organ Regular)	4	140	13 16
+104	48	87	80sShortStepper (Synth Regular)	3	2596	13 15 16
+127	0	91	RealDrumKit (Drumkit Live!Drums)	3	2303	9
+104	8	84	PitchyPatch (Synth Regular)	3	1887	12 15 16
+104	5	81	TrancePerc (Legacy Synth Regular)	3	1884	13 15
+104	4	81	Attack (Legacy Synth Regular)	3	1721	13 15
+8	1	3	SolidGuitar1 (MegaVoice E.Guitar)	3	1578	15 12 13
+104	18	88	Sinesphere (Pad Regular)	3	1408	15
+104	49	87	80sSyncMove (Synth Regular)	3	1297	12 16
+104	25	88	PWM Picks (Legacy Synth Regular)	3	1270	16 13 15
+104	27	21	SteirischeHarmonika (Accordion Live!)	3	1038	12 15 13
+8	39	20	70sSuitcaseWarm1 (E.Piano S.Art!)	3	978	13 15
+104	0	2	MIDIGrand (Legacy Piano Live!)	3	919	12 16
+104	2	73	Flutes&Oboes (Woodwind Regular)	3	875	13 16 15
+104	19	87	ModernPop (Bass Regular)	3	869	16 15
+0	112	8	Celesta (Percussion Regular)	3	841	16 15
+104	15	50	80sPopStrings (Regular)	3	831	14
+0	119	38	FatLoBass (Legacy Bass Regular)	3	751	11 15
+8	5	3	50sVintageFingerSlap (MegaVoice E.Guitar)	3	722	12 13 16
+104	2	84	LektroCodes (Synth Regular)	3	713	12 15 16
+0	118	21	MasterAccordion (Accordion Regular)	3	705	15 16
+0	108	81	RS TechSaw (Legacy Synth Regular)	3	704	12 14
+0	118	88	SweetHeaven (Legacy Choir Regular)	3	695	14
+104	18	38	80sSeqBass (Bass Regular)	3	687	11
+104	1	60	SymphonyHorns (Brass Live!)	3	629	15 13
+0	0	57	Trombone             (Tru&Tro)	3	612	15 16
+0	0	32	Aco Bass	3	603	14 13 16 11
+0	0	39	Synth Bass 2	3	553	11
+104	2	46	Hackbrett (A.Guitar Regular)	3	548	16 15
+104	3	51	AnaDayz (Pad Regular)	3	547	12 16 14
+0	107	17	VintageAccomp2 (Regular)	3	524	14 15
+104	49	81	80sPolyPop (Synth Regular)	3	475	12 14 16
+8	32	29	WhiterBars JS (Organ S.Art!)	3	466	14 15
+8	80	108	S.Artic2!IrishPipeAirStyle(Woodwind)	3	449	15 16
+8	80	48	S.Artic2!JazzViolinStyle   (Strings)	3	413	16 13 15
+104	3	56	OrchTrumpets (Brass Live!)	3	397	13 15 16
+104	5	51	DanceChords (Legacy Synth Regular)	3	352	16 15
+104	0	50	MediumTunePad (Pad Regular)	3	325	14
+104	0	19	ConcertOrganTutti (Organ Live!)	3	325	16 15 12 13
+104	10	50	MedDetunedStrings (Pad Regular)	3	304	14
+104	3	21	CajunAccordion (Accordion Regular)	3	303	14
+8	62	3	?	3	283	14
+8	80	104	S.Artic2!HarmonicaStyle   (Accordion)	3	261	15 16
+104	37	88	80sGlassyHook (Regular)	3	252	15
+104	16	18	TheatrePedal1 (Organ Regular)	3	249	11
+104	17	18	TheatrePedal2 (Organ Regular)	3	212	11
+0	117	52	Mmh (Legacy Choir Live!)	3	191	14 13 15
+104	3	50	BrightPopPad (Pad Regular)	3	170	15 16
+0	117	21	Steirische (Legacy Accordion Regular)	3	160	16 11 9
+8	80	64	?	3	157	16 15
+0	124	89	RS NoisePad (Legacy Synth Regular)	3	129	16 14
+8	80	81	?	3	122	16 15
+127	0	25	AnalogKit (Drumkit Drums)	2	3933	10 9
+126	0	40	CubanKit (Drumkit Live!SFX)	2	2094	9
+8	7	1	12StringPickTwin1 (MegaVoice A.Guitar)	2	1941	12 15
+104	5	84	BriteDecay (Legacy Synth Regular)	2	1589	12
+104	45	87	80sWoodenArp (Synth Regular)	2	1498	12 16
+104	26	88	SquareStepz (Synth Regular)	2	1481	13
+0	112	2	MIDIGrand (Legacy Piano Regular)	2	1311	16 13
+104	12	90	Yipping (Legacy Synth Regular)	2	1208	13 15
+104	14	90	Persecutor (Legacy Synth Regular)	2	1097	12 16
+104	20	24	MandolinSlide (A.Guitar Live!)	2	944	13 16
+0	0	12	Marimba              (Perc)	2	875	15 14
+104	1	62	80sSynthBrassProf (Brass Regular)	2	858	12 16
+127	0	70	ElectroKit (Drumkit Drums)	2	795	9
+0	113	17	DanceOrgan (Legacy Organ Regular)	2	793	13 12
+104	11	84	TuneComp (Legacy Synth Regular)	2	778	13
+104	10	38	DynoAcidBass (Legacy Bass Regular)	2	766	15 11
+104	4	23	BajanAccordion (Accordion Live!)	2	715	13
+104	1	90	TranceSeq3 (Legacy Synth Regular)	2	712	13 16
+0	113	4	TremoloSuitcase (Legacy E.Piano Cool!)	2	679	12 13
+0	115	73	ClassicalFlute (Legacy Woodwind Sweet!)	2	678	15
+104	10	0	CFX StageGrand (Piano S.Art!)	2	657	13 16
+104	8	38	PercPunch (Legacy Bass Regular)	2	655	11 15
+104	1	15	Zither1 (A.Guitar Regular)	2	591	13
+104	5	62	BrassyLead (Legacy Synth Regular)	2	564	15
+104	25	87	Softwood (Bass Regular)	2	537	12 11
+0	113	58	BaritoneHorn (Legacy Brass Regular)	2	535	11 12 15
+104	9	61	OrchTpts&Tbns1 (Brass Live!)	2	524	16
+0	112	1	BrightPiano (Legacy Piano Live!)	2	505	12 15
+104	0	15	Zither2 (A.Guitar Regular)	2	486	13 16
+0	115	28	50sVintageMute (Legacy E.Guitar Cool!)	2	475	13 16
+104	16	90	HardTeeth (Legacy Synth Regular)	2	469	12 14
+104	45	81	80sPitchySaw (Synth Regular)	2	464	15 14
+104	28	21	JazzCassotto (Accordion Live!)	2	430	13 16
+104	12	4	SuitcaseTremolo (Legacy E.Piano Cool!)	2	418	12 16
+0	0	1	Bright Aco Piano	2	412	12 16
+104	6	19	LieblichGedackt (Organ Regular)	2	407	12 14
+104	19	90	Crowds (Synth Regular)	2	403	13 14
+0	0	47	Timpani              (Perc)(Drumsound)	2	400	9
+104	0	70	OrchestralBassoon (Legacy Woodwind Sweet!)	2	392	13 11
+104	4	33	ActiveBassFinger (Bass Regular)	2	384	11
+104	22	80	TrancePicks (Synth Regular)	2	381	15
+104	4	101	WaterGames (Legacy Pad Regular)	2	368	13 16
+0	119	56	Cornet (Brass Sweet!)	2	363	13 14
+104	1	19	GrandJeu (Organ Live!)	2	358	13 16
+104	6	101	AllOrNothing (Pad Regular)	2	354	12
+0	111	16	EvenBars (Organ Cool!)	2	350	12 14 15
+104	44	81	80sStackBrass (Brass Regular)	2	326	13 14
+0	122	66	SaxSectionHard (Woodwind Live!)	2	312	13 15
+104	2	39	FatPulse (Legacy Bass Regular)	2	311	11
+104	1	70	OrchWoodwind (Woodwind Regular)	2	284	13 16
+0	117	38	PunchyBass (Legacy Bass Regular)	2	272	11
+0	0	11	Vibraphone           (Perc)	2	268	15 14
+0	107	81	RS RampLead (Legacy Synth Regular)	2	263	15
+104	18	90	TenPercent (Legacy Synth Regular)	2	261	16
+104	9	87	PercSeqHipa (Legacy Synth Regular)	2	260	16
+104	0	32	BallroomBass (Legacy Bass Regular)	2	259	11
+104	0	39	LoBass (Legacy Bass Regular)	2	258	11
+104	0	95	Trance JS (Pad Regular)	2	243	14
+0	121	88	DreamHeaven (Legacy Choir Regular)	2	242	14 16
+0	112	114	SteelDrums (Percussion Regular)	2	229	15 16
+104	6	62	FastPWM Brass (Brass Regular)	2	225	14 16
+104	29	87	PumpingSquare (Bass Regular)	2	208	15
+104	12	88	OrganBells (Pad Regular)	2	208	9 15
+104	0	106	SynthSticks (Legacy Synth Regular)	2	200	9 16
+8	80	62	?	2	200	13 14 15
+104	10	89	80sSoftPad (Regular)	2	200	13 16
+8	82	80	?	2	191	16
+104	44	87	80sGlassyComp (Synth Regular)	2	190	16
+104	7	101	Digisweeper (Pad Regular)	2	183	16 14
+104	2	57	BassTrombStacc (Brass Regular)	2	175	11 16
+0	118	66	GrowlSax (Legacy Woodwind Regular)	2	170	14 16
+0	113	75	PanPipes (Woodwind Sweet!)	2	168	16
+104	0	88	AmbientPad (Pad Regular)	2	165	14
+104	14	84	80sUnisonLead (Synth Regular)	2	155	15
+104	11	88	FantasyBells (Regular)	2	155	14 16
+104	9	50	UnisonStrings (Legacy Synth Regular)	2	150	14
+104	5	80	SoftSquare (Legacy Synth Regular)	2	143	13 15
+104	4	89	NewAtmosphere (Pad Regular)	2	142	15 14
+0	122	56	GoldenTrumpet (Legacy Brass Sweet!)	2	134	15 16
+104	0	122	SeaShore (Legacy DrumKit Live!)	2	129	16 13
+0	0	111	Shanai              (Strings)	2	122	15
+104	29	18	TheatreOpenTibias (Organ Regular)	2	121	16 15 12
+8	36	3	PedalSteel (Legacy E.Guitar S.Art!)	2	118	15 16
+104	4	87	TranceSeq1 (Legacy Synth Regular)	2	116	16 15
+104	4	84	ShortUnison (Legacy Synth Regular)	2	114	15
+104	0	91	BreathPad (Pad Regular)	2	111	14 16
+104	0	43	?	2	97	11 14
+104	15	81	FusionLead (Legacy Synth Regular)	2	96	16
+0	117	49	Strings (Legacy Strings Live!)	2	89	15
+104	1	57	BassTrombTenuto (Brass Regular)	2	88	16 11
+104	1	84	DetunedVintage (Legacy Synth Regular)	2	84	15
+104	15	61	SymphonyHornsFast (Brass Live!)	2	79	15 16
+104	1	89	VaporPad (Legacy Pad Regular)	2	79	14
+104	4	56	OrchTrumpetsFast (Brass Live!)	2	78	15
+0	127	80	RS DualSquare (Legacy Synth Regular)	2	68	15 16
+104	2	95	HotSwell (Pad Regular)	2	67	16
+8	82	92	S.Artic2!RomanceClrStyle   (Woodwind)	2	63	15
+126	0	3	NewDrumkit SFX Kit2 (Drumkit Live!SFX)	2	62	9
+104	15	52	AccompAah (Choir Live!)	2	55	15 13
+0	115	0	ConcertGrand (Legacy Piano Live!)	2	47	15 13
+127	0	0	StandardKit (Drumkit Live!Drums)	2	22	10
+8	81	68	?	2	15	15 16
+104	2	40	?	2	11	14 15
+0	105	101	LFO Sync5 (Legacy Synth Regular)	2	9	14 15
+127	0	59	AnalogT9Kit (Drumkit Drums)	1	2262	9
+126	0	67	TurkishKit (Drumkit Live!Drumkit SFX)	1	1696	9
+104	47	87	80sSharpPerc (Synth Regular)	1	1504	16
+0	112	71	Clarinet (Legacy Woodwind Regular)	1	1209	13
+8	15	1	D&HardFolkTwin2 (MegaVoice A.Guitar)	1	1172	12
+126	0	35	ArabicKit (Legacy DrumKit SFX)	1	1124	9
+104	41	87	80sStaccatoComp (Synth Regular)	1	900	15
+104	16	88	SkyBells (Pad Regular)	1	885	16
+0	0	30	Distortion Guitar	1	826	16
+0	115	18	FullRocker (Legacy Organ Cool!)	1	814	13
+127	0	61	DrumMachine (Drumkit Drums)	1	799	10
+104	2	87	DigitalSequence (Legacy Synth Regular)	1	717	16
+104	2	3	CFX OneOctave (Piano S.Art!)	1	714	12
+104	13	1	PopUpright (Piano S.Art!)	1	704	14
+0	113	50	SynthStrings2 (Strings Regular)	1	703	14
+8	34	20	ClaviFunk (E.Piano S.Art!)	1	678	13
+0	112	23	BallroomAccordion (Legacy Accordion Regular)	1	633	13
+104	0	4	Magnetics (Legacy E.Piano Regular)	1	623	12
+0	121	39	FunkBass (Legacy Bass Regular)	1	617	13
+104	14	3	UprightOneOctave (Piano S.Art!)	1	614	13
+0	113	2	CP80 Stage (Legacy E.Piano Regular)	1	612	13
+0	117	18	RotaryOrgan (Legacy Organ Cool!)	1	609	13
+127	0	88	PowerKit2 (Drumkit Live!Drums)	1	595	9
+104	10	25	SteelAcoustic (Legacy A.Guitar Live!)	1	558	13
+104	10	4	SuitcasePhaser (Legacy E.Piano Cool!)	1	555	12
+104	2	62	SlowPWM Brass (Brass Regular)	1	534	16
+0	0	87	Bass & Lead	1	531	12
+8	11	3	60sVintageSlap (MegaVoice E.Guitar)	1	526	13
+104	13	4	SuitcaseJazz (Legacy E.Piano Cool!)	1	521	12
+0	124	5	DX Ballad (E.Piano Cool!)	1	520	12
+0	117	39	TB Bass (Legacy Bass Regular)	1	510	11
+104	5	87	TranceSeq2 (Legacy Synth Regular)	1	500	12
+104	38	18	HomeAccomp2 (Organ Regular)	1	497	15
+0	121	62	PowerBrass (Legacy Brass Live!)	1	497	16
+104	1	26	LoungeGuitar (Legacy E.Guitar Cool!)	1	494	12
+104	6	89	Atmo5th (Regular)	1	491	16 14
+8	32	112	Harpsichord (Piano S.Art!)	1	481	12 10
+104	2	2	MIDIGrand (Legacy Piano S.Art!)	1	463	12
+104	37	18	HomeAccomp1 (Organ Regular)	1	462	13
+104	8	87	PercSeqFM2 (Legacy Synth Regular)	1	461	12
+8	81	104	S.Artic2!BluesHarpStyle   (Accordion)	1	454	15
+104	0	5	DX Sweet (E.Piano Cool!)	1	439	12
+0	112	12	Marimba (Legacy Percussion Regular)	1	438	16
+104	34	0	C7 SuperstarGrand (Piano S.Art!)	1	430	12
+104	1	21	AccordionClarinet (Accordion Regular)	1	428	13
+0	112	15	Dulcimer (Percussion Regular)	1	425	16
+0	114	23	TangoAccordion (Accordion Regular)	1	416	15
+127	0	40	BrushKit (Legacy DrumKit Live!Drums)	1	414	9
+0	112	80	SquareLead (Legacy Synth Regular)	1	405	16
+104	25	0	CFX WarmPad (Piano S.Art!)	1	401	14
+0	0	76	Blown Bottle         (woodwind)	1	396	15
+104	11	81	PercSeqSaw (Legacy Synth Regular)	1	393	9
+104	19	5	CFX BalladMix1 (Piano S.Art!)	1	382	13
+104	4	51	FaaatComp (Legacy Synth Regular)	1	371	13
+104	13	38	80sFM MetalBass (Bass Regular)	1	370	16
+104	14	4	SuitcaseWarmth (Legacy E.Piano Cool!)	1	364	15
+104	1	68	Clarinet&Oboe (Woodwind Regular)	1	360	12
+0	0	4	E. Piano 1	1	358	12
+8	2	1	SteelAcousticSlap (MegaVoice A.Guitar)	1	338	12
+0	115	57	SoftTrombone (Legacy Brass Regular)	1	326	13
+104	35	17	EuroAccomp3 (Organ Regular)	1	320	16
+0	123	80	PercSquare (Legacy Synth Regular)	1	319	13
+104	7	87	PercSeqFM1 (Legacy Synth Regular)	1	310	15
+104	22	87	Pulse&Saw (Bass Regular)	1	310	13
+104	42	81	80sBigLines (Synth Regular)	1	309	15
+0	113	66	WoodwindsEns (Legacy Woodwind Regular)	1	308	13
+64	0	100	Foot Step           (Sfx) XG476	1	301	9
+0	115	33	HalfMute (Bass Cool!)	1	297	11
+104	13	90	UnstableLead (Legacy Synth Regular)	1	290	13
+0	112	6	Harpsichord (Legacy Piano Live!)	1	288	12
+0	0	126	Applause            (Sfx)	1	288	16
+0	0	13	Xylophone            (Perc)	1	288	12
+104	28	87	PumpingSaw (Bass Regular)	1	282	12
+8	33	113	RockOrgan JS (Legacy Organ S.Art!)	1	282	14
+0	120	21	JazzAccordion (Legacy Accordion Regular)	1	279	14
+104	3	83	SawEightDetune (Synth Regular)	1	272	15
+104	42	16	?	1	264	14
+104	1	81	PWM Lead (Legacy Synth Regular)	1	259	13
+0	112	86	DanceHook (Legacy Synth Regular)	1	259	16
+0	109	81	RS DualSaw (Legacy Synth Regular)	1	258	13
+104	35	90	MonsterVCOs (Synth Regular)	1	256	12
+0	119	80	SoftR&B (Legacy Synth Regular)	1	252	15
+8	0	48	SmallStrings (MegaVoice Strings)	1	251	14
+0	115	81	Analogon (Legacy Synth Regular)	1	251	14
+0	123	49	DiscoStrings1 (Strings Live!)	1	248	14
+0	0	59	Muted Trumpet        (Tru&Tro)	1	245	13
+104	11	5	TX Mellow (E.Piano Cool!)	1	239	12
+0	115	5	ModernEP (Legacy E.Piano Regular)	1	232	12
+104	28	88	TriPicks (Synth Regular)	1	228	16
+104	33	17	EuroAccomp1 (Organ Regular)	1	228	13
+0	120	81	WireLead (Synth Regular)	1	223	15
+0	119	28	MutedGuitar (Legacy E.Guitar Cool!)	1	221	13
+104	0	101	PercPad (Pad Regular)	1	220	12
+126	0	2	NewDrumkit SFX Kit1 (Drumkit Live!SFX)	1	216	9
+104	23	87	TwentyFive (Bass Regular)	1	215	11
+104	0	90	HPF Dance (Synth Regular)	1	212	13
+0	112	48	Strings (Legacy Strings Regular)	1	212	14
+0	0	62	Synth Brass 1	1	212	14
+104	1	40	?	1	210	16
+104	50	81	80sUnisonFat (Synth Regular)	1	204	12
+104	20	38	80sRetroPulse (Bass Regular)	1	204	16
+104	16	81	SoftSaw (Synth Regular)	1	202	12
+104	17	80	80sSmallPulsePoly (Synth Regular)	1	202	15
+104	27	17	ClickOrganBass (Legacy Bass Regular)	1	198	12
+0	0	15	Dulcimer             (Perc)	1	193	14
+104	47	81	80sCheapMod (Synth Regular)	1	190	15
+104	34	17	EuroAccomp2 (Organ Regular)	1	190	15
+0	119	17	PercOrgan (Legacy Organ Regular)	1	180	16
+0	121	89	DarkAngelPad (Legacy Pad Regular)	1	177	14
+104	4	16	?	1	172	14
+0	0	89	Warm Pad	1	169	14
+104	2	90	ResonantClavi (Legacy Synth Regular)	1	168	16
+0	111	17	HoldItFast (Legacy Organ Cool!)	1	168	16
+104	9	38	TranceBass (Legacy Bass Regular)	1	166	16
+0	0	8	Celesta               (Perc)	1	163	16
+104	27	88	DynaSequence (Legacy Synth Regular)	1	163	16
+8	80	70	?	1	161	15
+104	6	81	PWM Percussion (Legacy Synth Regular)	1	160	15
+0	119	88	BellHeaven (Legacy Choir Regular)	1	160	16
+8	81	108	S.Artic2!IrishPipeDceStyle(Woodwind)	1	159	15
+104	9	4	SuitcaseBallad (Legacy E.Piano Cool!)	1	157	12
+104	14	0	70sBalladUpright (Piano S.Art!)	1	155	12
+0	113	62	80sBrass (Legacy Brass Regular)	1	155	15
+104	3	60	StoppedOrchHorns (Brass Live!)	1	149	13
+0	0	22	Harmonica            (Accordion)	1	149	15
+104	3	90	BrightPadClassic (Legacy Pad Regular)	1	148	12
+0	113	51	OberStrings (Strings Regular)	1	147	14
+104	0	84	BleepLead (Legacy Synth Regular)	1	146	15
+104	22	5	CFX BalladMix2 (Piano S.Art!)	1	146	13
+0	114	25	Mandolin (Legacy A.Guitar Sweet!)	1	144	15
+8	41	20	70sSuitcaseClean (E.Piano S.Art!)	1	144	12
+0	118	39	DX100 Bass (Legacy Bass Regular)	1	142	12
+0	113	94	Insomnia (Legacy Pad Regular)	1	142	14
+0	112	52	Choir (Legacy Choir Regular)	1	140	15
+0	116	73	FluteEnsemble (Legacy Woodwind Regular)	1	137	15
+0	37	17	Perc. Organ 2	1	132	15
+0	114	99	Mediterrain (Pad Regular)	1	132	16
+104	19	38	80sArnoldBass (Bass Regular)	1	129	11
+0	114	38	HardBass (Legacy Bass Regular)	1	128	13
+8	80	84	S.Artic2!PopSprStyle       (Woodwind)	1	127	13
+104	39	87	80sBellSynthStick (Synth Regular)	1	125	15
+104	6	95	PadVoices (Pad Live!)	1	120	16
+0	0	80	Square Lead          (Synth)	1	118	16
+0	114	39	SubBass (Bass Regular)	1	115	11
+104	3	99	PianoSweeper (Legacy Pad Regular)	1	114	15
+8	4	48	KinoSmallComp (MegaVoice Strings)	1	114	14
+104	2	94	WarpedWaves (Legacy Pad Regular)	1	113	13
+0	112	50	SynthStrings1 (Strings Regular)	1	113	14
+104	1	99	FlyingHarmonics (Legacy Pad Regular)	1	111	13
+104	7	84	StaccMelody (Legacy Synth Regular)	1	108	15
+104	20	81	1984Synth (Synth Regular)	1	106	14
+0	113	11	JazzVibes (Legacy Percussion Regular)	1	104	15 13
+8	81	84	S.Artic2!BalladSprStyle    (Woodwind)	1	103	14
+0	112	35	FretlessBass (Legacy Bass Cool!)	1	102	11
+0	119	21	FrenchMusette (Legacy Accordion Regular)	1	101	13
+104	42	18	?	1	99	16
+104	5	19	Claribel&Flute (Organ Regular)	1	99	15
+8	46	56	PopHornsDoit SW (Brass S.Art!)	1	97	16
+8	33	29	ProgRockOrgan JS (Organ S.Art!)	1	97	14
+0	0	60	French Horn          (Tru&Tro)	1	95	15
+0	117	66	TenorSax (Legacy Woodwind Sweet!)	1	95	16
+0	0	66	Tenor Sax	1	95	15
+8	81	81	?	1	94	16
+104	1	83	PearlFishers (Synth Regular)	1	94	16
+104	6	61	BalladBrass (Brass Live!)	1	93	15
+104	3	2	MIDIGrandPad (Legacy Piano S.Art!)	1	92	13
+0	117	4	StageEP (Legacy E.Piano Regular)	1	91	15
+0	115	84	Skyline (Legacy Synth Regular)	1	88	15
+104	5	101	MyGeneration (Legacy Pad Regular)	1	87	14
+127	0	90	RockKit (Drumkit Live!Drums)	1	87	9
+104	40	81	80sPowerEnvelope (Synth Regular)	1	87	16
+0	111	66	GrowlSax (Legacy Woodwind Sweet!)	1	87	16
+0	118	56	Flugelhorn (Legacy Brass Sweet!)	1	85	15
+0	117	16	ClassicJazz (Organ Cool!)	1	84	14
+104	1	94	Aerosphere (Pad Regular)	1	82	14
+104	20	88	AmbientTheme (Pad Regular)	1	82	15
+8	81	83	?	1	80	16
+104	7	23	ScotsAccBass (Accordion Live!)	1	79	15
+104	0	54	80sBreathyVoice (Regular)	1	78	12
+104	0	21	Cassotto (Legacy Accordion Regular)	1	74	15
+104	15	4	VintageEP Drive (Legacy E.Piano Cool!)	1	74	16
+104	4	95	DeepMotion (Pad Regular)	1	73	14
+104	2	5	DX BalladBells (E.Piano Cool!)	1	73	12
+8	0	19	FretlessBass (MegaVoice Bass)	1	71	11
+0	112	21	MusetteAccordion (Legacy Accordion Regular)	1	68	16
+0	127	16	HollowBars (Organ Cool!)	1	66	14
+127	0	32	JazzKit (Drumkit Drums)	1	65	9
+104	1	32	AcousticBass1 (Legacy Bass Regular)	1	64	11
+0	113	5	HyperTines (Legacy E.Piano Regular)	1	63	15
+8	35	122	SquarePluck JS (Bass S.Art!)	1	58	16
+104	5	88	Bellsphere (Legacy Pad Regular)	1	58	13
+104	0	87	TalkModLead (Synth Regular)	1	58	16
+104	6	23	BajanAccBass (Accordion Live!)	1	56	15
+104	6	87	PercSeqFS (Legacy Synth Regular)	1	56	16
+0	119	84	RS QuackLead (Legacy Synth Regular)	1	55	15
+0	124	80	SoftMini (Legacy Synth Regular)	1	50	16
+104	0	81	MouthLead (Legacy Synth Regular)	1	48	11
+0	112	10	MusicBox (Percussion Regular)	1	47	13
+0	121	56	SilverTrumpet (Legacy Brass Sweet!)	1	46	14
+104	2	68	DoubleReeds (Woodwind Regular)	1	44	14
+104	0	41	?	1	41	14
+0	116	39	DrySynthBass (Legacy Bass Regular)	1	40	12
+0	122	39	BleepBass (Legacy Bass Regular)	1	39	15
+0	113	101	Bubblespace (Legacy Pad Regular)	1	39	14
+104	1	71	Clarinet&Flutes (Woodwind Regular)	1	38	15
+104	12	25	SteelGuitarTwin1 (Legacy A.Guitar Live!)	1	38	15
+104	3	88	GalaxyPad (Pad Regular)	1	37	14
+0	115	89	NeoWarmPad (Legacy Pad Regular)	1	36	14
+0	0	104	Sitar               (Guitar)	1	35	16
+0	0	70	Bassoon              (woodwind)	1	31	15
+104	8	52	BoysChoirAah (Legacy Choir Live!)	1	31	12
+0	127	81	PunchyHook (Legacy Synth Regular)	1	30	16
+104	1	51	80sPad (Legacy Pad Regular)	1	30	14
+104	29	88	Cracky (Synth Regular)	1	26	16
+104	13	88	ItopiaBells (Pad Regular)	1	26	15
+0	113	53	GothicVox (Legacy Choir Regular)	1	24	16
+0	109	101	LFO Sync3 (Legacy Synth Regular)	1	24	14
+0	0	17	Perc. Organ	1	24	15
+104	31	18	TheatreOrganMix1 (Organ Regular)	1	23	16
+0	113	84	Adrenaline (Legacy Synth Regular)	1	22	14
+104	0	92	WhisperGallery (Pad Regular)	1	21	13
+0	112	22	Harmonica (Legacy Accordion Sweet!)	1	21	16
+0	112	67	BaritoneSax2 (Legacy Woodwind Regular)	1	21	15
+104	23	38	Powerdrone (Bass Regular)	1	20	11
+0	112	81	SawLead (Legacy Synth Regular)	1	19	16
+104	14	81	TechGlide (Legacy Synth Regular)	1	18	16
+104	0	126	Applause1 (Legacy DrumKit Live!)	1	18	9
+104	9	62	80sSynthBrassStab (Brass Regular)	1	18	13
+0	112	9	Glockenspiel (Legacy Percussion Regular)	1	16	16
+104	4	88	NightMotion (Legacy Pad Regular)	1	15	14
+104	3	94	SoundPictures (Pad Regular)	1	14	16
+104	14	83	MegaStack (Synth Regular)	1	13	16
+104	3	80	WazzoSaw (Legacy Bass Regular)	1	10	16
+8	80	68	?	1	10	16
+0	118	38	BigDrone (Legacy Bass Regular)	1	9	16
+104	9	51	NextGeneration (Pad Regular)	1	9	15
+0	110	66	BigBandHorns1 (Woodwind Live!)	1	8	16
+104	5	89	RainyDay (Legacy Pad Regular)	1	8	14
+104	3	40	?	1	8	15
+104	13	95	80sFifthSlow (Regular)	1	6	15
+8	0	125	PopHeeLegato2 (MegaVoice Choir)	1	4	16
+104	32	18	TheatreOrganMix2 (Organ Regular)	1	3	16
+0	118	49	Orchestra&Horns (Legacy Strings Regular)	1	2	11
+8	0	4	OverdriveGuitar (MegaVoice E.Guitar)	1	2	15 16
+104	1	126	Applause2 (Legacy DrumKit Live!)	1	2	9
+0	107	101	LFO Sync2 (Legacy Synth Regular)	1	1	14

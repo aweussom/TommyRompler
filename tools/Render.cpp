@@ -7,7 +7,7 @@
 //     --stems <folder>            also each channel by itself, ch01.wav ... ch16.wav
 //     --drums <n>                 channel n is drums whatever its bank (again for more); --melodic <n> the other way
 //     --rate <hz> (48000)  --tail <seconds> (3)
-// Writes 24-bit WAV. Tells which instrument each channel took, and what it could not find.
+// Writes 32-bit float WAV: a hot kit peaks above 0 dBFS, and a fixed-point file would clip it. Tells which instrument each channel took, and what it could not find.
 #include <Channel.h>
 #include <Libraries.h>
 #include <Sfz.h>
@@ -30,7 +30,7 @@ bool writeWav (const juce::File& file, const juce::AudioBuffer<float>& audio, do
     file.deleteFile();
     std::unique_ptr<juce::OutputStream> out = std::make_unique<juce::FileOutputStream> (file);
     juce::WavAudioFormat wav;
-    auto writer = wav.createWriterFor (out, juce::AudioFormatWriterOptions().withSampleRate (rate).withNumChannels (2).withBitsPerSample (24));
+    auto writer = wav.createWriterFor (out, juce::AudioFormatWriterOptions().withSampleRate (rate).withNumChannels (2).withBitsPerSample (32).withSampleFormat (juce::AudioFormatWriterOptions::SampleFormat::floatingPoint));
     return writer != nullptr && writer->writeFromAudioSampleBuffer (audio, 0, audio.getNumSamples());
 }
 

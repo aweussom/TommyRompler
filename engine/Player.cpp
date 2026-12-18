@@ -127,9 +127,9 @@ Player::Voice& Player::freeVoice()
 void Player::start (const Loaded& l, int key, int velocity, double gain)
 {
     const Region& r = l.r;
-    if (r.group != 0) // what this one shuts off
+    if (r.group != 0) // what this one shuts off: other keys only; a key struck again rings on under itself, as on the Genos
         for (auto& v : voices_)
-            if (v.stage != Stage::Done && v.region != nullptr && v.region->r.offBy == r.group && !v.released)
+            if (v.stage != Stage::Done && v.region != nullptr && v.region->r.offBy == r.group && !v.released && v.key != key)
             {
                 // the voice shut off says how: its own release, or its off_time
                 if (v.region->r.offMode == OffMode::Normal)
@@ -290,8 +290,9 @@ void Player::noteOn (int key, int velocity)
     int randomPosition = 0;
     if (randomLength > 1)
     {
+        // the first stroke of a key takes the first recording, as the reference player does: a render starts the same every time
         const int last = lastRandomPosition_[size_t (key)];
-        randomPosition = std::uniform_int_distribution<int> (1, randomLength - (last > 0 ? 1 : 0)) (random_);
+        randomPosition = last > 0 ? std::uniform_int_distribution<int> (1, randomLength - 1) (random_) : 1;
         if (last > 0 && randomPosition >= last)
             ++randomPosition;
         lastRandomPosition_[size_t (key)] = randomPosition;

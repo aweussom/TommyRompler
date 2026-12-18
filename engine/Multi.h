@@ -43,6 +43,7 @@ public:
     {
         std::atomic<float> gain { 1.0f }, pan { 0.0f };
         std::atomic<bool> mute { false }, solo { false };
+        std::atomic<float> peak { 0.0f }; // the loudest sample out since a reader last took it (exchange (0)), for a meter
     };
     Mix& mix (int index) { return mix_[size_t (index)]; }
 

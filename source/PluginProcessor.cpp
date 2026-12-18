@@ -2,6 +2,7 @@
 #include "PluginProcessor.h"
 
 #include "Libraries.h"
+#include "PluginEditor.h"
 
 namespace
 {
@@ -73,6 +74,8 @@ PluginProcessor::PluginProcessor()
         for (const char* what : { "level", "pan", "mute", "solo" })
             mix_[size_t (c)][size_t (k++)] = state.getRawParameterValue (partId (c, what));
     }
+    if (wrapperType == wrapperType_Standalone) // on its own it is a sound module: all sixteen channels from a MIDI port
+        state.getParameter ("parts")->setValueNotifyingHost (1.0f);
     channel_.prepare (48000, 512);
     startThread (juce::Thread::Priority::low);
 }
@@ -107,6 +110,40 @@ void PluginProcessor::makeMulti()
     multiReady_ = true;
 }
 
+juce::AudioProcessorEditor* PluginProcessor::createEditor() { return new PluginEditor (*this); }
+
+void PluginProcessor::send (std::initializer_list<uint8_t> bytes)
+{
+    const juce::ScopedLock lock (sending_);
+    const auto w = fifo_.write (1);
+    if (w.blockSize1 + w.blockSize2 < 1)
+        return;
+    auto& m = messages_[size_t (w.blockSize1 > 0 ? w.startIndex1 : w.startIndex2)];
+    m.size = int (std::min<size_t> (bytes.size(), 3));
+    std::copy_n (bytes.begin(), m.size, m.bytes.begin());
+}
+
+juce::String PluginProcessor::instrumentName (int part) const
+{
+    const juce::SpinLock::ScopedLockType lock (names_);
+    return part < 0 ? name_ : partNames_[size_t (part)];
+}
+
+void PluginProcessor::named()
+{
+    const auto name = [] (const std::string& path) {
+        return path.empty() ? juce::String() : juce::File (juce::String::fromUTF8 (path.c_str())).getFileNameWithoutExtension();
+    };
+    juce::String one = name (channel_.instrument());
+    std::array<juce::String, 16> parts;
+    if (multiReady_)
+        for (int c = 0; c < ts::Multi::kParts; ++c)
+            parts[size_t (c)] = name (multi_.part (c).instrument());
+    const juce::SpinLock::ScopedLockType lock (names_);
+    name_ = one;
+    partNames_ = parts;
+}
+
 void PluginProcessor::loadNow()
 {
     const juce::ScopedLock lock (loading_);
@@ -116,6 +153,7 @@ void PluginProcessor::loadNow()
     if (multiReady_ && multi_.pending())
         if (const auto problems = multi_.load(); !problems.empty())
             DBG ("TommyRompler: " << problems);
+    named();
 }
 
 void PluginProcessor::run()
@@ -126,6 +164,7 @@ void PluginProcessor::run()
         {
             const juce::ScopedLock lock (loading_);
             makeMulti();
+            named();
         }
         if (channel_.pending() || (multiReady_ && multi_.pending()))
             loadNow();
@@ -214,6 +253,14 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
             multi_.render (l + from, r + from, at.data(), n);
         }
     };
+    { // what the panel sent, first
+        const auto r = fifo_.read (fifo_.getNumReady());
+        for (int k = 0; k < r.blockSize1 + r.blockSize2; ++k)
+        {
+            const auto& m = messages_[size_t (k < r.blockSize1 ? r.startIndex1 + k : r.startIndex2 + k - r.blockSize1)];
+            deliver (m.bytes.data(), size_t (m.size));
+        }
+    }
     int at = 0, systemOnSent = -1;
     for (auto it = midi.begin(); it != midi.end(); ++it) // each event on its own frame
     {

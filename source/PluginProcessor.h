@@ -19,6 +19,11 @@ public:
     ts::Channel& channel() { return channel_; }
     ts::Multi& multi() { return multi_; }
     bool multiReady() const { return multiReady_.load(); } // sixteen parts chosen and made ready by the loader
+    bool sixteenParts() const { return sixteen(); }
+    /** A channel message from the panel (a bank or a program), played at the start of the next block. Any thread but the audio thread's. */
+    void send (std::initializer_list<uint8_t> bytes);
+    /** What a part plays (0..15), or the one channel's (-1): its file's name, "" if none fitted. For the panel. */
+    juce::String instrumentName (int part) const;
     /** The library every copy shares, read once in a process. */
     static const ts::Library& library();
 
@@ -27,7 +32,7 @@ public:
     bool isBusesLayoutSupported (const BusesLayout&) const override;
     void processBlock (juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
 
-    juce::AudioProcessorEditor* createEditor() override { return new juce::GenericAudioProcessorEditor (*this); }
+    juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
     const juce::String getName() const override { return JucePlugin_Name; }
     bool acceptsMidi() const override { return true; }
@@ -55,6 +60,18 @@ private:
     double rate_ = 48000;
     int block_ = 512;
     std::array<juce::String, 16> restore_; // the addresses a project had for the sixteen parts, until they are made
+    void named(); // the loader's: what each part plays, for the panel
+    mutable juce::SpinLock names_;
+    juce::String name_;
+    std::array<juce::String, 16> partNames_;
+    struct Message
+    {
+        std::array<uint8_t, 3> bytes {};
+        int size = 0;
+    };
+    juce::AbstractFifo fifo_ { 256 };
+    std::array<Message, 256> messages_;
+    juce::CriticalSection sending_; // more than one sender
     std::atomic<float>* mode_ = nullptr;
     std::atomic<float>* parts_ = nullptr;
     std::array<std::array<std::atomic<float>*, 4>, 16> mix_ {}; // each part's level (dB), pan, mute, solo

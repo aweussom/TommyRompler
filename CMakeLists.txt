@@ -14,15 +14,17 @@ target_compile_definitions(SamplerEngine PRIVATE _USE_MATH_DEFINES NOMINMAX JUCE
 target_link_libraries(SamplerEngine PRIVATE juce::juce_audio_formats juce::juce_recommended_config_flags)
 
 juce_add_plugin(TommyRompler PRODUCT_NAME "TommyRompler" COMPANY_NAME "Aweussom" BUNDLE_ID "com.aweussom.TommyRompler"
-  PLUGIN_MANUFACTURER_CODE Awsm PLUGIN_CODE TmSm FORMATS VST3 VST3_CATEGORIES Instrument Sampler
+  PLUGIN_MANUFACTURER_CODE Awsm PLUGIN_CODE TmSm FORMATS VST3 Standalone VST3_CATEGORIES Instrument Sampler
   IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE EDITOR_WANTS_KEYBOARD_FOCUS FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
 
+juce_add_binary_data(TommyAssets SOURCES "${TOMMY_COMMON}/assets/fonts/Inter-Regular.ttf"
+  "${TOMMY_COMMON}/assets/fonts/Inter-Medium.ttf" "${TOMMY_COMMON}/assets/fonts/Inter-SemiBold.ttf")
 add_library(Plugin INTERFACE)
-target_sources(Plugin INTERFACE source/PluginProcessor.cpp)
-target_include_directories(Plugin INTERFACE source)
+target_sources(Plugin INTERFACE source/PluginProcessor.cpp source/PluginEditor.cpp "${TOMMY_COMMON}/source/LookAndFeel.cpp")
+target_include_directories(Plugin INTERFACE source "${TOMMY_COMMON}/source")
 target_compile_options(Plugin INTERFACE /utf-8 /Zc:__cplusplus /Zc:preprocessor /bigobj /arch:AVX2)
 target_compile_definitions(Plugin INTERFACE _USE_MATH_DEFINES NOMINMAX JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
-target_link_libraries(Plugin INTERFACE SamplerEngine juce::juce_audio_utils juce::juce_audio_processors juce::juce_recommended_config_flags)
+target_link_libraries(Plugin INTERFACE SamplerEngine TommyAssets juce::juce_audio_utils juce::juce_audio_processors juce::juce_recommended_config_flags)
 target_link_libraries(TommyRompler PRIVATE Plugin)
 
 # rompler: the engine on the command line, offline (tools/Render.cpp)

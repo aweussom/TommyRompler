@@ -21,6 +21,21 @@ Genos styles JJazzLab sends, in place of FluidSynth. It records nothing; the Gen
 `engine/` is a library of its own under the MIT licence (`engine/LICENSE`), for other programs to take in. It uses JUCE only to read
 sound files (`engine/JuceReader.cpp`). The plug-in around it is GPL-3.0-or-later.
 
+## Sixteen parts
+
+**Parts** chooses how many MIDI channels one copy plays:
+
+- **1** (the default): one channel, one copy per track, as a host such as JJazzLab uses it.
+- **16**: all sixteen channels in one copy, as a sound module or a multi-timbral sampler. The panel is a rack, one row per channel:
+  what it plays, its bank and program, level, pan, mute, solo, where it goes, and a meter.
+
+Each part goes into the mix, or out on an output of its own: the plug-in has sixteen more stereo outputs, **Part 1** to **Part 16**,
+off until the host turns them on. A part whose output is on leaves the mix.
+
+**On its own.** `TommyRompler.exe` is the same synth as a program, with sixteen parts from the start. Choose the MIDI input port
+(loopMIDI, for example) and the sound card in its Options; a small buffer keeps live playing tight. Programs that only send MIDI can
+play it that way.
+
 ## On the command line
 
 `build\rompler_artefacts\Release\rompler.exe`, offline, no sound card:

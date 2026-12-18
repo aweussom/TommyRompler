@@ -725,6 +725,34 @@ TEST_CASE ("The plug-in with sixteen parts: a part's level, pan, mute and solo",
     CHECK (play().first < 1e-6f);
 }
 
+TEST_CASE ("snapshot: the panel to a PNG (TOMMYROMPLER_SNAPSHOT)", "[.snapshot]")
+{
+    juce::ScopedJuceInitialiser_GUI gui;
+    PluginProcessor p;
+    p.state.getParameter ("parts")->setValueNotifyingHost (1.0f);
+    p.setNonRealtime (true);
+    p.prepareToPlay (kRate, 512);
+    juce::AudioBuffer<float> b (2, 512);
+    juce::MidiBuffer m;
+    m.addEvent (juce::MidiMessage::programChange (2, 33), 0);
+    m.addEvent (juce::MidiMessage::programChange (3, 48), 0);
+    m.addEvent (juce::MidiMessage::noteOn (1, 60, (juce::uint8) 127), 0);
+    m.addEvent (juce::MidiMessage::noteOn (10, 38, (juce::uint8) 127), 0);
+    p.processBlock (b, m);
+    std::unique_ptr<juce::AudioProcessorEditor> editor (p.createEditor());
+    for (int i = 0; i < 3; ++i)
+    {
+        juce::MessageManager::getInstance()->runDispatchLoopUntil (120);
+        juce::MidiBuffer none;
+        p.processBlock (b, none);
+    }
+    const auto image = editor->createComponentSnapshot (editor->getLocalBounds());
+    const juce::File out (juce::SystemStats::getEnvironmentVariable ("TOMMYROMPLER_SNAPSHOT", "panel.png"));
+    out.deleteFile();
+    juce::FileOutputStream stream (out);
+    juce::PNGImageFormat().writeImageToStream (image, stream);
+}
+
 // an SFZ or a whole GM/XG song and a MIDI file to a WAV: build/rompler.exe (tools/Render.cpp)
 
 TEST_CASE ("probe: kits", "[.probe]")

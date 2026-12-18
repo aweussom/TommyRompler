@@ -50,7 +50,7 @@ void Multi::render (float* mixL, float* mixR, float* const* outs, int n)
         std::fill (l.begin(), l.begin() + n, 0.0f);
         std::fill (r.begin(), r.begin() + n, 0.0f);
         parts_[size_t (c)]->render (l.data(), r.data(), n); // also when muted: its voices run on, as a mixer's channel does
-        const auto& m = mix_[size_t (c)];
+        auto& m = mix_[size_t (c)];
         if (m.mute.load() || (anySolo && !m.solo.load()))
             continue;
         // pan as a balance: the far side down, the near side as it is, so the centre is the part as it was
@@ -60,11 +60,17 @@ void Multi::render (float* mixL, float* mixR, float* const* outs, int n)
         float* toR = mixR;
         if (outs != nullptr && outs[2 * c] != nullptr && outs[2 * c + 1] != nullptr)
             toL = outs[2 * c], toR = outs[2 * c + 1];
+        float peak = 0;
         for (int i = 0; i < n; ++i)
         {
-            toL[i] += gl * l[size_t (i)];
-            toR[i] += gr * r[size_t (i)];
+            const float a = gl * l[size_t (i)], b = gr * r[size_t (i)];
+            toL[i] += a;
+            toR[i] += b;
+            peak = std::max (peak, std::max (std::abs (a), std::abs (b)));
         }
+        auto& held = mix_[size_t (c)].peak;
+        if (peak > held.load())
+            held = peak;
     }
 }
 

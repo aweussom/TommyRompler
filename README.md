@@ -34,3 +34,14 @@ sound files (`engine/JuceReader.cpp`). The plug-in around it is GPL-3.0-or-later
 
 From `instruments/`: `pwsh -File common\build.ps1 sampler\TommyRompler -Test`. The test `[vsco]` reads all 75 instruments of VSCO 2 CE if it
 is at `../../ext/vsco2ce` (`D:/devel/aweussom/cplusplus/ext/vsco2ce`).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Releases are built on GitHub from this repository (`.github/workflows/release.yml`) and signed only from those builds.
+
+- Committers and reviewers: [aweussom](https://github.com/aweussom)
+- Approvers: [aweussom](https://github.com/aweussom)
+
+**Privacy policy:** this program will not transfer any information to other networked systems unless specifically requested by the
+user or the person installing or operating it.

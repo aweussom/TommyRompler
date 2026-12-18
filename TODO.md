@@ -11,7 +11,7 @@
   (the sampling tool's playback tests can take another player).
 
 - CPU (not urgent): at 4e414ea a torture test (160 drum strokes a second, block 64) costs 1.5 % of a block in the middle, 3.3 % at 999 of
-  1000, 6.4 % at worst; the old a closed program of the user's player 0.4 / 1.0 / 3.5. Next: float envelopes and gains per block.
+  1000, 6.4 % at worst; the closed program's old player 0.4 / 1.0 / 3.5. Next: float envelopes and gains per block.
 
 ## What the Genos styles play, and what is missing (2026-12-18)
 

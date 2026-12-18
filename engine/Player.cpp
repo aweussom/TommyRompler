@@ -483,9 +483,60 @@ void Player::renderVoice (Voice& v, float* outL, float* outR, int n)
     const float gainL = float (v.gainL * tremolo), gainR = float (v.gainR * tremolo);
     const bool stereo = s.channels > 1;
     const float width = float (std::clamp (r.width, -100.0, 100.0) / 100.0);
+    // the plain case, read straight from the sample: no loop, and the four points of the interpolation inside it
+    const float* data[2] { s.data[0].data(), s.data[stereo ? 1 : 0].data() };
+    const int64_t lastPlain = looping ? -1 : std::min (l.end, int64_t (s.data[0].size()) - 1) - 2;
+    const bool whole = step == 1.0 && v.position == std::floor (v.position); // at the output's rate, on a frame: a copy
 
     for (int i = 0; i < n; ++i)
     {
+        // most of a drum's life: a copy of the sample, held or dying away, no filter; done here as a run, the same sums as below
+        if (whole && !filtering && (v.stage == Stage::Sustain || v.stage == Stage::Release) && v.position >= 1)
+        {
+            const auto at = int64_t (v.position);
+            const int run = int (std::min<int64_t> (n - i, lastPlain - at + 1));
+            if (run > 0)
+            {
+                const float *a = data[0] + at, *b = data[1] + at;
+                const bool dying = v.stage == Stage::Release;
+                double env = v.env;
+                for (int j = 0; j < run; ++j)
+                {
+                    if (dying)
+                    {
+                        env *= v.envMul;
+                        if (env < kSilent)
+                        {
+                            v.env = env;
+                            v.stage = Stage::Done;
+                            return;
+                        }
+                    }
+                    const float e = float (env);
+                    if (stereo)
+                    {
+                        const float mid = 0.5f * (a[j] + b[j]), side = 0.5f * (a[j] - b[j]) * width;
+                        outL[i + j] += (mid + side) * gainL * e;
+                        outR[i + j] += (mid - side) * gainR * e;
+                    }
+                    else
+                    {
+                        outL[i + j] += a[j] * gainL * e;
+                        outR[i + j] += a[j] * gainR * e;
+                    }
+                }
+                v.env = env;
+                v.position += double (run);
+                i += run - 1;
+                if (v.position > double (l.end))
+                {
+                    v.stage = Stage::Done;
+                    return;
+                }
+                continue;
+            }
+        }
+
         // the envelope
         switch (v.stage)
         {
@@ -524,8 +575,20 @@ void Player::renderVoice (Voice& v, float* outL, float* outR, int n)
         const auto at = int64_t (v.position);
         const float t = float (v.position - double (at));
         float x[2];
-        for (int c = 0; c < (stereo ? 2 : 1); ++c)
-            x[c] = hermite (read (v, c, at - 1), read (v, c, at), read (v, c, at + 1), read (v, c, at + 2), t);
+        if (at >= 1 && at <= lastPlain)
+        {
+            if (whole)
+                x[0] = data[0][at], x[1] = data[1][at];
+            else
+                for (int c = 0; c < (stereo ? 2 : 1); ++c)
+                {
+                    const float* d = data[c] + at;
+                    x[c] = hermite (d[-1], d[0], d[1], d[2], t);
+                }
+        }
+        else
+            for (int c = 0; c < (stereo ? 2 : 1); ++c)
+                x[c] = hermite (read (v, c, at - 1), read (v, c, at), read (v, c, at + 1), read (v, c, at + 2), t);
         if (filtering)
             for (int c = 0; c < (stereo ? 2 : 1); ++c)
             {

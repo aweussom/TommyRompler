@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 #include "Library.h"
 
+#include <algorithm>
+
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -43,9 +45,13 @@ void Library::add (const std::string& path)
     std::error_code e;
     if (fs::is_directory (toPath (path), e))
     {
+        std::vector<fs::path> maps; // in name order, so which map overrides which is the same on every machine
         for (const auto& f : fs::directory_iterator (toPath (path), e))
             if (f.is_regular_file() && f.path().extension() == ".tsv")
-                addMap (fromPath (f.path()));
+                maps.push_back (f.path());
+        std::sort (maps.begin(), maps.end());
+        for (const auto& m : maps)
+            addMap (fromPath (m));
         addKits (path, 0);
     }
     else if (fs::is_regular_file (toPath (path), e))

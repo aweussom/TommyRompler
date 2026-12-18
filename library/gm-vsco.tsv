@@ -1,35 +1,60 @@
 # GM programs (from 0) played by VSCO 2 Community Edition (CC0, github.com/sgossner/VSCO-2-CE), where it has the instrument.
-# Bank MSB 0 only: GM, and XG's own voices, which keep GM's programs. Yamaha's other banks (8, 104 ...) number their
-# voices otherwise and need a map of their own.
-# VSCO lives beside the instruments' folder, at ext/vsco2ce. Programs not here have no sound yet: a GM bank (SF2) comes next.
+# Bank MSB 0 (GM, XG) and 104 (Genos' own voices), which keep GM's programs. Read after gm-discord.tsv, so where VSCO has the
+# instrument it plays, and the GM bank everywhere else; the GM bank's grand is the piano.
+# VSCO lives beside the instruments' folder, at ext/vsco2ce.
 $VSCO = ../../../../ext/vsco2ce/VSCO-2-CE-1.1.0
 
-melodic 0 * 0-2      $VSCO/VSUpright1.sfz           # pianos
-melodic 0 * 3        $VSCO/UprightPiano.sfz         # honky-tonk: the darker upright
 melodic 0 * 9        $VSCO/Glockenspiel.sfz
+melodic 104 * 9        $VSCO/Glockenspiel.sfz
 melodic 0 * 12       $VSCO/Marimba.sfz
+melodic 104 * 12       $VSCO/Marimba.sfz
 melodic 0 * 13       $VSCO/Xylophone.sfz
+melodic 104 * 13       $VSCO/Xylophone.sfz
 melodic 0 * 14       $VSCO/TubularBells.sfz
+melodic 104 * 14       $VSCO/TubularBells.sfz
 melodic 0 * 19       $VSCO/OrganLoud.sfz            # church organ
+melodic 104 * 19       $VSCO/OrganLoud.sfz            # church organ
 melodic 0 * 20       $VSCO/OrganQuiet.sfz           # reed organ
+melodic 104 * 20       $VSCO/OrganQuiet.sfz           # reed organ
 melodic 0 * 40       $VSCO/SViolinVib.sfz
+melodic 104 * 40       $VSCO/SViolinVib.sfz
 melodic 0 * 41       $VSCO/ViolaEnsSusVib.sfz
+melodic 104 * 41       $VSCO/ViolaEnsSusVib.sfz
 melodic 0 * 42       $VSCO/CelloEnsSusVib.sfz
+melodic 104 * 42       $VSCO/CelloEnsSusVib.sfz
 melodic 0 * 43       $VSCO/ContrabassSusVB.sfz
+melodic 104 * 43       $VSCO/ContrabassSusVB.sfz
 melodic 0 * 44       $VSCO/ViolinEnsTrem.sfz
+melodic 104 * 44       $VSCO/ViolinEnsTrem.sfz
 melodic 0 * 45       $VSCO/ViolinEnsPizz.sfz
+melodic 104 * 45       $VSCO/ViolinEnsPizz.sfz
 melodic 0 * 46       $VSCO/Harp.sfz
+melodic 104 * 46       $VSCO/Harp.sfz
 melodic 0 * 47       $VSCO/Timpani.sfz
+melodic 104 * 47       $VSCO/Timpani.sfz
 melodic 0 * 48       $VSCO/ViolinEnsSusVib.sfz      # strings
+melodic 104 * 48       $VSCO/ViolinEnsSusVib.sfz      # strings
 melodic 0 * 49       $VSCO/ViolinEnsSusVib-Quiet.sfz # slow strings
+melodic 104 * 49       $VSCO/ViolinEnsSusVib-Quiet.sfz # slow strings
 melodic 0 * 56       $VSCO/TrumpetSusVib.sfz
+melodic 104 * 56       $VSCO/TrumpetSusVib.sfz
 melodic 0 * 57       $VSCO/TromboneSus.sfz
+melodic 104 * 57       $VSCO/TromboneSus.sfz
 melodic 0 * 58       $VSCO/TubaSus.sfz
+melodic 104 * 58       $VSCO/TubaSus.sfz
 melodic 0 * 59       $VSCO/TrumpetHarmonMuteSus.sfz
+melodic 104 * 59       $VSCO/TrumpetHarmonMuteSus.sfz
 melodic 0 * 60       $VSCO/FHornSus.sfz
+melodic 104 * 60       $VSCO/FHornSus.sfz
 melodic 0 * 61       $VSCO/TrumpetSus.sfz           # brass section, for now one trumpet
+melodic 104 * 61       $VSCO/TrumpetSus.sfz           # brass section, for now one trumpet
 melodic 0 * 68       $VSCO/OboeSusVib.sfz
+melodic 104 * 68       $VSCO/OboeSusVib.sfz
 melodic 0 * 70       $VSCO/BassoonSus.sfz
+melodic 104 * 70       $VSCO/BassoonSus.sfz
 melodic 0 * 71       $VSCO/ClarinetSus.sfz
+melodic 104 * 71       $VSCO/ClarinetSus.sfz
 melodic 0 * 72       $VSCO/PiccoloSus.sfz
+melodic 104 * 72       $VSCO/PiccoloSus.sfz
 melodic 0 * 73       $VSCO/FluteSusVib.sfz
+melodic 104 * 73       $VSCO/FluteSusVib.sfz

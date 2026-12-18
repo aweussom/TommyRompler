@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 #include "Channel.h"
 
+#include "Sf2.h"
+
 #include "Sfz.h"
 
 namespace ts
@@ -231,7 +233,9 @@ std::string Channel::load()
     loaded_.store (w);
     const Address a { w >> 16 & 127, w >> 8 & 127, w & 127 };
     const bool isDrums = (w >> 24 & 1) != 0;
-    const auto path = library_.find (a, isDrums);
+    auto path = library_.find (a, isDrums);
+    if (isSf2 (path)) // a SoundFont: the preset for this address in it
+        path = sf2Preset (path, a.msb, a.program, isDrums);
     std::string problem;
     if (path == path_ && handed_ && !path.empty())
         return {}; // the same instrument under another address
@@ -242,7 +246,7 @@ std::string Channel::load()
         problem = std::string (isDrums ? "no kit for " : "no instrument for ") + a.text();
     else
     {
-        const auto instrument = readSfz (path);
+        const auto instrument = isSf2 (path) ? readSf2 (path) : readSfz (path);
         const auto errors = player->load (instrument, pool_);
         if (!errors.empty())
             problem = path + ": " + errors.front() + (errors.size() > 1 ? " (and " + std::to_string (errors.size() - 1) + " more)" : "");

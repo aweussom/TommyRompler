@@ -1,0 +1,693 @@
+# The Discord SFZ General MIDI Bank (CC0 and CC BY, each instrument's licence in its .sfz;
+# github.com/sfzinstruments/Discord-SFZ-GM-Bank), a stop-gap for what is not sampled yet. Written by tools/make_gm_map.py.
+$GM = ../../../../ext/Discord-SFZ-GM-Bank/Discord GM
+
+melodic 0 * 0	$GM/Melodic/001-Acoustic Grand Piano.sfz
+melodic 104 * 0	$GM/Melodic/001-Acoustic Grand Piano.sfz
+melodic 0 * 1	$GM/Melodic/002-Bright Acoustic Piano.sfz
+melodic 104 * 1	$GM/Melodic/002-Bright Acoustic Piano.sfz
+melodic 0 * 2	$GM/Melodic/003-Electric Grand Piano.sfz
+melodic 104 * 2	$GM/Melodic/003-Electric Grand Piano.sfz
+melodic 0 * 3	$GM/Melodic/004-Honky-tonk Piano.sfz
+melodic 104 * 3	$GM/Melodic/004-Honky-tonk Piano.sfz
+melodic 0 * 4	$GM/Melodic/005-Electric Piano 1.sfz
+melodic 104 * 4	$GM/Melodic/005-Electric Piano 1.sfz
+melodic 0 * 5	$GM/Melodic/006-Electric Piano 2.sfz
+melodic 104 * 5	$GM/Melodic/006-Electric Piano 2.sfz
+melodic 0 * 6	$GM/Melodic/007-Harpsichord.sfz
+melodic 104 * 6	$GM/Melodic/007-Harpsichord.sfz
+melodic 0 * 7	$GM/Melodic/008-Clavinet.sfz
+melodic 104 * 7	$GM/Melodic/008-Clavinet.sfz
+melodic 0 * 8	$GM/Melodic/009-Celesta.sfz
+melodic 104 * 8	$GM/Melodic/009-Celesta.sfz
+melodic 0 * 9	$GM/Melodic/010-Glockenspiel.sfz
+melodic 104 * 9	$GM/Melodic/010-Glockenspiel.sfz
+melodic 0 * 10	$GM/Melodic/011-Music Box.sfz
+melodic 104 * 10	$GM/Melodic/011-Music Box.sfz
+melodic 0 * 11	$GM/Melodic/012-Vibraphone.sfz
+melodic 104 * 11	$GM/Melodic/012-Vibraphone.sfz
+melodic 0 * 12	$GM/Melodic/013-Marimba.sfz
+melodic 104 * 12	$GM/Melodic/013-Marimba.sfz
+melodic 0 * 13	$GM/Melodic/014-Xylophone.sfz
+melodic 104 * 13	$GM/Melodic/014-Xylophone.sfz
+melodic 0 * 14	$GM/Melodic/015-Tubular Bells.sfz
+melodic 104 * 14	$GM/Melodic/015-Tubular Bells.sfz
+melodic 0 * 15	$GM/Melodic/016-Dulcimer.sfz
+melodic 104 * 15	$GM/Melodic/016-Dulcimer.sfz
+melodic 0 * 16	$GM/Melodic/017-Drawbar Organ.sfz
+melodic 104 * 16	$GM/Melodic/017-Drawbar Organ.sfz
+melodic 0 * 17	$GM/Melodic/018-Percussive Organ.sfz
+melodic 104 * 17	$GM/Melodic/018-Percussive Organ.sfz
+melodic 0 * 18	$GM/Melodic/019-Rock Organ.sfz
+melodic 104 * 18	$GM/Melodic/019-Rock Organ.sfz
+melodic 0 * 19	$GM/Melodic/020-Church Organ.sfz
+melodic 104 * 19	$GM/Melodic/020-Church Organ.sfz
+melodic 0 * 20	$GM/Melodic/021-Reed Organ.sfz
+melodic 104 * 20	$GM/Melodic/021-Reed Organ.sfz
+melodic 0 * 21	$GM/Melodic/022-Accordion.sfz
+melodic 104 * 21	$GM/Melodic/022-Accordion.sfz
+melodic 0 * 22	$GM/Melodic/023-Harmonica.sfz
+melodic 104 * 22	$GM/Melodic/023-Harmonica.sfz
+melodic 0 * 23	$GM/Melodic/024-Tango Accordion.sfz
+melodic 104 * 23	$GM/Melodic/024-Tango Accordion.sfz
+melodic 0 * 24	$GM/Melodic/025-Acoustic Guitar (nylon).sfz
+melodic 104 * 24	$GM/Melodic/025-Acoustic Guitar (nylon).sfz
+melodic 0 * 25	$GM/Melodic/026-Acoustic Guitar (steel).sfz
+melodic 104 * 25	$GM/Melodic/026-Acoustic Guitar (steel).sfz
+melodic 0 * 26	$GM/Melodic/027-Electric Guitar (jazz).sfz
+melodic 104 * 26	$GM/Melodic/027-Electric Guitar (jazz).sfz
+melodic 0 * 27	$GM/Melodic/028-Electric Guitar (clean).sfz
+melodic 104 * 27	$GM/Melodic/028-Electric Guitar (clean).sfz
+melodic 0 * 28	$GM/Melodic/029-Electric Guitar (muted).sfz
+melodic 104 * 28	$GM/Melodic/029-Electric Guitar (muted).sfz
+melodic 0 * 29	$GM/Melodic/030-Overdriven Guitar.sfz
+melodic 104 * 29	$GM/Melodic/030-Overdriven Guitar.sfz
+melodic 0 * 30	$GM/Melodic/031-Distortion Guitar.sfz
+melodic 104 * 30	$GM/Melodic/031-Distortion Guitar.sfz
+melodic 0 * 31	$GM/Melodic/032-Guitar Harmonics.sfz
+melodic 104 * 31	$GM/Melodic/032-Guitar Harmonics.sfz
+melodic 0 * 32	$GM/Melodic/033-Acoustic Bass.sfz
+melodic 104 * 32	$GM/Melodic/033-Acoustic Bass.sfz
+melodic 0 * 33	$GM/Melodic/034-Electric Bass (finger).sfz
+melodic 104 * 33	$GM/Melodic/034-Electric Bass (finger).sfz
+melodic 0 * 34	$GM/Melodic/035-Electric Bass (pick).sfz
+melodic 104 * 34	$GM/Melodic/035-Electric Bass (pick).sfz
+melodic 0 * 35	$GM/Melodic/036-Fretless Bass.sfz
+melodic 104 * 35	$GM/Melodic/036-Fretless Bass.sfz
+melodic 0 * 36	$GM/Melodic/037-Slap Bass 1.sfz
+melodic 104 * 36	$GM/Melodic/037-Slap Bass 1.sfz
+melodic 0 * 37	$GM/Melodic/038-Slap Bass 2.sfz
+melodic 104 * 37	$GM/Melodic/038-Slap Bass 2.sfz
+melodic 0 * 38	$GM/Melodic/039-Synth Bass 1.sfz
+melodic 104 * 38	$GM/Melodic/039-Synth Bass 1.sfz
+melodic 0 * 39	$GM/Melodic/040-Synth Bass 2.sfz
+melodic 104 * 39	$GM/Melodic/040-Synth Bass 2.sfz
+melodic 0 * 40	$GM/Melodic/041-Violin.sfz
+melodic 104 * 40	$GM/Melodic/041-Violin.sfz
+melodic 0 * 41	$GM/Melodic/042-Viola.sfz
+melodic 104 * 41	$GM/Melodic/042-Viola.sfz
+melodic 0 * 42	$GM/Melodic/043-Cello.sfz
+melodic 104 * 42	$GM/Melodic/043-Cello.sfz
+melodic 0 * 43	$GM/Melodic/044-Contrabass.sfz
+melodic 104 * 43	$GM/Melodic/044-Contrabass.sfz
+melodic 0 * 44	$GM/Melodic/045-Tremolo Strings.sfz
+melodic 104 * 44	$GM/Melodic/045-Tremolo Strings.sfz
+melodic 0 * 45	$GM/Melodic/046-Pizzicato Strings.sfz
+melodic 104 * 45	$GM/Melodic/046-Pizzicato Strings.sfz
+melodic 0 * 46	$GM/Melodic/047-Orchestral Harp.sfz
+melodic 104 * 46	$GM/Melodic/047-Orchestral Harp.sfz
+melodic 0 * 47	$GM/Melodic/048-Timpani.sfz
+melodic 104 * 47	$GM/Melodic/048-Timpani.sfz
+melodic 0 * 48	$GM/Melodic/049-String Ensemble 1.sfz
+melodic 104 * 48	$GM/Melodic/049-String Ensemble 1.sfz
+melodic 0 * 49	$GM/Melodic/050-String Ensemble 2.sfz
+melodic 104 * 49	$GM/Melodic/050-String Ensemble 2.sfz
+melodic 0 * 50	$GM/Melodic/051-Synth Strings 1.sfz
+melodic 104 * 50	$GM/Melodic/051-Synth Strings 1.sfz
+melodic 0 * 51	$GM/Melodic/052-Synth Strings 2.sfz
+melodic 104 * 51	$GM/Melodic/052-Synth Strings 2.sfz
+melodic 0 * 52	$GM/Melodic/053-Choir Aahs.sfz
+melodic 104 * 52	$GM/Melodic/053-Choir Aahs.sfz
+melodic 0 * 53	$GM/Melodic/054-Voice Oohs.sfz
+melodic 104 * 53	$GM/Melodic/054-Voice Oohs.sfz
+melodic 0 * 54	$GM/Melodic/055-Synth Choir.sfz
+melodic 104 * 54	$GM/Melodic/055-Synth Choir.sfz
+melodic 0 * 55	$GM/Melodic/056-Orchestra Hit.sfz
+melodic 104 * 55	$GM/Melodic/056-Orchestra Hit.sfz
+melodic 0 * 56	$GM/Melodic/057-Trumpet.sfz
+melodic 104 * 56	$GM/Melodic/057-Trumpet.sfz
+melodic 0 * 57	$GM/Melodic/058-Trombone.sfz
+melodic 104 * 57	$GM/Melodic/058-Trombone.sfz
+melodic 0 * 58	$GM/Melodic/059-Tuba.sfz
+melodic 104 * 58	$GM/Melodic/059-Tuba.sfz
+melodic 0 * 59	$GM/Melodic/060-Muted Trumpet.sfz
+melodic 104 * 59	$GM/Melodic/060-Muted Trumpet.sfz
+melodic 0 * 60	$GM/Melodic/061-French Horn.sfz
+melodic 104 * 60	$GM/Melodic/061-French Horn.sfz
+melodic 0 * 61	$GM/Melodic/062-Brass Section.sfz
+melodic 104 * 61	$GM/Melodic/062-Brass Section.sfz
+melodic 0 * 62	$GM/Melodic/063-Synth Brass 1.sfz
+melodic 104 * 62	$GM/Melodic/063-Synth Brass 1.sfz
+melodic 0 * 63	$GM/Melodic/064-Synth Brass 2.sfz
+melodic 104 * 63	$GM/Melodic/064-Synth Brass 2.sfz
+melodic 0 * 64	$GM/Melodic/065-Soprano Sax.sfz
+melodic 104 * 64	$GM/Melodic/065-Soprano Sax.sfz
+melodic 0 * 65	$GM/Melodic/066-Alto Sax.sfz
+melodic 104 * 65	$GM/Melodic/066-Alto Sax.sfz
+melodic 0 * 66	$GM/Melodic/067-Tenor Sax.sfz
+melodic 104 * 66	$GM/Melodic/067-Tenor Sax.sfz
+melodic 0 * 67	$GM/Melodic/068-Baritone Sax.sfz
+melodic 104 * 67	$GM/Melodic/068-Baritone Sax.sfz
+melodic 0 * 68	$GM/Melodic/069-Oboe.sfz
+melodic 104 * 68	$GM/Melodic/069-Oboe.sfz
+melodic 0 * 69	$GM/Melodic/070-English Horn.sfz
+melodic 104 * 69	$GM/Melodic/070-English Horn.sfz
+melodic 0 * 70	$GM/Melodic/071-Bassoon.sfz
+melodic 104 * 70	$GM/Melodic/071-Bassoon.sfz
+melodic 0 * 71	$GM/Melodic/072-Clarinet.sfz
+melodic 104 * 71	$GM/Melodic/072-Clarinet.sfz
+melodic 0 * 72	$GM/Melodic/073-Piccolo.sfz
+melodic 104 * 72	$GM/Melodic/073-Piccolo.sfz
+melodic 0 * 73	$GM/Melodic/074-Flute.sfz
+melodic 104 * 73	$GM/Melodic/074-Flute.sfz
+melodic 0 * 74	$GM/Melodic/075-Recorder.sfz
+melodic 104 * 74	$GM/Melodic/075-Recorder.sfz
+melodic 0 * 75	$GM/Melodic/076-Pan Flute.sfz
+melodic 104 * 75	$GM/Melodic/076-Pan Flute.sfz
+melodic 0 * 76	$GM/Melodic/077-Blown bottle.sfz
+melodic 104 * 76	$GM/Melodic/077-Blown bottle.sfz
+melodic 0 * 77	$GM/Melodic/078-Shakuhachi.sfz
+melodic 104 * 77	$GM/Melodic/078-Shakuhachi.sfz
+melodic 0 * 78	$GM/Melodic/079-Whistle.sfz
+melodic 104 * 78	$GM/Melodic/079-Whistle.sfz
+melodic 0 * 79	$GM/Melodic/080-Ocarina.sfz
+melodic 104 * 79	$GM/Melodic/080-Ocarina.sfz
+melodic 0 * 80	$GM/Melodic/081-Lead 1 (square).sfz
+melodic 104 * 80	$GM/Melodic/081-Lead 1 (square).sfz
+melodic 0 * 81	$GM/Melodic/082-Lead 2 (sawtooth).sfz
+melodic 104 * 81	$GM/Melodic/082-Lead 2 (sawtooth).sfz
+melodic 0 * 82	$GM/Melodic/083-Lead 3 (calliope).sfz
+melodic 104 * 82	$GM/Melodic/083-Lead 3 (calliope).sfz
+melodic 0 * 83	$GM/Melodic/084-Lead 4 (chiff).sfz
+melodic 104 * 83	$GM/Melodic/084-Lead 4 (chiff).sfz
+melodic 0 * 84	$GM/Melodic/085-Lead 5 (charang).sfz
+melodic 104 * 84	$GM/Melodic/085-Lead 5 (charang).sfz
+melodic 0 * 85	$GM/Melodic/086-Lead 6 (voice).sfz
+melodic 104 * 85	$GM/Melodic/086-Lead 6 (voice).sfz
+melodic 0 * 86	$GM/Melodic/087-Lead 7 (fifths).sfz
+melodic 104 * 86	$GM/Melodic/087-Lead 7 (fifths).sfz
+melodic 0 * 87	$GM/Melodic/088-Lead 8 (bass + lead).sfz
+melodic 104 * 87	$GM/Melodic/088-Lead 8 (bass + lead).sfz
+melodic 0 * 88	$GM/Melodic/089-Pad 1 (new age).sfz
+melodic 104 * 88	$GM/Melodic/089-Pad 1 (new age).sfz
+melodic 0 * 89	$GM/Melodic/090-Pad 2 (warm).sfz
+melodic 104 * 89	$GM/Melodic/090-Pad 2 (warm).sfz
+melodic 0 * 90	$GM/Melodic/091-Pad 3 (polysynth).sfz
+melodic 104 * 90	$GM/Melodic/091-Pad 3 (polysynth).sfz
+melodic 0 * 91	$GM/Melodic/092-Pad 4 (choir).sfz
+melodic 104 * 91	$GM/Melodic/092-Pad 4 (choir).sfz
+melodic 0 * 92	$GM/Melodic/093-Pad 5 (bowed).sfz
+melodic 104 * 92	$GM/Melodic/093-Pad 5 (bowed).sfz
+melodic 0 * 93	$GM/Melodic/094-Pad 6 (metallic).sfz
+melodic 104 * 93	$GM/Melodic/094-Pad 6 (metallic).sfz
+melodic 0 * 94	$GM/Melodic/095-Pad 7 (halo).sfz
+melodic 104 * 94	$GM/Melodic/095-Pad 7 (halo).sfz
+melodic 0 * 95	$GM/Melodic/096-Pad 8 (sweep).sfz
+melodic 104 * 95	$GM/Melodic/096-Pad 8 (sweep).sfz
+melodic 0 * 96	$GM/Melodic/097-FX 1 (rain).sfz
+melodic 104 * 96	$GM/Melodic/097-FX 1 (rain).sfz
+melodic 0 * 97	$GM/Melodic/098-FX 2 (soundtrack).sfz
+melodic 104 * 97	$GM/Melodic/098-FX 2 (soundtrack).sfz
+melodic 0 * 98	$GM/Melodic/099-FX 3 (crystal).sfz
+melodic 104 * 98	$GM/Melodic/099-FX 3 (crystal).sfz
+melodic 0 * 99	$GM/Melodic/100-FX 4 (atmosphere).sfz
+melodic 104 * 99	$GM/Melodic/100-FX 4 (atmosphere).sfz
+melodic 0 * 100	$GM/Melodic/101-FX 5 (brightness).sfz
+melodic 104 * 100	$GM/Melodic/101-FX 5 (brightness).sfz
+melodic 0 * 101	$GM/Melodic/102-FX 6 (goblins).sfz
+melodic 104 * 101	$GM/Melodic/102-FX 6 (goblins).sfz
+melodic 0 * 102	$GM/Melodic/103-FX 7 (echoes).sfz
+melodic 104 * 102	$GM/Melodic/103-FX 7 (echoes).sfz
+melodic 0 * 103	$GM/Melodic/104-FX 8 (sci-fi).sfz
+melodic 104 * 103	$GM/Melodic/104-FX 8 (sci-fi).sfz
+melodic 0 * 104	$GM/Melodic/105-Sitar.sfz
+melodic 104 * 104	$GM/Melodic/105-Sitar.sfz
+melodic 0 * 105	$GM/Melodic/106-Banjo.sfz
+melodic 104 * 105	$GM/Melodic/106-Banjo.sfz
+melodic 0 * 106	$GM/Melodic/107-Shamisen.sfz
+melodic 104 * 106	$GM/Melodic/107-Shamisen.sfz
+melodic 0 * 107	$GM/Melodic/108-Koto.sfz
+melodic 104 * 107	$GM/Melodic/108-Koto.sfz
+melodic 0 * 108	$GM/Melodic/109-Kalimba.sfz
+melodic 104 * 108	$GM/Melodic/109-Kalimba.sfz
+melodic 0 * 109	$GM/Melodic/110-Bagpipe.sfz
+melodic 104 * 109	$GM/Melodic/110-Bagpipe.sfz
+melodic 0 * 110	$GM/Melodic/111-Fiddle.sfz
+melodic 104 * 110	$GM/Melodic/111-Fiddle.sfz
+melodic 0 * 111	$GM/Melodic/065-Soprano Sax.sfz
+melodic 104 * 111	$GM/Melodic/065-Soprano Sax.sfz
+melodic 0 * 112	$GM/Melodic/113-Tinkle Bell.sfz
+melodic 104 * 112	$GM/Melodic/113-Tinkle Bell.sfz
+melodic 0 * 113	$GM/Melodic/114-Agogo.sfz
+melodic 104 * 113	$GM/Melodic/114-Agogo.sfz
+melodic 0 * 114	$GM/Melodic/115-Steel Drums.sfz
+melodic 104 * 114	$GM/Melodic/115-Steel Drums.sfz
+melodic 0 * 115	$GM/Melodic/116-Woodblock.sfz
+melodic 104 * 115	$GM/Melodic/116-Woodblock.sfz
+melodic 0 * 116	$GM/Melodic/117-Taiko Drum.sfz
+melodic 104 * 116	$GM/Melodic/117-Taiko Drum.sfz
+melodic 0 * 117	$GM/Melodic/118-Melodic Tom.sfz
+melodic 104 * 117	$GM/Melodic/118-Melodic Tom.sfz
+melodic 0 * 118	$GM/Melodic/119-Synth Drum.sfz
+melodic 104 * 118	$GM/Melodic/119-Synth Drum.sfz
+melodic 0 * 119	$GM/Melodic/120-Reverse Cymbal.sfz
+melodic 104 * 119	$GM/Melodic/120-Reverse Cymbal.sfz
+melodic 0 * 120	$GM/Melodic/121-Guitar Fret Noise.sfz
+melodic 104 * 120	$GM/Melodic/121-Guitar Fret Noise.sfz
+melodic 0 * 121	$GM/Melodic/122-Breath Noise.sfz
+melodic 104 * 121	$GM/Melodic/122-Breath Noise.sfz
+melodic 0 * 122	$GM/Melodic/123-Seashore.sfz
+melodic 104 * 122	$GM/Melodic/123-Seashore.sfz
+melodic 0 * 123	$GM/Melodic/124-Bird Tweet.sfz
+melodic 104 * 123	$GM/Melodic/124-Bird Tweet.sfz
+melodic 0 * 124	$GM/Melodic/125-Telephone Ring.sfz
+melodic 104 * 124	$GM/Melodic/125-Telephone Ring.sfz
+melodic 0 * 125	$GM/Melodic/126-Helicopter.sfz
+melodic 104 * 125	$GM/Melodic/126-Helicopter.sfz
+melodic 0 * 126	$GM/Melodic/127-Applause.sfz
+melodic 104 * 126	$GM/Melodic/127-Applause.sfz
+melodic 0 * 127	$GM/Melodic/128-Gunshot.sfz
+melodic 104 * 127	$GM/Melodic/128-Gunshot.sfz
+
+# Mega Voices (bank MSB 8), by their kind
+melodic 8 0 0	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# NylonGuitar (MegaVoice A.Guitar)
+melodic 8 0 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelGuitar (MegaVoice A.Guitar)
+melodic 8 0 2	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# HiStringGuitar (MegaVoice A.Guitar)
+melodic 8 0 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# CleanGuitar (MegaVoice E.Guitar)
+melodic 8 0 4	$GM/Melodic/030-Overdriven Guitar.sfz	# OverdriveGuitar (MegaVoice E.Guitar)
+melodic 8 0 5	$GM/Melodic/031-Distortion Guitar.sfz	# DistortionGuitar (MegaVoice E.Guitar)
+melodic 8 0 6	$GM/Melodic/027-Electric Guitar (jazz).sfz	# JazzGuitar (MegaVoice E.Guitar)
+melodic 8 0 13	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# UkleleThumbDown (MegaVoice A.Guitar)
+melodic 8 0 16	$GM/Melodic/033-Acoustic Bass.sfz	# AcousticBass (MegaVoice Bass)
+melodic 8 0 17	$GM/Melodic/034-Electric Bass (finger).sfz	# ElectricBass (MegaVoice Bass)
+melodic 8 0 18	$GM/Melodic/035-Electric Bass (pick).sfz	# PickBass (MegaVoice Bass)
+melodic 8 0 19	$GM/Melodic/036-Fretless Bass.sfz	# FretlessBass (MegaVoice Bass)
+melodic 8 0 20	$GM/Melodic/037-Slap Bass 1.sfz	# ActiveBassSlap (MegaVoice Bass)
+melodic 8 0 48	$GM/Melodic/049-String Ensemble 1.sfz	# SmallStrings (MegaVoice Strings)
+melodic 8 0 49	$GM/Melodic/049-String Ensemble 1.sfz	# LargeStrings (MegaVoice Strings)
+melodic 8 0 51	$GM/Melodic/053-Choir Aahs.sfz	# MaleVoiceChoir (MegaVoice Choir)
+melodic 8 0 54	$GM/Melodic/053-Choir Aahs.sfz	# GospelChoir (MegaVoice Choir)
+melodic 8 0 56	$GM/Melodic/062-Brass Section.sfz	# Brass (MegaVoice Brass)
+melodic 8 0 64	$GM/Melodic/057-Trumpet.sfz	# Trumpet (MegaVoice Brass)
+melodic 8 0 82	$GM/Melodic/067-Tenor Sax.sfz	# TenorSax (MegaVoice Woodwind)
+melodic 8 0 100	$GM/Melodic/053-Choir Aahs.sfz	# PopHaa (MegaVoice Choir)
+melodic 8 0 101	$GM/Melodic/053-Choir Aahs.sfz	# PopDaa (MegaVoice Choir)
+melodic 8 0 102	$GM/Melodic/053-Choir Aahs.sfz	# PopBaa (MegaVoice Choir)
+melodic 8 0 103	$GM/Melodic/054-Voice Oohs.sfz	# PopShoo (MegaVoice Choir)
+melodic 8 0 105	$GM/Melodic/054-Voice Oohs.sfz	# PopHoo (MegaVoice Choir)
+melodic 8 0 106	$GM/Melodic/054-Voice Oohs.sfz	# PopDoo (MegaVoice Choir)
+melodic 8 0 107	$GM/Melodic/053-Choir Aahs.sfz	# PopBee (MegaVoice Choir)
+melodic 8 0 110	$GM/Melodic/053-Choir Aahs.sfz	# PopHee (MegaVoice Choir)
+melodic 8 0 115	$GM/Melodic/053-Choir Aahs.sfz	# PopHaaLegato2 (MegaVoice Choir)
+melodic 8 0 120	$GM/Melodic/054-Voice Oohs.sfz	# PopHooLegato2 (MegaVoice Choir)
+melodic 8 0 125	$GM/Melodic/053-Choir Aahs.sfz	# PopHeeLegato2 (MegaVoice Choir)
+melodic 8 1 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelAcousticPick (MegaVoice A.Guitar)
+melodic 8 1 2	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# 12StringGuitar (MegaVoice A.Guitar)
+melodic 8 1 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# SolidGuitar1 (MegaVoice E.Guitar)
+melodic 8 1 17	$GM/Melodic/034-Electric Bass (finger).sfz	# VintageRound (MegaVoice Bass)
+melodic 8 1 18	$GM/Melodic/035-Electric Bass (pick).sfz	# VintagePick (MegaVoice Bass)
+melodic 8 1 48	$GM/Melodic/049-String Ensemble 1.sfz	# ClassicalStrings (MegaVoice Strings)
+melodic 8 1 49	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleStrings (MegaVoice Strings)
+melodic 8 1 56	$GM/Melodic/062-Brass Section.sfz	# PopHorns1 (MegaVoice Brass)
+melodic 8 2 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelAcousticSlap (MegaVoice A.Guitar)
+melodic 8 2 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# SolidGuitar2 (MegaVoice E.Guitar)
+melodic 8 2 17	$GM/Melodic/034-Electric Bass (finger).sfz	# VintageFlat (MegaVoice Bass)
+melodic 8 2 18	$GM/Melodic/035-Electric Bass (pick).sfz	# ActiveBassPickHmrOn (MegaVoice Bass)
+melodic 8 2 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoLarge (MegaVoice Strings)
+melodic 8 2 56	$GM/Melodic/062-Brass Section.sfz	# PopHorns2 (MegaVoice Brass)
+melodic 8 3 0	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# FlamencoGuitar (MegaVoice A.Guitar)
+melodic 8 3 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# SingleCoilGuitar (MegaVoice E.Guitar)
+melodic 8 3 17	$GM/Melodic/034-Electric Bass (finger).sfz	# ActiveBassFingHmrOn (MegaVoice Bass)
+melodic 8 3 18	$GM/Melodic/035-Electric Bass (pick).sfz	# ActiveBassPick (MegaVoice Bass)
+melodic 8 3 48	$GM/Melodic/049-String Ensemble 1.sfz	# KinoSmall (MegaVoice Strings)
+melodic 8 3 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoLargeComp (MegaVoice Strings)
+melodic 8 4 0	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# SpanishMedium (MegaVoice A.Guitar)
+melodic 8 4 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageFinger (MegaVoice E.Guitar)
+melodic 8 4 12	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# Mandolin (MegaVoice A.Guitar)
+melodic 8 4 17	$GM/Melodic/034-Electric Bass (finger).sfz	# ActiveBassFingHarm (MegaVoice Bass)
+melodic 8 4 18	$GM/Melodic/035-Electric Bass (pick).sfz	# ActiveBassPickOpen (MegaVoice Bass)
+melodic 8 4 48	$GM/Melodic/049-String Ensemble 1.sfz	# KinoSmallComp (MegaVoice Strings)
+melodic 8 4 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoLargeOctCb (MegaVoice Strings)
+melodic 8 5 0	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# SpanishHard (MegaVoice A.Guitar)
+melodic 8 5 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelGuitarTwin1 (MegaVoice A.Guitar)
+melodic 8 5 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageFingerSlap (MegaVoice E.Guitar)
+melodic 8 5 17	$GM/Melodic/037-Slap Bass 1.sfz	# ActiveBassFingSlap (MegaVoice Bass)
+melodic 8 5 18	$GM/Melodic/035-Electric Bass (pick).sfz	# ActiveBassPickMute (MegaVoice Bass)
+melodic 8 5 48	$GM/Melodic/049-String Ensemble 1.sfz	# KinoSmallCompOctCb (MegaVoice Strings)
+melodic 8 5 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoLargeAmbiOctCb (MegaVoice Strings)
+melodic 8 6 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelGuitarTwin2 (MegaVoice A.Guitar)
+melodic 8 6 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintagePick (MegaVoice E.Guitar)
+melodic 8 6 48	$GM/Melodic/049-String Ensemble 1.sfz	# KinoSmallAmbi (MegaVoice Strings)
+melodic 8 6 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoLargeAmbi (MegaVoice Strings)
+melodic 8 7 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# 12StringPickTwin1 (MegaVoice A.Guitar)
+melodic 8 7 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageSlap (MegaVoice E.Guitar)
+melodic 8 8 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# 12StringPickTwin2 (MegaVoice A.Guitar)
+melodic 8 8 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# SlapAmpGuitar (MegaVoice E.Guitar)
+melodic 8 10 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# D-FolkGuitar (MegaVoice A.Guitar)
+melodic 8 10 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sVintage (MegaVoice E.Guitar)
+melodic 8 11 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelAcousticFinger (MegaVoice A.Guitar)
+melodic 8 11 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sVintageSlap (MegaVoice E.Guitar)
+melodic 8 12 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelAcThumbPick (MegaVoice A.Guitar)
+melodic 8 13 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# D&HardFolkTwin1 (MegaVoice A.Guitar)
+melodic 8 14 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# D&WarmFolkTwin1 (MegaVoice A.Guitar)
+melodic 8 15 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# D&HardFolkTwin2 (MegaVoice A.Guitar)
+melodic 8 16 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# D&WarmFolkTwin2 (MegaVoice A.Guitar)
+melodic 8 32 0	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# ConcertGuitar (A.Guitar S.Art!)
+melodic 8 32 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelGuitar (Legacy A.Guitar S.Art!)
+melodic 8 32 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# WarmElectric (Legacy E.Guitar S.Art!)
+melodic 8 32 4	$GM/Melodic/031-Distortion Guitar.sfz	# HeavyRockGuitar (E.Guitar S.Art!)
+melodic 8 32 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# GuitarHero (Legacy E.Guitar S.Art!)
+melodic 8 32 6	$GM/Melodic/027-Electric Guitar (jazz).sfz	# JazzGuitarClean (E.Guitar S.Art!)
+melodic 8 32 7	$GM/Melodic/031-Distortion Guitar.sfz	# 60sShadowLead (E.Guitar S.Art!)
+melodic 8 32 16	$GM/Melodic/033-Acoustic Bass.sfz	# AcousticBass (Bass S.Art!)
+melodic 8 32 17	$GM/Melodic/034-Electric Bass (finger).sfz	# VintageRound (Bass S.Art!)
+melodic 8 32 18	$GM/Melodic/034-Electric Bass (finger).sfz	# VintageMute (Bass S.Art!)
+melodic 8 32 19	$GM/Melodic/036-Fretless Bass.sfz	# FretlessBass (Bass S.Art!)
+melodic 8 32 29	$GM/Melodic/017-Drawbar Organ.sfz	# WhiterBars JS (Organ S.Art!)
+melodic 8 32 30	$GM/Melodic/017-Drawbar Organ.sfz	# AllBarsOut JS (Organ S.Art!)
+melodic 8 32 39	$GM/Melodic/053-Choir Aahs.sfz	# Haa (Choir S.Art!)
+melodic 8 32 40	$GM/Melodic/054-Voice Oohs.sfz	# Ooh (Choir S.Art!)
+melodic 8 32 43	$GM/Melodic/041-Violin.sfz	# Seattle1stViolins (Strings S.Art!)
+melodic 8 32 44	$GM/Melodic/041-Violin.sfz	# Seattle2ndViolins (Strings S.Art!)
+melodic 8 32 45	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleViolas (Strings S.Art!)
+melodic 8 32 46	$GM/Melodic/043-Cello.sfz	# SeattleCellos (Strings S.Art!)
+melodic 8 32 47	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleBasses (Strings S.Art!)
+melodic 8 32 48	$GM/Melodic/049-String Ensemble 1.sfz	# StudioStrings (Legacy Strings S.Art!)
+melodic 8 32 49	$GM/Melodic/049-String Ensemble 1.sfz	# ConcertStrings (Legacy Strings S.Art!)
+melodic 8 32 51	$GM/Melodic/054-Voice Oohs.sfz	# BoysChoirOoh (Choir S.Art!)
+melodic 8 32 54	$GM/Melodic/053-Choir Aahs.sfz	# GospelVocalsHmm (Choir S.Art!)
+melodic 8 32 55	$GM/Melodic/054-Voice Oohs.sfz	# Shoo-Bee-Doo-Bah1 (Choir S.Art!)
+melodic 8 32 56	$GM/Melodic/062-Brass Section.sfz	# BrassShake (Legacy Brass S.Art!)
+melodic 8 32 60	$GM/Melodic/061-French Horn.sfz	# SoftOrchHorns (Brass S.Art!)
+melodic 8 32 64	$GM/Melodic/057-Trumpet.sfz	# BrightTrumpet (Legacy Brass S.Art!)
+melodic 8 32 66	$GM/Melodic/066-Alto Sax.sfz	# CleanAltoSax (Legacy Woodwind S.Art!)
+melodic 8 32 68	$GM/Melodic/069-Oboe.sfz	# MOR Oboe (Woodwind S.Art!)
+melodic 8 32 73	$GM/Melodic/074-Flute.sfz	# OrchestralFlute (Legacy Woodwind S.Art!)
+melodic 8 32 82	$GM/Melodic/067-Tenor Sax.sfz	# Saxophone (Legacy Woodwind S.Art!)
+melodic 8 32 112	$GM/Melodic/001-Acoustic Grand Piano.sfz	# Harpsichord (Piano S.Art!)
+melodic 8 32 113	$GM/Melodic/017-Drawbar Organ.sfz	# JazzRotary JS (Organ S.Art!)
+melodic 8 32 120	$GM/Melodic/090-Pad 2 (warm).sfz	# MagicBell (Legacy Pad S.Art!)
+melodic 8 32 122	$GM/Melodic/034-Electric Bass (finger).sfz	# BPF Buzz JS (Bass S.Art!)
+melodic 8 32 123	$GM/Melodic/082-Lead 2 (sawtooth).sfz	# SquareStack JS (Legacy Synth S.Art!)
+melodic 8 33 0	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# FlamencoGuitar (Legacy A.Guitar S.Art!)
+melodic 8 33 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# FolkAcousticGtr (Legacy A.Guitar S.Art!)
+melodic 8 33 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# WarmSolid (Legacy E.Guitar S.Art!)
+melodic 8 33 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# Feedbacker (Legacy E.Guitar S.Art!)
+melodic 8 33 5	$GM/Melodic/030-Overdriven Guitar.sfz	# CrunchGuitar (Legacy E.Guitar S.Art!)
+melodic 8 33 6	$GM/Melodic/028-Electric Guitar (clean).sfz	# SemiAcoustic (E.Guitar S.Art!)
+melodic 8 33 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sBalladGuitar (E.Guitar S.Art!)
+melodic 8 33 13	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# Ukulele (A.Guitar S.Art!)
+melodic 8 33 16	$GM/Melodic/033-Acoustic Bass.sfz	# SoftAcousticBass (Bass S.Art!)
+melodic 8 33 17	$GM/Melodic/034-Electric Bass (finger).sfz	# VintageFlat (Bass S.Art!)
+melodic 8 33 20	$GM/Melodic/008-Clavinet.sfz	# Clavi (E.Piano S.Art!)
+melodic 8 33 29	$GM/Melodic/019-Rock Organ.sfz	# ProgRockOrgan JS (Organ S.Art!)
+melodic 8 33 39	$GM/Melodic/053-Choir Aahs.sfz	# HaaVibrato (Choir S.Art!)
+melodic 8 33 40	$GM/Melodic/054-Voice Oohs.sfz	# OohVibrato (Choir S.Art!)
+melodic 8 33 43	$GM/Melodic/041-Violin.sfz	# Orchestral1stViolin (Strings S.Art!)
+melodic 8 33 44	$GM/Melodic/041-Violin.sfz	# Orchestral2ndViolin (Strings S.Art!)
+melodic 8 33 45	$GM/Melodic/049-String Ensemble 1.sfz	# OrchestralViola (Strings S.Art!)
+melodic 8 33 46	$GM/Melodic/043-Cello.sfz	# OrchestralCello (Strings S.Art!)
+melodic 8 33 48	$GM/Melodic/049-String Ensemble 1.sfz	# Spiccato (Legacy Strings S.Art!)
+melodic 8 33 49	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleStrings (Strings S.Art!)
+melodic 8 33 51	$GM/Melodic/053-Choir Aahs.sfz	# BoysChoirAah (Choir S.Art!)
+melodic 8 33 54	$GM/Melodic/053-Choir Aahs.sfz	# GospelVocalsWow (Choir S.Art!)
+melodic 8 33 56	$GM/Melodic/062-Brass Section.sfz	# BrassShake2 (Legacy Brass S.Art!)
+melodic 8 33 60	$GM/Melodic/061-French Horn.sfz	# WarmOrchHorns (Brass S.Art!)
+melodic 8 33 64	$GM/Melodic/057-Trumpet.sfz	# SilverTrumpet (Brass S.Art!)
+melodic 8 33 82	$GM/Melodic/067-Tenor Sax.sfz	# RockSax (Legacy Woodwind S.Art!)
+melodic 8 33 113	$GM/Melodic/019-Rock Organ.sfz	# RockOrgan JS (Legacy Organ S.Art!)
+melodic 8 33 122	$GM/Melodic/034-Electric Bass (finger).sfz	# Wobble JS (Bass S.Art!)
+melodic 8 33 123	$GM/Melodic/082-Lead 2 (sawtooth).sfz	# FourStack JS (Legacy Synth S.Art!)
+melodic 8 34 0	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# NylonGuitar SW (A.Guitar S.Art!)
+melodic 8 34 1	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# SpanishGuitar (A.Guitar S.Art!)
+melodic 8 34 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# CleanSolid (Legacy E.Guitar S.Art!)
+melodic 8 34 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# WarmBlues (E.Guitar S.Art!)
+melodic 8 34 5	$GM/Melodic/031-Distortion Guitar.sfz	# RockLegend (E.Guitar S.Art!)
+melodic 8 34 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sVintageBlues (E.Guitar S.Art!)
+melodic 8 34 13	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# UkuleleStrum (A.Guitar S.Art!)
+melodic 8 34 20	$GM/Melodic/008-Clavinet.sfz	# ClaviFunk (E.Piano S.Art!)
+melodic 8 34 29	$GM/Melodic/017-Drawbar Organ.sfz	# ClassicBars JS (Organ S.Art!)
+melodic 8 34 39	$GM/Melodic/053-Choir Aahs.sfz	# BoysHaa (Choir S.Art!)
+melodic 8 34 40	$GM/Melodic/054-Voice Oohs.sfz	# BoysOoh (Choir S.Art!)
+melodic 8 34 43	$GM/Melodic/049-String Ensemble 1.sfz	# Classic1stVns (Legacy Strings S.Art!)
+melodic 8 34 44	$GM/Melodic/049-String Ensemble 1.sfz	# Classic2ndVns (Legacy Strings S.Art!)
+melodic 8 34 45	$GM/Melodic/049-String Ensemble 1.sfz	# ClassicViolas (Legacy Strings S.Art!)
+melodic 8 34 46	$GM/Melodic/043-Cello.sfz	# ClassicCellos (Legacy Strings S.Art!)
+melodic 8 34 47	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleQuartet (Strings S.Art!)
+melodic 8 34 48	$GM/Melodic/045-Tremolo Strings.sfz	# TremoloBowing (Legacy Strings S.Art!)
+melodic 8 34 49	$GM/Melodic/049-String Ensemble 1.sfz	# BalladStrings (Legacy Strings S.Art!)
+melodic 8 34 51	$GM/Melodic/053-Choir Aahs.sfz	# BoysChoir JS (Choir S.Art!)
+melodic 8 34 54	$GM/Melodic/053-Choir Aahs.sfz	# GospelVocalsHey (Choir S.Art!)
+melodic 8 34 56	$GM/Melodic/062-Brass Section.sfz	# BrassFalls&Doits (Brass S.Art!)
+melodic 8 34 60	$GM/Melodic/060-Muted Trumpet.sfz	# MutedHorns (Legacy Brass S.Art!)
+melodic 8 34 64	$GM/Melodic/057-Trumpet.sfz	# GoldenTrumpet (Brass S.Art!)
+melodic 8 34 66	$GM/Melodic/066-Alto Sax.sfz	# SoftAltoSax (Woodwind S.Art!)
+melodic 8 34 82	$GM/Melodic/067-Tenor Sax.sfz	# RockSax2 (Legacy Woodwind S.Art!)
+melodic 8 34 122	$GM/Melodic/034-Electric Bass (finger).sfz	# RampBass JS (Bass S.Art!)
+melodic 8 34 123	$GM/Melodic/082-Lead 2 (sawtooth).sfz	# CoolHiPa JS (Legacy Synth S.Art!)
+melodic 8 35 0	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# ElectroAcoustic (A.Guitar S.Art!)
+melodic 8 35 1	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# FlamencoGuitar (A.Guitar S.Art!)
+melodic 8 35 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# CleanElectric (Legacy E.Guitar S.Art!)
+melodic 8 35 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# BrightBlues (E.Guitar S.Art!)
+melodic 8 35 5	$GM/Melodic/031-Distortion Guitar.sfz	# RockHero (E.Guitar S.Art!)
+melodic 8 35 6	$GM/Melodic/027-Electric Guitar (jazz).sfz	# JazzGuitarSmooth (E.Guitar S.Art!)
+melodic 8 35 7	$GM/Melodic/031-Distortion Guitar.sfz	# 60sRockHero (E.Guitar S.Art!)
+melodic 8 35 13	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# UkuleleUnisonDuo (A.Guitar S.Art!)
+melodic 8 35 39	$GM/Melodic/053-Choir Aahs.sfz	# GirlsHaa (Choir S.Art!)
+melodic 8 35 40	$GM/Melodic/054-Voice Oohs.sfz	# BoysOohVibrato (Choir S.Art!)
+melodic 8 35 43	$GM/Melodic/041-Violin.sfz	# KinoStringsViolins (Strings S.Art!)
+melodic 8 35 45	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsViolas (Strings S.Art!)
+melodic 8 35 46	$GM/Melodic/043-Cello.sfz	# KinoStringsCellos (Strings S.Art!)
+melodic 8 35 47	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsBasses (Strings S.Art!)
+melodic 8 35 48	$GM/Melodic/045-Tremolo Strings.sfz	# TremoloBowing2 (Legacy Strings S.Art!)
+melodic 8 35 49	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleSlowStrings (Strings S.Art!)
+melodic 8 35 51	$GM/Melodic/054-Voice Oohs.sfz	# BoysChoirOoh p (Choir S.Art!)
+melodic 8 35 54	$GM/Melodic/053-Choir Aahs.sfz	# Wow-Hey-Hmm (Choir S.Art!)
+melodic 8 35 55	$GM/Melodic/054-Voice Oohs.sfz	# Shoo-BeeDynamic (Choir S.Art!)
+melodic 8 35 56	$GM/Melodic/062-Brass Section.sfz	# BrassFalls mf (Legacy Brass S.Art!)
+melodic 8 35 64	$GM/Melodic/057-Trumpet.sfz	# TrumpetShake (Legacy Brass S.Art!)
+melodic 8 35 82	$GM/Melodic/067-Tenor Sax.sfz	# BigBandSax (Legacy Woodwind S.Art!)
+melodic 8 35 122	$GM/Melodic/034-Electric Bass (finger).sfz	# SquarePluck JS (Bass S.Art!)
+melodic 8 35 123	$GM/Melodic/082-Lead 2 (sawtooth).sfz	# NuLine JS (Legacy Synth S.Art!)
+melodic 8 36 1	$GM/Melodic/025-Acoustic Guitar (nylon).sfz	# SpanishElectro (A.Guitar S.Art!)
+melodic 8 36 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# PedalSteel (Legacy E.Guitar S.Art!)
+melodic 8 36 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# BluesySlapSlide (E.Guitar S.Art!)
+melodic 8 36 5	$GM/Melodic/031-Distortion Guitar.sfz	# 50sVintageRock (E.Guitar S.Art!)
+melodic 8 36 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sVintageClean (E.Guitar S.Art!)
+melodic 8 36 18	$GM/Melodic/035-Electric Bass (pick).sfz	# ActiveBassPick (Bass S.Art!)
+melodic 8 36 20	$GM/Melodic/008-Clavinet.sfz	# ClaviAmped (E.Piano S.Art!)
+melodic 8 36 40	$GM/Melodic/054-Voice Oohs.sfz	# GirlsOoh (Choir S.Art!)
+melodic 8 36 43	$GM/Melodic/045-Tremolo Strings.sfz	# KinoStringsTremVn (Strings S.Art!)
+melodic 8 36 45	$GM/Melodic/045-Tremolo Strings.sfz	# KinoStringsTremVa (Strings S.Art!)
+melodic 8 36 46	$GM/Melodic/045-Tremolo Strings.sfz	# KinoStringsTremVc (Strings S.Art!)
+melodic 8 36 47	$GM/Melodic/045-Tremolo Strings.sfz	# KinoStringsTremCb (Strings S.Art!)
+melodic 8 36 48	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleClassical (Strings S.Art!)
+melodic 8 36 51	$GM/Melodic/053-Choir Aahs.sfz	# BoysChoirAah p (Choir S.Art!)
+melodic 8 36 54	$GM/Melodic/053-Choir Aahs.sfz	# GospelHmm-Aah JS (Choir S.Art!)
+melodic 8 36 55	$GM/Melodic/053-Choir Aahs.sfz	# Ba-Da-Yah (Choir S.Art!)
+melodic 8 36 56	$GM/Melodic/062-Brass Section.sfz	# SmoothBrass (Brass S.Art!)
+melodic 8 36 64	$GM/Melodic/057-Trumpet.sfz	# TrumpetShake2 (Legacy Brass S.Art!)
+melodic 8 36 82	$GM/Melodic/067-Tenor Sax.sfz	# SmoothSaxes2 (Woodwind S.Art!)
+melodic 8 36 123	$GM/Melodic/082-Lead 2 (sawtooth).sfz	# WheelTech JS (Synth S.Art!)
+melodic 8 37 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelAcousticPick (A.Guitar S.Art!)
+melodic 8 37 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# HalfDrive (Legacy E.Guitar S.Art!)
+melodic 8 37 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# BluesyFinger (E.Guitar S.Art!)
+melodic 8 37 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageBlues (E.Guitar S.Art!)
+melodic 8 37 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sChickenPick (E.Guitar S.Art!)
+melodic 8 37 17	$GM/Melodic/034-Electric Bass (finger).sfz	# ActiveBassFinger (Bass S.Art!)
+melodic 8 37 18	$GM/Melodic/035-Electric Bass (pick).sfz	# ActiveBassPickMute (Bass S.Art!)
+melodic 8 37 40	$GM/Melodic/054-Voice Oohs.sfz	# GirlsOohVibrato (Choir S.Art!)
+melodic 8 37 48	$GM/Melodic/049-String Ensemble 1.sfz	# TheatreStrings (Legacy Strings S.Art!)
+melodic 8 37 51	$GM/Melodic/054-Voice Oohs.sfz	# BoysChoirOoh f (Choir S.Art!)
+melodic 8 37 54	$GM/Melodic/053-Choir Aahs.sfz	# GospelWow-Hey JS (Choir S.Art!)
+melodic 8 37 56	$GM/Melodic/062-Brass Section.sfz	# BigBandBrass SW (Brass S.Art!)
+melodic 8 37 64	$GM/Melodic/057-Trumpet.sfz	# BigBandTrumpet (Legacy Brass S.Art!)
+melodic 8 37 82	$GM/Melodic/067-Tenor Sax.sfz	# SmoothSaxesOctave (Woodwind S.Art!)
+melodic 8 37 123	$GM/Melodic/082-Lead 2 (sawtooth).sfz	# Redoubling JS (Legacy Synth S.Art!)
+melodic 8 38 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# ChickenPick SW (A.Guitar S.Art!)
+melodic 8 38 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 70sSolidGuitar (Legacy E.Guitar S.Art!)
+melodic 8 38 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# CleanFingers (E.Guitar S.Art!)
+melodic 8 38 5	$GM/Melodic/031-Distortion Guitar.sfz	# StageLead (E.Guitar S.Art!)
+melodic 8 38 6	$GM/Melodic/027-Electric Guitar (jazz).sfz	# JazzGuitarAmp (E.Guitar S.Art!)
+melodic 8 38 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sGuitarHero (E.Guitar S.Art!)
+melodic 8 38 17	$GM/Melodic/034-Electric Bass (finger).sfz	# ActiveBassFngrMute (Bass S.Art!)
+melodic 8 38 39	$GM/Melodic/053-Choir Aahs.sfz	# Wah (Choir S.Art!)
+melodic 8 38 40	$GM/Melodic/054-Voice Oohs.sfz	# Doo (Choir S.Art!)
+melodic 8 38 51	$GM/Melodic/053-Choir Aahs.sfz	# BoysChoirAah f (Choir S.Art!)
+melodic 8 38 56	$GM/Melodic/062-Brass Section.sfz	# AccentFalls (Legacy Brass S.Art!)
+melodic 8 38 64	$GM/Melodic/057-Trumpet.sfz	# TrumpetFall (Legacy Brass S.Art!)
+melodic 8 38 82	$GM/Melodic/067-Tenor Sax.sfz	# SmoothSaxes1 (Woodwind S.Art!)
+melodic 8 39 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# 12StringPicked (A.Guitar S.Art!)
+melodic 8 39 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# SingleCoilClean (E.Guitar S.Art!)
+melodic 8 39 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# RoughFingers (E.Guitar S.Art!)
+melodic 8 39 5	$GM/Melodic/030-Overdriven Guitar.sfz	# OverdriveWahWah (E.Guitar S.Art!)
+melodic 8 39 6	$GM/Melodic/027-Electric Guitar (jazz).sfz	# JazzArtistGuitar (E.Guitar S.Art!)
+melodic 8 39 17	$GM/Melodic/037-Slap Bass 1.sfz	# ActiveBassSlap (Bass S.Art!)
+melodic 8 39 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sSuitcaseWarm1 (E.Piano S.Art!)
+melodic 8 39 39	$GM/Melodic/053-Choir Aahs.sfz	# WahVibrato (Choir S.Art!)
+melodic 8 39 40	$GM/Melodic/054-Voice Oohs.sfz	# DooVibrato (Choir S.Art!)
+melodic 8 39 48	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleWarm (Strings S.Art!)
+melodic 8 39 55	$GM/Melodic/054-Voice Oohs.sfz	# Hoo-Wah (Choir S.Art!)
+melodic 8 39 82	$GM/Melodic/067-Tenor Sax.sfz	# MellowSaxes (Woodwind S.Art!)
+melodic 8 40 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# 12StringStrum (A.Guitar S.Art!)
+melodic 8 40 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# VintageAmp (Legacy E.Guitar S.Art!)
+melodic 8 40 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# CountryPickDrive (E.Guitar S.Art!)
+melodic 8 40 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# GrungeGuitar (E.Guitar S.Art!)
+melodic 8 40 7	$GM/Melodic/031-Distortion Guitar.sfz	# 60sBluesRock (E.Guitar S.Art!)
+melodic 8 40 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sVintageEP (E.Piano S.Art!)
+melodic 8 40 39	$GM/Melodic/053-Choir Aahs.sfz	# SoftWah (Choir S.Art!)
+melodic 8 40 40	$GM/Melodic/054-Voice Oohs.sfz	# BoysDoo (Choir S.Art!)
+melodic 8 40 48	$GM/Melodic/049-String Ensemble 1.sfz	# BigStrings (Legacy Strings S.Art!)
+melodic 8 40 49	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleStrings f (Legacy Strings S.Art!)
+melodic 8 40 55	$GM/Melodic/053-Choir Aahs.sfz	# PopVocals (Choir S.Art!)
+melodic 8 41 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageAmp (E.Guitar S.Art!)
+melodic 8 41 4	$GM/Melodic/028-Electric Guitar (clean).sfz	# CountryPickVint (E.Guitar S.Art!)
+melodic 8 41 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# ClassicAmpStack (E.Guitar S.Art!)
+melodic 8 41 12	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# Mandolin (A.Guitar S.Art!)
+melodic 8 41 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sSuitcaseClean (E.Piano S.Art!)
+melodic 8 41 39	$GM/Melodic/053-Choir Aahs.sfz	# Baa (Choir S.Art!)
+melodic 8 41 40	$GM/Melodic/054-Voice Oohs.sfz	# GirlsDoo (Choir S.Art!)
+melodic 8 41 48	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleLushStrings (Strings S.Art!)
+melodic 8 41 49	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleStrings mf (Legacy Strings S.Art!)
+melodic 8 41 55	$GM/Melodic/053-Choir Aahs.sfz	# LatinVocals (Choir S.Art!)
+melodic 8 41 56	$GM/Melodic/062-Brass Section.sfz	# WarmPopHorns (Brass S.Art!)
+melodic 8 42 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# FingerChorus (E.Guitar S.Art!)
+melodic 8 42 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintagePure (E.Guitar S.Art!)
+melodic 8 42 12	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# MandolinMuteVel (A.Guitar S.Art!)
+melodic 8 42 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sSuitcaseTremolo (E.Piano S.Art!)
+melodic 8 42 39	$GM/Melodic/053-Choir Aahs.sfz	# BaaVibrato (Choir S.Art!)
+melodic 8 42 40	$GM/Melodic/054-Voice Oohs.sfz	# Yoo (Choir S.Art!)
+melodic 8 42 48	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleChamber (Strings S.Art!)
+melodic 8 42 49	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleStrings p (Legacy Strings S.Art!)
+melodic 8 42 55	$GM/Melodic/053-Choir Aahs.sfz	# JazzScatVocals (Choir S.Art!)
+melodic 8 42 56	$GM/Melodic/062-Brass Section.sfz	# BrightHornSection (Brass S.Art!)
+melodic 8 43 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# FingerAmp (E.Guitar S.Art!)
+melodic 8 43 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageFull (E.Guitar S.Art!)
+melodic 8 43 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sTexasBlues (E.Guitar S.Art!)
+melodic 8 43 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sAmbienceEP (E.Piano S.Art!)
+melodic 8 43 40	$GM/Melodic/054-Voice Oohs.sfz	# YooVibrato (Choir S.Art!)
+melodic 8 43 48	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleStringsPad (Legacy Strings S.Art!)
+melodic 8 43 49	$GM/Melodic/049-String Ensemble 1.sfz	# SeattleRomance (Strings S.Art!)
+melodic 8 43 55	$GM/Melodic/053-Choir Aahs.sfz	# BaroqueScat (Legacy Choir S.Art!)
+melodic 8 43 56	$GM/Melodic/062-Brass Section.sfz	# PopHornsMellow (Brass S.Art!)
+melodic 8 44 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# CountryPick (E.Guitar S.Art!)
+melodic 8 44 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageSolo (E.Guitar S.Art!)
+melodic 8 44 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sVintageEcho (E.Guitar S.Art!)
+melodic 8 44 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sSuitcaseBallad (E.Piano S.Art!)
+melodic 8 44 49	$GM/Melodic/045-Tremolo Strings.sfz	# KinoStringsTremolo (Strings S.Art!)
+melodic 8 44 56	$GM/Melodic/062-Brass Section.sfz	# PopHornsBright (Brass S.Art!)
+melodic 8 45 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# ResonatorGuitar (A.Guitar S.Art!)
+melodic 8 45 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# BrightChorus (E.Guitar S.Art!)
+melodic 8 45 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageStage (E.Guitar S.Art!)
+melodic 8 45 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sVintagePalm (E.Guitar S.Art!)
+melodic 8 45 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sSuitcasePan (E.Piano S.Art!)
+melodic 8 45 39	$GM/Melodic/053-Choir Aahs.sfz	# Daa (Choir S.Art!)
+melodic 8 45 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsVnVaVc (Strings S.Art!)
+melodic 8 45 55	$GM/Melodic/054-Voice Oohs.sfz	# JazzScatShoo (Choir S.Art!)
+melodic 8 45 56	$GM/Melodic/062-Brass Section.sfz	# PopHornsCresc JS (Brass S.Art!)
+melodic 8 46 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# ResonatorMuteVel (A.Guitar S.Art!)
+melodic 8 46 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# BalladDelay (E.Guitar S.Art!)
+melodic 8 46 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sDriveWahWah (E.Guitar S.Art!)
+melodic 8 46 7	$GM/Melodic/029-Electric Guitar (muted).sfz	# 60sShadowMute (E.Guitar S.Art!)
+melodic 8 46 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sSuitcaseAmped (E.Piano S.Art!)
+melodic 8 46 39	$GM/Melodic/053-Choir Aahs.sfz	# DaaVibrato (Choir S.Art!)
+melodic 8 46 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsNatural (Strings S.Art!)
+melodic 8 46 55	$GM/Melodic/053-Choir Aahs.sfz	# JazzScatDwee (Choir S.Art!)
+melodic 8 46 56	$GM/Melodic/062-Brass Section.sfz	# PopHornsDoit SW (Brass S.Art!)
+melodic 8 47 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# D-FolkGuitar (A.Guitar S.Art!)
+melodic 8 47 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# VintagePure (Legacy E.Guitar S.Art!)
+melodic 8 47 5	$GM/Melodic/031-Distortion Guitar.sfz	# 50sHeavyRock (E.Guitar S.Art!)
+melodic 8 47 7	$GM/Melodic/029-Electric Guitar (muted).sfz	# 60sCountryMute (E.Guitar S.Art!)
+melodic 8 47 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sSuitcasePhase (E.Piano S.Art!)
+melodic 8 47 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStrings (Strings S.Art!)
+melodic 8 47 55	$GM/Melodic/054-Voice Oohs.sfz	# Shoo-Bee-Doo-Bah2 (Choir S.Art!)
+melodic 8 47 56	$GM/Melodic/062-Brass Section.sfz	# PopHornsFall SW (Brass S.Art!)
+melodic 8 48 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# D-FolkGuitarStrum (A.Guitar S.Art!)
+melodic 8 48 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# VintageSlap (Legacy E.Guitar S.Art!)
+melodic 8 48 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageDelay (E.Guitar S.Art!)
+melodic 8 48 7	$GM/Melodic/028-Electric Guitar (clean).sfz	# 60sFunkPick (E.Guitar S.Art!)
+melodic 8 48 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sSuitcaseWarm2 (E.Piano S.Art!)
+melodic 8 48 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsVnVc (Strings S.Art!)
+melodic 8 48 55	$GM/Melodic/053-Choir Aahs.sfz	# Do-Be-Do-Be (Choir S.Art!)
+melodic 8 48 56	$GM/Melodic/062-Brass Section.sfz	# PopHornsSwell JS (Brass S.Art!)
+melodic 8 49 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelAcousticFinger (A.Guitar S.Art!)
+melodic 8 49 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# FunkSlap (E.Guitar S.Art!)
+melodic 8 49 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageWarm (E.Guitar S.Art!)
+melodic 8 49 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sVintageDriveEP (E.Piano S.Art!)
+melodic 8 49 40	$GM/Melodic/054-Voice Oohs.sfz	# Ahh-OohAuto (Choir S.Art!)
+melodic 8 49 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStrings1Oct (Strings S.Art!)
+melodic 8 49 55	$GM/Melodic/053-Choir Aahs.sfz	# BoysChoirOh-Ah (Choir S.Art!)
+melodic 8 50 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelAcoustStrum (A.Guitar S.Art!)
+melodic 8 50 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# FingerBright (E.Guitar S.Art!)
+melodic 8 50 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# SoloKing (E.Guitar S.Art!)
+melodic 8 50 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sVintagePhaseEP (E.Piano S.Art!)
+melodic 8 50 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsTension (Strings S.Art!)
+melodic 8 50 55	$GM/Melodic/053-Choir Aahs.sfz	# JazzScatLegato (Choir S.Art!)
+melodic 8 51 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# FolkGuitarDoubled (A.Guitar S.Art!)
+melodic 8 51 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# FingerSlapSlide (E.Guitar S.Art!)
+melodic 8 51 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# BigAmpCombo (E.Guitar S.Art!)
+melodic 8 51 20	$GM/Melodic/005-Electric Piano 1.sfz	# 70sMeditationEP (E.Piano S.Art!)
+melodic 8 51 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsWarm (Strings S.Art!)
+melodic 8 51 55	$GM/Melodic/053-Choir Aahs.sfz	# Ya-Ba-Da-Ba (Choir S.Art!)
+melodic 8 52 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# PedalSteelAmp (Legacy E.Guitar S.Art!)
+melodic 8 52 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# OldiesGuitar (E.Guitar S.Art!)
+melodic 8 52 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsLow (Strings S.Art!)
+melodic 8 52 55	$GM/Melodic/053-Choir Aahs.sfz	# Do-We-Yo-Be (Choir S.Art!)
+melodic 8 53 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# 12StringFingered (A.Guitar S.Art!)
+melodic 8 53 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# LightChorus (E.Guitar S.Art!)
+melodic 8 53 5	$GM/Melodic/028-Electric Guitar (clean).sfz	# RhythmKing (E.Guitar S.Art!)
+melodic 8 53 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStrings2Oct (Strings S.Art!)
+melodic 8 53 55	$GM/Melodic/053-Choir Aahs.sfz	# What-Should-We-Do (Choir S.Art!)
+melodic 8 54 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelThumbPick (A.Guitar S.Art!)
+melodic 8 54 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# 50sVintageSpring (E.Guitar S.Art!)
+melodic 8 54 5	$GM/Melodic/027-Electric Guitar (jazz).sfz	# 70sJazzCombo (E.Guitar S.Art!)
+melodic 8 54 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsWarmVc (Strings S.Art!)
+melodic 8 54 55	$GM/Melodic/053-Choir Aahs.sfz	# Who-Are-You (Choir S.Art!)
+melodic 8 55 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# D-FolkGuitarAmped (A.Guitar S.Art!)
+melodic 8 55 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# BluesyNight (E.Guitar S.Art!)
+melodic 8 55 49	$GM/Melodic/049-String Ensemble 1.sfz	# KinoStringsSlow (Strings S.Art!)
+melodic 8 55 55	$GM/Melodic/054-Voice Oohs.sfz	# Shoo-Ba-Doo-Ba (Choir S.Art!)
+melodic 8 56 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# SteelAcoustAmp (A.Guitar S.Art!)
+melodic 8 56 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# ShadowedGuitar (E.Guitar S.Art!)
+melodic 8 56 55	$GM/Melodic/054-Voice Oohs.sfz	# Hoo-WeeAuto (Choir S.Art!)
+melodic 8 57 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# LatinAmpedGuitar (A.Guitar S.Art!)
+melodic 8 58 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# ResonatorSlapBack (A.Guitar S.Art!)
+melodic 8 59 1	$GM/Melodic/026-Acoustic Guitar (steel).sfz	# ResonatorBluesAmp (A.Guitar S.Art!)
+melodic 8 61 3	$GM/Melodic/028-Electric Guitar (clean).sfz	# PedalSteelGuitar (E.Guitar S.Art!)
+melodic 8 64 48	$GM/Melodic/041-Violin.sfz	# JazzViolin (Strings S.Art2!)
+melodic 8 64 50	$GM/Melodic/043-Cello.sfz	# ClassicalCello (Strings S.Art2!)
+melodic 8 64 64	$GM/Melodic/060-Muted Trumpet.sfz	# MuteTrumpet (Brass S.Art2!)
+melodic 8 64 65	$GM/Melodic/057-Trumpet.sfz	# SoftTrumpet (Brass S.Art2!)
+melodic 8 64 68	$GM/Melodic/069-Oboe.sfz	# PopOboe (Woodwind S.Art2!)
+melodic 8 64 70	$GM/Melodic/067-Tenor Sax.sfz	# PopBassoon (Woodwind S.Art2!)
+melodic 8 64 74	$GM/Melodic/074-Flute.sfz	# ClassicalFlute (Woodwind S.Art2!)
+melodic 8 64 80	$GM/Melodic/067-Tenor Sax.sfz	# BreathyTenorSax (Woodwind S.Art2!)
+melodic 8 64 81	$GM/Melodic/068-Baritone Sax.sfz	# FunkBaritoneSax (Woodwind S.Art2!)
+melodic 8 64 83	$GM/Melodic/066-Alto Sax.sfz	# FunkAltoSax (Woodwind S.Art2!)
+melodic 8 64 84	$GM/Melodic/065-Soprano Sax.sfz	# PopSopranoSax (Woodwind S.Art2!)
+melodic 8 64 92	$GM/Melodic/072-Clarinet.sfz	# BalladClarinet (Woodwind S.Art2!)
+melodic 8 64 104	$GM/Melodic/022-Accordion.sfz	# Harmonica (Accordion S.Art2!)
+melodic 8 64 108	$GM/Melodic/067-Tenor Sax.sfz	# IrishPipesAir (Woodwind S.Art2!)
+melodic 8 65 48	$GM/Melodic/041-Violin.sfz	# CelticViolin (Strings S.Art2!)
+melodic 8 65 50	$GM/Melodic/043-Cello.sfz	# PopCello (Strings S.Art2!)
+melodic 8 65 65	$GM/Melodic/057-Trumpet.sfz	# ClassicTrumpet (Brass S.Art2!)
+melodic 8 65 68	$GM/Melodic/069-Oboe.sfz	# ClassicalOboe (Woodwind S.Art2!)
+melodic 8 65 70	$GM/Melodic/067-Tenor Sax.sfz	# ClassicalBassoon (Woodwind S.Art2!)
+melodic 8 65 73	$GM/Melodic/058-Trombone.sfz	# Trombone (Brass S.Art2!)
+melodic 8 65 74	$GM/Melodic/074-Flute.sfz	# JazzFlute (Woodwind S.Art2!)
+melodic 8 65 80	$GM/Melodic/067-Tenor Sax.sfz	# SmoothTenorSax (Woodwind S.Art2!)
+melodic 8 65 81	$GM/Melodic/068-Baritone Sax.sfz	# BaritoneSax (Woodwind S.Art2!)
+melodic 8 65 83	$GM/Melodic/066-Alto Sax.sfz	# AltoSax (Woodwind S.Art2!)
+melodic 8 65 84	$GM/Melodic/065-Soprano Sax.sfz	# BalladSopranoSax (Woodwind S.Art2!)
+melodic 8 65 92	$GM/Melodic/072-Clarinet.sfz	# Clarinet (Woodwind S.Art2!)
+melodic 8 65 104	$GM/Melodic/022-Accordion.sfz	# BluesHarmonica (Accordion S.Art2!)
+melodic 8 65 108	$GM/Melodic/067-Tenor Sax.sfz	# IrishPipesDance (Woodwind S.Art2!)
+melodic 8 66 65	$GM/Melodic/057-Trumpet.sfz	# Trumpet (Brass S.Art2!)
+melodic 8 66 80	$GM/Melodic/067-Tenor Sax.sfz	# TenorSax (Woodwind S.Art2!)
+melodic 8 66 81	$GM/Melodic/068-Baritone Sax.sfz	# BigBandBaritone (Woodwind S.Art2!)
+melodic 8 66 82	$GM/Melodic/067-Tenor Sax.sfz	# BigBandTenorSax (Woodwind S.Art2!)
+melodic 8 66 83	$GM/Melodic/066-Alto Sax.sfz	# BigBandAltoSax (Woodwind S.Art2!)
+melodic 8 66 92	$GM/Melodic/072-Clarinet.sfz	# RomanceClarinet (Woodwind S.Art2!)
+melodic 8 67 65	$GM/Melodic/057-Trumpet.sfz	# BigBandTrumpet (Brass S.Art2!)
+
+drums 0 * 0-7	$GM/Drums/001-Standard Kit.sfz
+drums 0 * 8-15	$GM/Drums/009-Room Kit.sfz
+drums 0 * 16-23	$GM/Drums/017-Power Kit.sfz
+drums 0 * 24	$GM/Drums/025-Electronic Kit.sfz
+drums 0 * 25	$GM/Drums/026-TR-808 Kit.sfz
+drums 0 * 26-31	$GM/Drums/027-TR-909 Kit.sfz
+drums 0 * 32-39	$GM/Drums/033-Jazz Kit.sfz
+drums 0 * 40-47	$GM/Drums/041-Brush Kit.sfz
+drums 0 * 48-55	$GM/Drums/049-Orchestra Kit.sfz
+drums 0 * 56	$GM/Drums/057-SFX Kit.sfz
+drums 0 * 57-127	$GM/Drums/001-Standard Kit.sfz

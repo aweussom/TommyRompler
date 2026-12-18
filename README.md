@@ -7,8 +7,15 @@ Genos styles JJazzLab sends, in place of FluidSynth. It records nothing; the Gen
   can force melodic or drums).
 - GM and XG System On start afresh; CC7, 10, 11, 64, 120, 121, 123 and the pitch bend; the XG drum-setup level SysEx
   (`F0 43 1n 4C 3s kk 02 vv F7`; setup 0 is channel 10's, 1 channel 9's) sets each key's level, (vv/127)².
-- Instruments are SFZ files, found through libraries (`source/Libraries.h`, `engine/Library.h`): maps of bank/program to file, and kit
-  folders named `MMM-LLL-PPP-Name`. On this machine `%APPDATA%\TommyRompler\libraries.txt` names them.
+- Instruments are SFZ files or SoundFonts (SF2), found through libraries (`source/Libraries.h`, `engine/Library.h`): maps of
+  bank/program to file, and kit folders named `MMM-LLL-PPP-Name`. On this machine `%APPDATA%\TommyRompler\libraries.txt` names them.
+  A map line may name `x.sf2` (the preset of the same bank and program in it, else bank 0, or 128 for drums) or `x.sf2@bank/program`.
+  Maps in a folder are read in name order; of two equal lines the later wins.
+- The library in the bundle (`library/`): `gm-discord.tsv`, the [Discord SFZ GM Bank](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank)
+  (CC0 and CC BY) for every GM program and kit, also under Genos' banks 104 (GM's numbers) and 8 (Mega Voices, by their kind:
+  `tools/make_gm_map.py` from the user's `genos103.ins`); then `gm-vsco.tsv`, VSCO 2 CE where it has the instrument. A stop-gap for the
+  JJazzLab fork until the voices are sampled: Yamaha's kits come from sampled kits, which a GM kit never stands in for. Both banks
+  live at `../../ext` (`git clone https://github.com/sfzinstruments/Discord-SFZ-GM-Bank` there).
 - An instrument is read on a thread of its own when the program changes; offline, before the next sound, so nothing is lost.
 
 `engine/` is a library of its own under the MIT licence (`engine/LICENSE`), for other programs to take in. It uses JUCE only to read

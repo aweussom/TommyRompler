@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <PluginProcessor.h>
 #include <Player.h>
+#include <Sf2.h>
 #include <Sfz.h>
 
 #include <juce_audio_formats/juce_audio_formats.h>
@@ -109,6 +110,89 @@ TEST_CASE ("SFZ: headers pass their opcodes down; values may hold spaces; unknow
     CHECK (i.regions[2].lovel == 1); // a new <group> starts over
     CHECK (i.unknown == std::set<std::string> { "brand_new_opcode" });
     CHECK (i.errors.empty());
+}
+
+/** A SoundFont of one preset (bank 0, program 5): a 100 Hz sine at 48 kHz, looped, root key 60, 6 dB of attenuation. */
+juce::MemoryBlock tinySf2()
+{
+    std::vector<uint8_t> out;
+    auto u16 = [] (std::vector<uint8_t>& v, int x) { v.push_back (uint8_t (x)); v.push_back (uint8_t (x >> 8)); };
+    auto u32 = [&] (std::vector<uint8_t>& v, uint32_t x) { u16 (v, int (x & 0xFFFF)); u16 (v, int (x >> 16)); };
+    auto name = [] (std::vector<uint8_t>& v, const char* s) { for (int i = 0; i < 20; ++i) v.push_back (uint8_t (i < int (std::strlen (s)) ? s[i] : 0)); };
+    auto chunk = [&] (const char* id, const std::vector<uint8_t>& body) {
+        std::vector<uint8_t> c (id, id + 4);
+        u32 (c, uint32_t (body.size()));
+        c.insert (c.end(), body.begin(), body.end());
+        if (body.size() & 1)
+            c.push_back (0);
+        return c;
+    };
+    auto list = [&] (const char* kind, std::initializer_list<std::vector<uint8_t>> parts) {
+        std::vector<uint8_t> body (kind, kind + 4);
+        for (const auto& part : parts)
+            body.insert (body.end(), part.begin(), part.end());
+        return chunk ("LIST", body);
+    };
+    std::vector<uint8_t> smpl;
+    for (int i = 0; i < 480 + 46; ++i)
+        u16 (smpl, i < 480 ? int (std::lround (16000 * std::sin (2 * 3.14159265358979 * i / 480.0))) & 0xFFFF : 0);
+    std::vector<uint8_t> phdr, pbag, pmod (10, 0), pgen, inst, ibag, imod (10, 0), igen, shdr;
+    name (phdr, "Test"), u16 (phdr, 5), u16 (phdr, 0), u16 (phdr, 0), u32 (phdr, 0), u32 (phdr, 0), u32 (phdr, 0);
+    name (phdr, "EOP"), u16 (phdr, 0), u16 (phdr, 0), u16 (phdr, 1), u32 (phdr, 0), u32 (phdr, 0), u32 (phdr, 0);
+    u16 (pbag, 0), u16 (pbag, 0), u16 (pbag, 1), u16 (pbag, 0);
+    u16 (pgen, 41), u16 (pgen, 0), u16 (pgen, 0), u16 (pgen, 0);
+    name (inst, "Sine"), u16 (inst, 0), name (inst, "EOI"), u16 (inst, 1);
+    u16 (ibag, 0), u16 (ibag, 0), u16 (ibag, 4), u16 (ibag, 0);
+    u16 (igen, 43), igen.push_back (0), igen.push_back (127); // keyRange
+    u16 (igen, 54), u16 (igen, 1);                            // sampleModes: loop
+    u16 (igen, 48), u16 (igen, 150);                          // attenuation: 15 dB, at 0.4: 6 dB
+    u16 (igen, 53), u16 (igen, 0);                            // sampleID
+    u16 (igen, 0), u16 (igen, 0);
+    name (shdr, "Sine"), u32 (shdr, 0), u32 (shdr, 480), u32 (shdr, 0), u32 (shdr, 480), u32 (shdr, 48000), shdr.push_back (60), shdr.push_back (0), u16 (shdr, 0), u16 (shdr, 1);
+    name (shdr, "EOS");
+    shdr.resize (shdr.size() + 26, 0);
+    const auto body = list ("sdta", { chunk ("smpl", smpl) });
+    const auto hydra = list ("pdta", { chunk ("phdr", phdr), chunk ("pbag", pbag), chunk ("pmod", pmod), chunk ("pgen", pgen), chunk ("inst", inst),
+                                         chunk ("ibag", ibag), chunk ("imod", imod), chunk ("igen", igen), chunk ("shdr", shdr) });
+    std::vector<uint8_t> riff { 's', 'f', 'b', 'k' };
+    riff.insert (riff.end(), body.begin(), body.end());
+    riff.insert (riff.end(), hydra.begin(), hydra.end());
+    out = chunk ("RIFF", riff);
+    return juce::MemoryBlock (out.data(), out.size());
+}
+
+TEST_CASE ("A SoundFont: the preset for an address, its regions, its sample at its pitch and level")
+{
+    juce::TemporaryFile file (".sf2");
+    REQUIRE (file.getFile().replaceWithData (tinySf2().getData(), tinySf2().getSize()));
+    const auto path = file.getFile().getFullPathName().replaceCharacter ('\\', '/').toStdString();
+    CHECK (ts::isSf2 (path));
+    CHECK (ts::sf2Preset (path, 0, 5, false) == path + "@0/5");
+    CHECK (ts::sf2Preset (path, 8, 5, false) == path + "@0/5"); // another bank: bank 0's
+    CHECK (ts::sf2Preset (path, 0, 7, false) == path + "@0/5"); // a program it lacks: the bank's first
+    CHECK (ts::sf2Preset (path, 0, 0, true).empty());           // no kits in it
+    const auto instrument = ts::readSf2 (path + "@0/5");
+    INFO ((instrument.errors.empty() ? std::string() : instrument.errors.front()));
+    REQUIRE (instrument.errors.empty());
+    REQUIRE (instrument.regions.size() == 1);
+    CHECK (instrument.regions[0].keycenter == 60);
+    CHECK (instrument.regions[0].loopMode == ts::LoopMode::Continuous);
+    CHECK (instrument.regions[0].loopEnd == 479);
+
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Player player;
+    CHECK (player.load (instrument, pool).empty());
+    player.prepare (kRate, 512);
+    player.controller (7, 127);
+    player.noteOn (72, 127);
+    Out o;
+    o.l.assign (size_t (kRate * 0.6), 0.0f);
+    o.r.assign (o.l.size(), 0.0f);
+    for (size_t at = 0; at < o.l.size(); at += 512)
+        player.render (o.l.data() + at, o.r.data() + at, int (std::min<size_t> (512, o.l.size() - at)));
+    CHECK (std::abs (frequency (o.l, 0.1, 0.5) - 200) < 1.5);
+    // a sine of 16000/32768 at 6 dB down, centred (each side at full, as the SFZ regions are)
+    CHECK (std::abs (db (rms (o.l, 0.1, 0.5)) - db (16000 / 32768.0 / std::sqrt (2.0)) + 6) < 0.5);
 }
 
 TEST_CASE ("A note plays at its pitch, an octave up at twice the frequency, and bends")

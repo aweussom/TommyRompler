@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 #include "Samples.h"
 
+#include "Sf2.h"
+
 #include <cmath>
 #include <random>
 
@@ -50,7 +52,7 @@ std::shared_ptr<const Sample> SamplePool::get (const std::string& path, std::str
         if (const auto found = samples_.find (path); found != samples_.end())
             return found->second;
     }
-    auto sample = path.size() && path[0] == '*' ? made (path) : reader_->read (path, error);
+    auto sample = path.size() && path[0] == '*' ? made (path) : isSf2 (path) ? readSf2Sample (path, error) : reader_->read (path, error);
     if (sample == nullptr)
     {
         if (error.empty())

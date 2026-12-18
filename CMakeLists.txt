@@ -6,7 +6,8 @@ project(TommyRompler VERSION 0.1.0 LANGUAGES C CXX RC)
 include(../../common/cmake/TommyInstrument.cmake) # JUCE, the compiler's options
 
 # the engine: its own code and JUCE's sound file reading, nothing of the plug-in's
-add_library(SamplerEngine STATIC engine/Sfz.cpp engine/Samples.cpp engine/Player.cpp engine/JuceReader.cpp)
+add_library(SamplerEngine STATIC engine/Sfz.cpp engine/Samples.cpp engine/Player.cpp engine/Library.cpp engine/Channel.cpp
+  engine/JuceReader.cpp)
 target_include_directories(SamplerEngine PUBLIC engine)
 target_compile_options(SamplerEngine PRIVATE /utf-8 /W4 /arch:AVX2 /fp:precise)
 target_compile_definitions(SamplerEngine PRIVATE _USE_MATH_DEFINES NOMINMAX JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
@@ -24,9 +25,18 @@ target_compile_definitions(Plugin INTERFACE _USE_MATH_DEFINES NOMINMAX JUCE_WEB_
 target_link_libraries(Plugin INTERFACE SamplerEngine juce::juce_audio_utils juce::juce_audio_processors juce::juce_recommended_config_flags)
 target_link_libraries(TommyRompler PRIVATE Plugin)
 
+# rompler: the engine on the command line, offline (tools/Render.cpp)
+juce_add_console_app(rompler PRODUCT_NAME "rompler")
+target_sources(rompler PRIVATE tools/Render.cpp)
+target_include_directories(rompler PRIVATE source)
+target_compile_options(rompler PRIVATE /utf-8 /Zc:__cplusplus /arch:AVX2)
+target_compile_definitions(rompler PRIVATE _USE_MATH_DEFINES NOMINMAX JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_STANDALONE_APPLICATION=1)
+target_link_libraries(rompler PRIVATE SamplerEngine juce::juce_audio_formats juce::juce_recommended_config_flags)
+
 include(FetchContent)
 FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.8.1 GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(Catch2)
 add_executable(Tests tests/EngineTests.cpp "${TOMMY_COMMON}/tests/Main.cpp")
 target_link_libraries(Tests PRIVATE Plugin Catch2::Catch2)
 target_compile_definitions(Tests PRIVATE JucePlugin_Name="TommyRompler" JUCE_STANDALONE_APPLICATION=0 JUCE_MODAL_LOOPS_PERMITTED=1)
+add_dependencies(TommyRompler_VST3 rompler) # built with the plug-in

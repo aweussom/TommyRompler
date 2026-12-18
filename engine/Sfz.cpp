@@ -8,6 +8,7 @@
 #include <fstream>
 #include <map>
 #include <sstream>
+#include <vector>
 
 namespace ts
 {
@@ -17,6 +18,38 @@ std::string slashes (std::string s)
 {
     std::replace (s.begin(), s.end(), '\\', '/');
     return s;
+}
+
+/** Forward slashes, no doubled ones, no "." and "x/.." in it: a path the file reader takes as it is. */
+std::string tidy (const std::string& path)
+{
+    const auto s = slashes (path);
+    std::string head;
+    size_t at = 0;
+    if (s.size() > 1 && s[1] == ':')
+        head = s.substr (0, 2), at = 2;
+    if (at < s.size() && s[at] == '/')
+        head += '/', ++at;
+    std::vector<std::string> parts;
+    while (at <= s.size())
+    {
+        const auto end = std::min (s.find ('/', at), s.size());
+        const auto part = s.substr (at, end - at);
+        if (part == "..")
+        {
+            if (!parts.empty() && parts.back() != "..")
+                parts.pop_back();
+            else if (head.empty())
+                parts.push_back (part);
+        }
+        else if (!part.empty() && part != ".")
+            parts.push_back (part);
+        at = end + 1;
+    }
+    std::string out = head;
+    for (size_t i = 0; i < parts.size(); ++i)
+        out += (i ? "/" : "") + parts[i];
+    return out;
 }
 
 std::string folderOf (const std::string& path)
@@ -230,7 +263,7 @@ struct Builder
         {
             const auto path = slashes (defaultPath + v);
             const bool absolute = path.size() > 1 && (path[0] == '/' || path[1] == ':');
-            r.sample = v.size() && v[0] == '*' ? v : absolute ? path : folder + path;
+            r.sample = v.size() && v[0] == '*' ? v : tidy (absolute ? path : folder + path);
         }
         else if (is ({ "lokey" }))
             r.lokey = key (v);

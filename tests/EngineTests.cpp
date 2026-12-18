@@ -4,6 +4,7 @@
 #include <Sfz.h>
 
 #include <juce_audio_formats/juce_audio_formats.h>
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
 #include <cmath>
@@ -281,47 +282,136 @@ TEST_CASE ("Every VSCO 2 CE instrument reads with nothing left out and every sam
     CHECK (files == 75);
 }
 
-// an SFZ and a MIDI file to a WAV: SFZ, MIDI, OUT (24-bit), RATE (48000). Tests "[.file]"
-TEST_CASE ("An SFZ plays a MIDI file", "[.file]")
+namespace
 {
-    const auto env = [] (const char* name, const char* fallback = "") { return juce::SystemStats::getEnvironmentVariable (name, fallback); };
-    const double rate = env ("RATE", "48000").getDoubleValue();
-    PluginProcessor p;
-    p.prepareToPlay (rate, 512);
-    const auto errors = p.loadSfz (env ("SFZ"));
-    for (const auto& e : errors)
-        WARN (e);
-    juce::MidiFile midi;
-    juce::FileInputStream in (juce::File (env ("MIDI")));
-    REQUIRE (in.openedOk());
-    REQUIRE (midi.readFrom (in));
-    midi.convertTimestampTicksToSeconds();
-    juce::MidiMessageSequence all;
-    for (int t = 0; t < midi.getNumTracks(); ++t)
-        all.addSequence (*midi.getTrack (t), 0);
-    all.sort();
-    const double seconds = all.getEndTime() + env ("TAIL", "3").getDoubleValue();
-    juce::AudioBuffer<float> out (2, int (seconds * rate));
-    out.clear();
-    int next = 0;
-    for (int at = 0; at < out.getNumSamples(); at += 512)
+/** A folder of instruments for the tests: each SFZ a sine at its own level, so the level tells which one plays. */
+struct Shelf
+{
+    juce::TemporaryFile folder;
+    explicit Shelf (const juce::String& map, std::initializer_list<std::pair<const char*, int>> instruments)
     {
-        const int n = std::min (512, out.getNumSamples() - at);
-        juce::MidiBuffer events;
-        while (next < all.getNumEvents() && all.getEventPointer (next)->message.getTimeStamp() * rate < at + n)
-        {
-            const auto& m = all.getEventPointer (next++)->message;
-            events.addEvent (m, juce::jlimit (0, n - 1, int (m.getTimeStamp() * rate) - at));
-        }
-        juce::AudioBuffer<float> part (out.getArrayOfWritePointers(), 2, at, n);
-        p.processBlock (part, events);
+        folder.getFile().createDirectory();
+        for (const auto& [name, volume] : instruments)
+            folder.getFile().getChildFile (name).replaceWithText ("<region> sample=*sine pitch_keycenter=60 volume=" + juce::String (volume));
+        folder.getFile().getChildFile ("map.tsv").replaceWithText (map);
     }
-    juce::File file (env ("OUT"));
-    file.deleteFile();
-    std::unique_ptr<juce::AudioFormatWriter> w (juce::WavAudioFormat().createWriterFor (new juce::FileOutputStream (file), rate, 2, 24, {}, 0));
-    REQUIRE (w != nullptr);
-    CHECK (w->writeFromAudioSampleBuffer (out, 0, out.getNumSamples()));
+    juce::String path (const char* name) const { return folder.getFile().getChildFile (name).getFullPathName(); }
+};
+
+double level (ts::Channel& c, double seconds = 0.1)
+{
+    std::vector<float> l (size_t (seconds * kRate)), r (l.size());
+    for (size_t at = 0; at < l.size(); at += 512)
+        c.render (l.data() + at, r.data() + at, int (std::min<size_t> (512, l.size() - at)));
+    return db (rms (l, seconds / 2));
 }
+void send (ts::Channel& c, std::initializer_list<int> bytes)
+{
+    std::vector<uint8_t> m;
+    for (const int b : bytes)
+        m.push_back (uint8_t (b));
+    c.midi (m.data(), m.size());
+    while (c.pending())
+        c.load();
+}
+} // namespace
+
+TEST_CASE ("The library: the most exact entry wins, and kits come from their folders", "[library]")
+{
+    Shelf shelf ("$HERE = .\nmelodic * * * a.sfz\nmelodic * * 40-47 b.sfz\nmelodic * * 41 c.sfz\nmelodic 8 * 41 d.sfz\nmelodic 8 2 41 $HERE/e.sfz\n"
+                 "drums 0 * * gm.sfz\nmelodic 0 0 x broken.sfz\nmelodic * * 5 missing.sfz\n",
+                 { { "a.sfz", 0 }, { "b.sfz", 0 }, { "c.sfz", 0 }, { "d.sfz", 0 }, { "e.sfz", 0 }, { "gm.sfz", 0 } });
+    const auto kits = shelf.folder.getFile().getChildFile ("kits");
+    for (const char* kit : { "127-000-000-Standard", "127-008-073-Pop", "126-008-045-Perc" })
+        kits.getChildFile (kit).createDirectory(), kits.getChildFile (kit).getChildFile (juce::String (kit) + ".sfz").replaceWithText ("<region> sample=*sine");
+    ts::Library library;
+    library.add (shelf.folder.getFile().getFullPathName().toStdString());
+    CHECK (library.problems().size() == 2); // the broken line and the missing file, both told
+    auto is = [&] (ts::Address a, bool drums, const juce::String& end) {
+        INFO (a.text());
+        CHECK (juce::String (library.find (a, drums)).endsWith (end));
+    };
+    is ({ 0, 0, 0 }, false, "a.sfz");
+    is ({ 0, 0, 40 }, false, "b.sfz");
+    is ({ 0, 0, 41 }, false, "c.sfz");
+    is ({ 8, 0, 41 }, false, "d.sfz");
+    is ({ 8, 2, 41 }, false, "e.sfz");
+    is ({ 0, 0, 0 }, true, "gm.sfz");                 // GM drums: the map's own choice
+    is ({ 127, 8, 73 }, true, "Pop.sfz");
+    is ({ 127, 8, 25 }, true, "Pop.sfz");             // another program of the bank: its first kit
+    is ({ 127, 3, 25 }, true, "Standard.sfz");        // nothing of the bank: the standard kit
+    is ({ 126, 8, 45 }, true, "Perc.sfz");
+    CHECK (library.find ({ 126, 0, 0 }, true).empty()); // percussion is never a stand-in
+}
+
+TEST_CASE ("A channel: the program chooses, the controllers and the kit levels carry over, GM System On starts afresh", "[channel]")
+{
+    Shelf shelf ("melodic * * 0 piano.sfz\nmelodic * * 33 bass.sfz\ndrums * * * kit.sfz\n", { { "piano.sfz", 0 }, { "bass.sfz", -12 }, { "kit.sfz", -24 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Channel c (library, pool);
+    c.prepare (kRate, 512);
+
+    send (c, { 0xB3, 7, 127 }); // channel 4
+    send (c, { 0xB3, 120, 0 });
+    send (c, { 0x93, 60, 127 });
+    const double piano = level (c);
+    CHECK (piano > -10);
+    send (c, { 0xC3, 33 });
+    send (c, { 0xB3, 120, 0 });
+    send (c, { 0x93, 60, 127 });
+    CHECK (level (c) - piano == Catch::Approx (-12).margin (0.5)); // the bass, at the volume set before
+    send (c, { 0xB3, 7, 64 });
+    send (c, { 0xB3, 120, 0 });
+    send (c, { 0x93, 61, 127 });
+    CHECK (level (c, 0.2) - piano < -12 - 9); // volume 64: -12 dB more
+
+    SECTION ("GM System On: the first program, volume 100")
+    {
+        send (c, { 0xF0, 0x7E, 0x7F, 0x09, 0x01, 0xF7 });
+        send (c, { 0xB3, 120, 0 });
+        send (c, { 0x93, 60, 127 });
+        CHECK (level (c) - piano == Catch::Approx (-4.15).margin (0.3)); // 100 of 127, squared
+    }
+    SECTION ("drums on channel 10, with its own setup's levels")
+    {
+        ts::Channel d (library, pool);
+        d.prepare (kRate, 512);
+        send (d, { 0xB9, 7, 127 });
+        send (d, { 0xB9, 120, 0 });
+        send (d, { 0x99, 38, 127 });
+        const double full = level (d);
+        CHECK (full - piano == Catch::Approx (-24).margin (0.5));
+        send (d, { 0xF0, 0x43, 0x10, 0x4C, 0x30, 38, 0x02, 64, 0xF7 }); // setup 0 is channel 10's
+        send (d, { 0xF0, 0x43, 0x10, 0x4C, 0x31, 38, 0x02, 10, 0xF7 }); // setup 1 is channel 9's: not this one
+        send (d, { 0xB9, 120, 0 });
+        send (d, { 0x99, 38, 127 });
+        CHECK (level (d) - full == Catch::Approx (-11.9).margin (0.3));
+        send (d, { 0xC9, 5 }); // another kit: the levels stay
+        send (d, { 0xB9, 120, 0 });
+        send (d, { 0x99, 38, 127 });
+        CHECK (level (d) - full == Catch::Approx (-11.9).margin (0.3));
+    }
+}
+
+TEST_CASE ("The plug-in offline: a program and a note at the same moment, the note sounds", "[channel]")
+{
+    PluginProcessor p;
+    p.setNonRealtime (true);
+    p.prepareToPlay (kRate, 512);
+    juce::AudioBuffer<float> b (2, 512);
+    juce::MidiBuffer m;
+    m.addEvent (juce::MidiMessage::controllerEvent (1, 7, 127), 0);
+    m.addEvent (juce::MidiMessage::programChange (1, 5), 0);
+    m.addEvent (juce::MidiMessage::noteOn (1, 60, (juce::uint8) 127), 0);
+    p.processBlock (b, m);
+    // with no library on the machine it stays silent but does not fail; with one, it sounds
+    if (!p.channel().instrument().empty())
+        CHECK (b.getMagnitude (0, 512) > 0.01f);
+}
+
+// an SFZ or a whole GM/XG song and a MIDI file to a WAV: build/rompler.exe (tools/Render.cpp)
 
 TEST_CASE ("probe: kits", "[.probe]")
 {
@@ -334,4 +424,11 @@ TEST_CASE ("probe: kits", "[.probe]")
             unknown += u + " ";
         WARN (d.getFileName() << ": " << i.regions.size() << " regions, " << i.errors.size() << " errors, unknown: " << unknown);
     }
+}
+
+TEST_CASE ("A sample path is tidied: doubled slashes, . and .. go", "[sfz]")
+{
+    const auto i = ts::parseSfz ("<control> default_path=..\\kits\\ <region> sample=./a/../b.wav", "D:/x/y/");
+    REQUIRE (i.regions.size() == 1);
+    CHECK (i.regions[0].sample == "D:/x/kits/b.wav");
 }

@@ -1,0 +1,216 @@
+// SPDX-License-Identifier: MIT
+#include "Channel.h"
+
+#include "Sfz.h"
+
+namespace ts
+{
+namespace
+{
+int pack (Address a, bool drums) { return (drums ? 1 << 24 : 0) | a.msb << 16 | a.lsb << 8 | a.program; }
+} // namespace
+
+Channel::~Channel()
+{
+    delete current_;
+    delete next_.exchange (nullptr);
+    delete retired_.exchange (nullptr);
+}
+
+void Channel::prepare (double rate, int maxBlock)
+{
+    rate_ = rate;
+    block_ = maxBlock;
+    if (current_ != nullptr)
+        current_->prepare (rate, maxBlock);
+    if (wanted_.load() < 0)
+        reset();
+}
+
+Address Channel::address() const
+{
+    const int w = wanted_.load();
+    return w < 0 ? Address {} : Address { w >> 16 & 127, w >> 8 & 127, w & 127 };
+}
+
+bool Channel::drums() const
+{
+    if (mode_ != Mode::Auto)
+        return mode_ == Mode::Drums;
+    if (msb_ == 126 || msb_ == 127)
+        return true;
+    return (channel_ == 9 || channel_ == 10) && msb_ == 0;
+}
+
+void Channel::want (Address a) { wanted_.store (pack (a, drums())); }
+
+void Channel::setMode (Mode m)
+{
+    mode_ = m;
+    want ({ msb_, lsb_, program_ });
+}
+
+void Channel::reset()
+{
+    msb_ = lsb_ = program_ = 0;
+    cc_.fill (0);
+    cc_[7] = 100;
+    cc_[10] = 64;
+    cc_[11] = 127;
+    bend_ = 8192;
+    keyGain_.fill (1.0f);
+    if (current_ != nullptr)
+    {
+        current_->allSoundOff();
+        apply (*current_);
+    }
+    want ({ 0, 0, 0 });
+}
+
+void Channel::apply (Player& p) const
+{
+    p.resetControllers();
+    for (const int n : { 7, 10, 11, 64 })
+        p.controller (n, cc_[size_t (n)]);
+    p.pitchBend (bend_);
+    for (int k = 0; k < 128; ++k)
+        p.setKeyGain (k, keyGain_[size_t (k)]);
+}
+
+void Channel::midi (const uint8_t* d, size_t size)
+{
+    if (size == 0)
+        return;
+    takeUp(); // an instrument read since the last block plays this note
+    if (d[0] == 0xF0)
+    {
+        // GM System On F0 7E xx 09 01 F7; XG System On F0 43 1n 4C 00 00 7E 00 F7
+        const bool gmOn = size >= 6 && d[1] == 0x7E && d[3] == 0x09 && d[4] == 0x01;
+        const bool xgOn = size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && d[4] == 0 && d[5] == 0 && d[6] == 0x7E;
+        if (gmOn || xgOn)
+        {
+            reset();
+            return;
+        }
+        // XG drum setup: F0 43 1n 4C 3s kk pp vv F7; setup 0 belongs to channel 10, setup 1 to channel 9; pp 02 is the level
+        if (size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && (d[4] & 0xF0) == 0x30 && d[6] == 0x02)
+        {
+            const int setup = d[4] & 0x0F, mine = channel_ == 10 ? 0 : channel_ == 9 ? 1 : -1;
+            if (setup == mine)
+            {
+                const float level = float (d[7] & 127) / 127.0f;
+                keyGain_[d[5] & 127] = level * level;
+                if (current_ != nullptr)
+                    current_->setKeyGain (d[5] & 127, level * level);
+            }
+        }
+        return;
+    }
+    const int status = d[0] & 0xF0;
+    if (status < 0x80 || status == 0xF0)
+        return;
+    if (const int c = (d[0] & 0x0F) + 1; c != channel_)
+    {
+        channel_ = c; // drums or not may follow the channel
+        want ({ msb_, lsb_, program_ });
+    }
+    const int a = size > 1 ? d[1] & 127 : 0, b = size > 2 ? d[2] & 127 : 0;
+    Player* p = current_;
+    switch (status)
+    {
+        case 0x90:
+            if (p != nullptr)
+                b > 0 ? p->noteOn (a, b) : p->noteOff (a);
+            break;
+        case 0x80:
+            if (p != nullptr)
+                p->noteOff (a);
+            break;
+        case 0xB0:
+            if (a == 0)
+                msb_ = b;
+            else if (a == 32)
+                lsb_ = b;
+            else if (a == 121)
+            {
+                for (const int n : { 1, 11, 64, 65, 66, 67 })
+                    cc_[size_t (n)] = 0;
+                cc_[11] = 127;
+                bend_ = 8192;
+                if (p != nullptr)
+                    apply (*p);
+            }
+            else
+            {
+                cc_[size_t (a)] = b;
+                if (p != nullptr)
+                    p->controller (a, b);
+            }
+            break;
+        case 0xC0:
+            program_ = a;
+            want ({ msb_, lsb_, program_ });
+            break;
+        case 0xE0:
+            bend_ = a | b << 7;
+            if (p != nullptr)
+                p->pitchBend (bend_);
+            break;
+        default:
+            break;
+    }
+}
+
+void Channel::takeUp()
+{
+    if (auto* p = next_.exchange (nullptr))
+    {
+        if (current_ != nullptr)
+            current_->allSoundOff();
+        Player* old = current_;
+        current_ = p;
+        apply (*current_);
+        if (old != nullptr)
+            retired_.store (old); // the loader emptied it before it handed over p
+    }
+}
+
+void Channel::render (float* l, float* r, int n)
+{
+    takeUp();
+    if (current_ != nullptr)
+        current_->render (l, r, n);
+}
+
+std::string Channel::load()
+{
+    const int w = wanted_.load();
+    if (w == loaded_.load())
+        return {};
+    delete retired_.exchange (nullptr);
+    if (next_.load() != nullptr) // the last one is not taken up yet: wait for it
+        return {};
+    loaded_.store (w);
+    const Address a { w >> 16 & 127, w >> 8 & 127, w & 127 };
+    const bool isDrums = (w >> 24 & 1) != 0;
+    const auto path = library_.find (a, isDrums);
+    std::string problem;
+    if (path == path_ && handed_ && !path.empty())
+        return {}; // the same instrument under another address
+    path_ = path;
+    handed_ = true;
+    auto player = std::make_unique<Player>();
+    if (path.empty())
+        problem = std::string (isDrums ? "no kit for " : "no instrument for ") + a.text();
+    else
+    {
+        const auto instrument = readSfz (path);
+        const auto errors = player->load (instrument, pool_);
+        if (!errors.empty())
+            problem = path + ": " + errors.front() + (errors.size() > 1 ? " (and " + std::to_string (errors.size() - 1) + " more)" : "");
+    }
+    player->prepare (rate_, block_);
+    next_.store (player.release());
+    return problem;
+}
+} // namespace ts

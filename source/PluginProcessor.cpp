@@ -1,81 +1,143 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "PluginProcessor.h"
 
-PluginProcessor::PluginProcessor()
-    : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo()))
+#include "Libraries.h"
+
+namespace
 {
+const juce::StringArray kModes { "Auto", "Melodic", "Drums" }; // saved in projects: new ones at the end
+
+juce::AudioProcessorValueTreeState::ParameterLayout layout()
+{
+    juce::AudioProcessorValueTreeState::ParameterLayout l;
+    l.add (std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { "mode", 1 }, "Mode", kModes, 0));
+    return l;
 }
+
+juce::File shippedLibrary()
+{
+    // TommyRompler.vst3/Contents/x86_64-win/TommyRompler.vst3 -> Contents/Resources/library
+    return juce::File::getSpecialLocation (juce::File::currentExecutableFile).getParentDirectory().getSiblingFile ("Resources").getChildFile ("library");
+}
+} // namespace
+
+const ts::Library& PluginProcessor::library()
+{
+    static const ts::Library l = [] {
+        ts::Library made;
+        rompler::addAll (made, rompler::libraryPaths (shippedLibrary()));
+        for (const auto& p : made.problems())
+            DBG ("TommyRompler library: " << p);
+        return made;
+    }();
+    return l;
+}
+
+PluginProcessor::PluginProcessor()
+    : AudioProcessor (BusesProperties().withOutput ("Output", juce::AudioChannelSet::stereo())), Thread ("TommyRompler loader"),
+      state (*this, nullptr, "TommyRompler", layout()), channel_ (library(), rompler::sharedPool())
+{
+    mode_ = state.getRawParameterValue ("mode");
+    channel_.prepare (48000, 512);
+    startThread (juce::Thread::Priority::low);
+}
+
+PluginProcessor::~PluginProcessor() { stopThread (2000); }
 
 bool PluginProcessor::isBusesLayoutSupported (const BusesLayout& l) const
 {
     return l.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
 }
 
-std::vector<std::string> PluginProcessor::loadSfz (const juce::String& path)
+void PluginProcessor::loadNow()
 {
-    const auto instrument = ts::readSfz (path.toStdString());
-    suspendProcessing (true);
-    auto errors = player_.load (instrument, pool_);
-    player_.prepare (rate_, block_);
-    pool_.trim();
-    path_ = path;
-    suspendProcessing (false);
-    for (const auto& name : instrument.unknown)
-        errors.push_back ("not understood, left out: " + name);
-    return errors;
+    const juce::ScopedLock lock (loading_);
+    while (channel_.pending())
+        if (const auto problem = channel_.load(); !problem.empty())
+            DBG ("TommyRompler: " << problem);
+}
+
+void PluginProcessor::run()
+{
+    while (!threadShouldExit())
+    {
+        if (channel_.pending())
+            loadNow();
+        wait (10);
+    }
 }
 
 void PluginProcessor::prepareToPlay (double rate, int block)
 {
-    rate_ = rate;
-    block_ = block;
-    player_.prepare (rate, block);
-}
-
-void PluginProcessor::handle (const juce::MidiMessage& m)
-{
-    if (m.isNoteOn())
-        player_.noteOn (m.getNoteNumber(), m.getVelocity());
-    else if (m.isNoteOff())
-        player_.noteOff (m.getNoteNumber());
-    else if (m.isController())
-        player_.controller (m.getControllerNumber(), m.getControllerValue());
-    else if (m.isPitchWheel())
-        player_.pitchBend (m.getPitchWheelValue());
+    const juce::ScopedLock lock (loading_);
+    channel_.prepare (rate, block);
 }
 
 void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
     juce::ScopedNoDenormals noDenormals;
     buffer.clear();
+    if (const int m = int (mode_->load()); m != modeSet_)
+    {
+        modeSet_ = m;
+        channel_.setMode (ts::Channel::Mode (m));
+    }
     float* l = buffer.getWritePointer (0);
     float* r = buffer.getWritePointer (1);
+    const bool offline = isNonRealtime();
     int at = 0;
     for (const auto meta : midi) // each event on its own frame
     {
         const int when = juce::jlimit (0, buffer.getNumSamples(), meta.samplePosition);
         if (when > at)
-            player_.render (l + at, r + at, when - at);
+        {
+            if (offline && channel_.pending()) // offline the instrument is read before the next sound: nothing is lost
+                loadNow();
+            channel_.render (l + at, r + at, when - at);
+        }
         at = std::max (at, when);
-        handle (meta.getMessage());
+        channel_.midi (meta.data, size_t (meta.numBytes));
     }
+    if (offline && channel_.pending())
+        loadNow();
     if (buffer.getNumSamples() > at)
-        player_.render (l + at, r + at, buffer.getNumSamples() - at);
+        channel_.render (l + at, r + at, buffer.getNumSamples() - at);
 }
 
 void PluginProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
-    juce::ValueTree state ("TommyRompler");
-    state.setProperty ("sfz", path_, nullptr);
-    if (const auto xml = state.createXml())
+    auto tree = state.copyState();
+    const auto a = channel_.address();
+    tree.setProperty ("channel", channel_.channel(), nullptr);
+    tree.setProperty ("address", juce::String (a.text()), nullptr);
+    if (const auto xml = tree.createXml())
         copyXmlToBinary (*xml, dest);
 }
 
 void PluginProcessor::setStateInformation (const void* data, int size)
 {
-    if (const auto xml = getXmlFromBinary (data, size))
-        if (const auto path = juce::ValueTree::fromXml (*xml).getProperty ("sfz").toString(); path.isNotEmpty())
-            loadSfz (path);
+    const auto xml = getXmlFromBinary (data, size);
+    if (xml == nullptr || !xml->hasTagName (state.state.getType()))
+        return;
+    const auto tree = juce::ValueTree::fromXml (*xml);
+    state.replaceState (tree);
+    // the instrument it had, read now, so the first notes of a song find it
+    const int c = juce::jlimit (1, 16, int (tree.getProperty ("channel", 1)));
+    const auto parts = juce::StringArray::fromTokens (tree.getProperty ("address").toString(), "/", "");
+    if (parts.size() == 3 && int (tree.getProperty ("channel", 0)) > 0)
+    {
+        const uint8_t status = uint8_t (0xB0 | (c - 1)), program = uint8_t (0xC0 | (c - 1));
+        const uint8_t msb[] { status, 0, uint8_t (parts[0].getIntValue() & 127) }, lsb[] { status, 32, uint8_t (parts[1].getIntValue() & 127) },
+            pc[] { program, uint8_t (parts[2].getIntValue() & 127) };
+        suspendProcessing (true);
+        channel_.setMode (ts::Channel::Mode (int (mode_->load())));
+        modeSet_ = int (mode_->load());
+        channel_.midi (msb, 3);
+        channel_.midi (lsb, 3);
+        channel_.midi (pc, 2);
+        loadNow();
+        suspendProcessing (false);
+    }
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new PluginProcessor(); }

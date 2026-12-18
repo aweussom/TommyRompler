@@ -1,0 +1,72 @@
+// SPDX-License-Identifier: MIT
+// Channel.h - one MIDI channel of a GM/XG synth: bank select and program choose an instrument from a Library; the controllers, the pitch
+// bend and the drum kit's levels carry over to the next instrument; GM and XG System On start afresh.
+//
+// Threads: midi() and render() on the audio thread, which allocates nothing and reads no file. A program change there only says what
+// is wanted; load() reads it, on another thread (a plug-in), or in between (offline, a command line), and render() takes it up.
+// One loader at a time.
+#pragma once
+
+#include "Library.h"
+#include "Player.h"
+
+#include <array>
+#include <atomic>
+#include <cstdint>
+#include <memory>
+#include <string>
+
+namespace ts
+{
+class Channel
+{
+public:
+    enum class Mode { Auto, Melodic, Drums }; // Auto: drums on channels 9 and 10 (as Yamaha's styles have them) and for bank 126 or 127
+
+    Channel (const Library& library, SamplePool& pool) : library_ (library), pool_ (pool) {}
+    ~Channel();
+
+    void setMode (Mode m); // on the audio thread, or with it stopped
+    void prepare (double rate, int maxBlock);
+
+    /** One MIDI message: a channel message (its channel is taken as this one's), or a whole SysEx from F0 to F7. */
+    void midi (const uint8_t* data, size_t size);
+    /** Adds n frames to l and r. */
+    void render (float* l, float* r, int n);
+
+    /** True if an instrument is wanted that load() has not yet read. */
+    bool pending() const { return wanted_.load() != loaded_.load(); }
+    /** Reads the wanted instrument and hands it to the audio thread. Returns what went wrong, or "". Not on the audio thread. */
+    std::string load();
+
+    int channel() const { return channel_; } // 1..16, 0 before any message
+    Address address() const;                 // the wanted one
+    bool drums() const;
+    const std::string& instrument() const { return path_; } // the loader's last; "" if none fitted
+    int voicesSounding() const { return current_ != nullptr ? current_->voicesSounding() : 0; }
+
+private:
+    void want (Address a);
+    void reset (); // GM or XG System On, and at the start
+    void apply (Player& p) const;
+    void takeUp(); // the audio thread takes a newly read instrument
+
+    const Library& library_;
+    SamplePool& pool_;
+    Mode mode_ = Mode::Auto;
+    double rate_ = 48000;
+    int block_ = 512;
+    int channel_ = 0;
+    int msb_ = 0, lsb_ = 0, program_ = 0;
+    std::array<int, 128> cc_ {};
+    int bend_ = 8192;
+    std::array<float, 128> keyGain_ {};
+
+    // what is wanted, packed (msb << 16 | lsb << 8 | program, + 1 << 24 for drums); what load() read last
+    std::atomic<int> wanted_ { -1 }, loaded_ { -2 };
+    Player* current_ = nullptr;                                      // the audio thread's
+    std::atomic<Player*> next_ { nullptr }, retired_ { nullptr };    // handed over, and handed back to be deleted
+    std::string path_; // the loader's
+    bool handed_ = false;
+};
+} // namespace ts

@@ -1,0 +1,195 @@
+// SPDX-License-Identifier: MIT
+#include "Library.h"
+
+#include <filesystem>
+#include <fstream>
+#include <map>
+#include <sstream>
+
+namespace fs = std::filesystem;
+
+namespace ts
+{
+std::string Address::text() const { return std::to_string (msb) + "/" + std::to_string (lsb) + "/" + std::to_string (program); }
+
+namespace
+{
+fs::path toPath (const std::string& s) { return fs::path (std::u8string (s.begin(), s.end())); }
+std::string fromPath (const fs::path& p)
+{
+    const auto u = p.u8string();
+    return std::string (u.begin(), u.end());
+}
+bool number (const std::string& s, int& out)
+{
+    if (s.empty() || s.size() > 3 || s.find_first_not_of ("0123456789") != std::string::npos)
+        return false;
+    out = std::stoi (s);
+    return out <= 127;
+}
+bool field (const std::string& s, int& out) // * or 0..127
+{
+    if (s == "*")
+    {
+        out = -1;
+        return true;
+    }
+    return number (s, out);
+}
+} // namespace
+
+void Library::add (const std::string& path)
+{
+    std::error_code e;
+    if (fs::is_directory (toPath (path), e))
+    {
+        for (const auto& f : fs::directory_iterator (toPath (path), e))
+            if (f.is_regular_file() && f.path().extension() == ".tsv")
+                addMap (fromPath (f.path()));
+        addKits (path, 0);
+    }
+    else if (fs::is_regular_file (toPath (path), e))
+        addMap (path);
+    else
+        problems_.push_back ("no such library: " + path);
+}
+
+void Library::addKits (const std::string& folder, int depth)
+{
+    std::error_code e;
+    for (const auto& f : fs::directory_iterator (toPath (folder), e))
+    {
+        if (!f.is_directory())
+            continue;
+        const auto name = fromPath (f.path().filename());
+        int msb = 0, lsb = 0, program = 0;
+        if (name.size() > 12 && name[3] == '-' && name[7] == '-' && name[11] == '-' && number (name.substr (0, 3), msb)
+            && number (name.substr (4, 3), lsb) && number (name.substr (8, 3), program))
+        {
+            const auto sfz = f.path() / toPath (name + ".sfz");
+            if (fs::is_regular_file (sfz, e))
+                entries_.push_back ({ msb == 126 || msb == 127, msb, lsb, program, program, fromPath (sfz) });
+        }
+        else if (depth == 0)
+            addKits (fromPath (f.path()), 1);
+    }
+}
+
+void Library::addMap (const std::string& file)
+{
+    std::ifstream in (toPath (file));
+    const auto base = toPath (file).parent_path();
+    std::map<std::string, fs::path> names;
+    std::string line;
+    for (int n = 1; std::getline (in, line); ++n)
+    {
+        if (const auto hash = line.find ('#'); hash != std::string::npos)
+            line.erase (hash);
+        while (!line.empty() && (line.back() == '\r' || line.back() == ' ' || line.back() == '\t'))
+            line.pop_back();
+        if (line.find_first_not_of (" \t") == std::string::npos)
+            continue;
+        const auto where = file + ":" + std::to_string (n) + ": ";
+        auto resolve = [&] (std::string p) {
+            if (!p.empty() && p[0] == '$')
+            {
+                const auto slash = p.find ('/');
+                const auto name = p.substr (1, slash == std::string::npos ? std::string::npos : slash - 1);
+                if (!names.count (name))
+                {
+                    problems_.push_back (where + "no $" + name);
+                    return fs::path();
+                }
+                return slash == std::string::npos ? names[name] : names[name] / toPath (p.substr (slash + 1));
+            }
+            const auto q = toPath (p);
+            return q.is_absolute() ? q : base / q;
+        };
+        if (line[0] == '$')
+        {
+            const auto eq = line.find ('=');
+            if (eq == std::string::npos)
+            {
+                problems_.push_back (where + "a name without =");
+                continue;
+            }
+            auto name = line.substr (1, eq - 1), value = line.substr (eq + 1);
+            while (!name.empty() && (name.back() == ' ' || name.back() == '\t'))
+                name.pop_back();
+            value.erase (0, value.find_first_not_of (" \t"));
+            names[name] = resolve (value).lexically_normal();
+            continue;
+        }
+        std::istringstream words (line);
+        std::string kind, msb, lsb, program, sfz;
+        words >> kind >> msb >> lsb >> program;
+        std::getline (words, sfz);
+        sfz.erase (0, sfz.find_first_not_of (" \t"));
+        Entry entry;
+        entry.drums = kind == "drums";
+        int low = -1, high = -1;
+        const auto dash = program.find ('-');
+        const bool programOk = dash == std::string::npos ? field (program, low) && ((high = low), true)
+                                                         : number (program.substr (0, dash), low) && number (program.substr (dash + 1), high);
+        if ((kind != "melodic" && kind != "drums") || !field (msb, entry.msb) || !field (lsb, entry.lsb) || !programOk || sfz.empty())
+        {
+            problems_.push_back (where + "not understood: " + line);
+            continue;
+        }
+        entry.low = low;
+        entry.high = high;
+        const auto path = resolve (sfz);
+        std::error_code e;
+        if (path.empty())
+            continue;
+        if (!fs::is_regular_file (path, e))
+        {
+            problems_.push_back (where + "no such file: " + fromPath (path));
+            continue;
+        }
+        entry.sfz = fromPath (path.lexically_normal());
+        entries_.push_back (std::move (entry));
+    }
+}
+
+std::string Library::find (Address a, bool drums) const
+{
+    auto search = [&] (Address want, bool anyProgram = false) -> const Entry* {
+        const Entry* best = nullptr;
+        int bestScore = -1;
+        for (const auto& e : entries_) // of two equal entries the later wins: a map read later overrides
+        {
+            if (e.drums != drums)
+                continue;
+            const bool programFits = anyProgram || e.low < 0 || (want.program >= e.low && want.program <= e.high);
+            if ((e.msb >= 0 && e.msb != want.msb) || (e.lsb >= 0 && e.lsb != want.lsb) || !programFits)
+                continue;
+            const int score = (e.msb >= 0 ? 8 : 0) + (e.lsb >= 0 ? 4 : 0) + (e.low < 0 ? 0 : e.low == e.high ? 2 : 1);
+            if (score >= bestScore)
+            {
+                best = &e;
+                bestScore = score;
+            }
+        }
+        return best;
+    };
+    if (const auto* e = search (a))
+        return e->sfz;
+    if (!drums)
+        return {};
+    if (a.msb != 126 && a.msb != 127) // GM sends no bank for drums: a map can name its kit as drums 0 * *; else Yamaha's numbers
+        if (const auto* e = search ({ 127, a.lsb, a.program }))
+            return e->sfz;
+    // a kit rather than silence: the bank's first kit, then the standard kit (127/0/0); percussion (126) only if asked for exactly
+    if (a.msb == 126)
+        return {};
+    if (const auto* e = search ({ 127, a.lsb, 0 }, true))
+        return e->sfz;
+    if (const auto* e = search ({ 127, 0, 0 }))
+        return e->sfz;
+    for (const auto& e : entries_)
+        if (e.drums && e.msb != 126)
+            return e.sfz;
+    return {};
+}
+} // namespace ts

@@ -134,12 +134,9 @@ int main (int argc, char* argv[])
         auto& ch = *channels.back();
         if (modes.count (c))
             ch.setMode (modes[c]);
+        if (single) // an SFZ as it is: 0 dB through the channel, also after a System On, not GM's volume 100 (-4.2 dB)
+            ch.setStartVolume (127);
         ch.prepare (rate, kBlock);
-        if (single) // an SFZ as it is: 0 dB through the channel, not GM's volume 100 (-4.2 dB)
-        {
-            const uint8_t volume[] { uint8_t (0xB0 | (c - 1)), 7, 127 };
-            ch.midi (volume, 3);
-        }
     }
     const double end = events.getEndTime() + tail;
     const int total = int (end * rate) + kBlock;

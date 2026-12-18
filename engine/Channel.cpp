@@ -73,7 +73,7 @@ void Channel::reset()
 {
     msb_ = lsb_ = program_ = 0;
     cc_.fill (0);
-    cc_[7] = 100;
+    cc_[7] = startVolume_;
     cc_[10] = 64;
     cc_[11] = 127;
     bend_ = 8192;

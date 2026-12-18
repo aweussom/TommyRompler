@@ -6,6 +6,7 @@
 #include <juce_audio_formats/juce_audio_formats.h>
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <cmath>
 #include <set>
@@ -480,7 +481,8 @@ TEST_CASE ("An unlooped sample at another rate is made at the output's rate: a t
     }
     ts::SamplePool pool { ts::makeFileReader() };
     ts::Player p;
-    p.load (ts::parseSfz ("<region> sample=" + wav.getFile().getFullPathName().replaceCharacter ('\\', '/').toStdString() + " pitch_keycenter=60 ampeg_release=0.01", ""), pool);
+    const auto mode = GENERATE (std::string (""), std::string (" loop_mode=one_shot"));
+    p.load (ts::parseSfz ("<region> sample=" + wav.getFile().getFullPathName().replaceCharacter ('\\', '/').toStdString() + " pitch_keycenter=60 ampeg_release=0.01" + mode, ""), pool);
     p.prepare (44100, 512);
     p.controller (7, 127);
     p.noteOn (60, 127);

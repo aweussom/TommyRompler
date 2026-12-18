@@ -60,14 +60,14 @@ void Player::prepare (double rate, int maxBlock)
     rate_ = rate;
     // an unlooped sample is made at the output's rate once, by a long sinc: at its own pitch it then plays as recorded
     for (auto& l : regions_)
-        if (pool_ != nullptr && l.mode == LoopMode::NoLoop && l.source->rate != rate)
+        if (pool_ != nullptr && (l.mode == LoopMode::NoLoop || l.mode == LoopMode::OneShot) && l.source->rate != rate)
         {
             const int64_t end = l.r.end >= 0 ? std::min<int64_t> (l.r.end, l.source->frames - 1) : l.source->frames - 1;
             l.sample = pool_->atRate (l.r.sample, l.source, rate);
             l.scale = rate / l.source->rate;
             l.end = std::min<int64_t> (int64_t (std::llround ((end + 1) * l.scale)) - 1, l.sample->frames - 1);
         }
-        else if (l.sample != l.source && l.mode == LoopMode::NoLoop && l.source->rate == rate)
+        else if (l.sample != l.source && l.source->rate == rate)
         {
             l.sample = l.source;
             l.scale = 1;

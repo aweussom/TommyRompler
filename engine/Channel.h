@@ -27,6 +27,8 @@ public:
     ~Channel();
 
     void setMode (Mode m); // on the audio thread, or with it stopped
+    /** The volume (CC7) at the start and after GM or XG System On: GM's 100, or 127 to play an SFZ as it is. Before prepare(). */
+    void setStartVolume (int v) { startVolume_ = v; }
     void prepare (double rate, int maxBlock);
 
     /** One MIDI message: a channel message (its channel is taken as this one's), or a whole SysEx from F0 to F7. */
@@ -57,6 +59,7 @@ private:
     double rate_ = 48000;
     int block_ = 512;
     bool started_ = false;
+    int startVolume_ = 100;
     int channel_ = 0;
     int msb_ = 0, lsb_ = 0, program_ = 0;
     std::array<int, 128> cc_ {};

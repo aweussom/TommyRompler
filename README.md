@@ -3,7 +3,7 @@
 **[Download TommyRompler for Windows (TommyRompler-Setup.exe)](https://github.com/aweussom/TommyRompler/releases/latest/download/TommyRompler-Setup.exe)**,
 or [all the Tommy instruments at once](https://github.com/aweussom/TommyCommon/releases/latest/download/TommyInstruments-Setup.exe) (a small installer that lets you tick the ones you want and fetches them).
 Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it, with a complete General MIDI set inside (about
-500 MB of free samples), so it plays out of the box. Windows may say the installer is from an unknown publisher (it is not code-signed):
+600 MB of free samples), so it plays out of the box. Windows may say the installer is from an unknown publisher (it is not code-signed):
 click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
 
 Plays sample sets by bank and program, as a VST3 for Windows 11: one MIDI channel of a GM/XG synth, one copy per track. Made to play the
@@ -18,13 +18,17 @@ arranger styles JJazzLab sends, in place of FluidSynth. It records nothing; the 
   A map line may name `x.sf2` (the preset of the same bank and program in it, else bank 0, or 128 for drums) or `x.sf2@bank/program`.
   Maps in a folder are read in name order; of two equal lines the later wins.
 - The library in the bundle (`Contents/Resources/library`, made from the maps in `library/` by `tools/make_gm_pack.py` while building):
-  `gm-discord.tsv`, the [Discord SFZ GM Bank](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank)
-  (CC0 and CC BY) for every GM program and kit, also under the arranger keyboard's banks 104 (GM's numbers) and 8 (Mega Voices, by their kind:
-  `tools/make_gm_map.py` from the user's own `.ins` voice list); then `gm-vsco.tsv`, VSCO 2 CE where it has the instrument. A stop-gap for the
+  `gm-0-fluid.tsv`, [FluidR3_GM](https://packages.debian.org/fluid-soundfont-gm) (Frank Wen, MIT) for every GM program and kit,
+  also under the arranger keyboard's banks 104 (GM's numbers) and 8 (Mega Voices, by their kind: `tools/make_gm_map.py` from the user's
+  own `.ins` voice list); then `gm-discord.tsv`, the [Discord SFZ GM Bank](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank) (CC0
+  and CC BY) for the ten programs and the kit it has finished (its others are placeholders that play a sine, left out); then
+  `gm-vsco.tsv`, VSCO 2 CE where it has the instrument. A Mega Voice's stand-in plays keys 0-95 only (`keys 0-95` after the file):
+  a Mega Voice keeps its noises (strums, slides) above, which a GM instrument would play as high notes. A stop-gap for the
   JJazzLab fork until the voices are sampled. A kit at the keyboard's own addresses (bank 127) plays a sampled kit when one is installed,
   else a GM kit; percussion kits (bank 126) only exactly. Only the instruments the maps name go in, as FLAC (lossless), but a sample
   with a loop in it stays WAV or AIFF. To build, both banks live at `../../../ext` beside the instruments' folder
-  (`git clone https://github.com/sfzinstruments/Discord-SFZ-GM-Bank`, and VSCO 2 CE 1.1.0 at `ext/vsco2ce/VSCO-2-CE-1.1.0`); the release
+  (`git clone https://github.com/sfzinstruments/Discord-SFZ-GM-Bank`, VSCO 2 CE 1.1.0 at `ext/vsco2ce/VSCO-2-CE-1.1.0`, and
+  `ext/fluidr3/FluidR3_GM.sf2`, which `make_gm_pack.py` fetches from Debian's package, checked, when it is not there); the release
   workflow fetches them itself. Nothing of them is kept in this repository.
 - An instrument is read on a thread of its own when the program changes; offline, before the next sound, so nothing is lost.
 

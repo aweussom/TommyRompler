@@ -82,6 +82,7 @@ private:
     std::atomic<int> heldFor_ { -3 };                                // what current_ plays: a note for anything else waits
     std::atomic<Player*> next_ { nullptr }, retired_ { nullptr };    // handed over, and handed back to be deleted
     std::string path_; // the loader's
+    std::pair<int, int> keys_ { 0, 127 }; // the loader's: the keys path_ plays at its address
     bool handed_ = false;
 };
 } // namespace ts

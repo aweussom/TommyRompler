@@ -265,12 +265,14 @@ std::string Channel::load()
     if (isSf2 (path)) // a SoundFont: the preset for this address in it
         path = sf2Preset (path, a.msb, a.program, isDrums);
     std::string problem;
-    if (path == path_ && handed_ && !path.empty())
+    const auto keys = library_.keys (a, isDrums);
+    if (path == path_ && keys == keys_ && handed_ && !path.empty())
     {
         heldFor_.store (w); // the same instrument under another address: it plays it already
         return {};
     }
     path_ = path;
+    keys_ = keys;
     handed_ = true;
     auto player = std::make_unique<Player>();
     if (path.empty())
@@ -279,6 +281,7 @@ std::string Channel::load()
     {
         const auto instrument = isSf2 (path) ? readSf2 (path) : readSfz (path);
         const auto errors = player->load (instrument, pool_);
+        player->setKeys (keys.first, keys.second);
         if (!errors.empty())
             problem = path + ": " + errors.front() + (errors.size() > 1 ? " (and " + std::to_string (errors.size() - 1) + " more)" : "");
     }

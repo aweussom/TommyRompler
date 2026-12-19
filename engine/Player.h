@@ -36,6 +36,8 @@ public:
     void resetControllers();
     /** A gain for one key, for every region it plays: a drum kit's levels set from outside. 1 is none. */
     void setKeyGain (int key, float gain) { keyGain_[size_t (key & 127)] = gain; }
+    /** The keys it plays; a note outside is left out (set before it plays: the library's "keys" for its address). */
+    void setKeys (int low, int high) { keyLow_ = low; keyHigh_ = high; }
 
     /** Adds n frames of sound to l and r. */
     void render (float* l, float* r, int n);
@@ -85,6 +87,7 @@ private:
     std::array<int, 128> keyVelocity_ {};
     std::array<int, 128> lastRandomPosition_ {}; // x_seq_random: the position each key played last
     std::array<float, 128> keyGain_ = [] { std::array<float, 128> g {}; g.fill (1.0f); return g; }();
+    int keyLow_ = 0, keyHigh_ = 127;
     int lastSwitch_ = -1, defaultSwitch_ = -1;
     double rate_ = 48000;
     uint64_t clock_ = 0;

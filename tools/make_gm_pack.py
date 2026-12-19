@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Makes the library that ships inside TommyRompler: the maps in library/ with every instrument they name, out of the
-Discord SFZ GM Bank and VSCO 2 CE (both CC0/CC BY, fetched from their own repositories while building; nothing of them is in ours).
+Discord SFZ GM Bank and VSCO 2 CE (both CC0/CC BY, fetched from their own repositories while building; nothing of them is in ours),
+and FluidR3_GM (Frank Wen, MIT) for every GM instrument they lack, fetched from Debian's package if it is not beside them.
 
 Usage: python tools/make_gm_pack.py <out folder>
 
@@ -9,7 +10,15 @@ Usage: python tools/make_gm_pack.py <out folder>
 - WAV and AIFF become FLAC (lossless; about half the size), except a file with a loop in it (WAV "smpl", AIFF "MARK"): FLAC keeps
   no loop, so that file stays as it is. Float WAV stays too (FLAC has no float). The .sfz files are rewritten to the new names.
 - Readmes and licence texts go along. Needs ffmpeg on the PATH.
+- A map line whose SFZ is a placeholder (the Discord bank's unfinished instruments: only built-in sounds, a sine) is left out: the
+  user heard sine blips for a guitar (2026-12-19). FluidR3_GM, read before, plays those addresses.
+- A SoundFont ("x.sf2@bank/program") is copied whole.
 """
+import hashlib
+import io
+import lzma
+import tarfile
+import urllib.request
 import os
 import re
 import shutil
@@ -26,7 +35,11 @@ for stream in (sys.stdout, sys.stderr):
 ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = ROOT / "library"
 AUDIO = {".wav", ".aif", ".aiff"}
-KEEP = {".sfz", ".txt", ".md", ".flac", ".ogg"} | AUDIO
+KEEP = {".sfz", ".txt", ".md", ".flac", ".ogg", ".sf2"} | AUDIO
+# FluidR3_GM, as Debian ships it: fetched when ext/fluidr3 is not there (a release build), checked against these
+FLUID_DEB = "https://deb.debian.org/debian/pool/main/f/fluid-soundfont/fluid-soundfont-gm_3.1-6_all.deb"
+FLUID_DEB_SHA256 = "9965fbcc6acee17d6f72b685d28c7f968ec64eba14645445b476d5c6cc2eee4c"
+FLUID_SF2_SHA256 = "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0"
 ENTRY = re.compile(r"^(melodic|drums)\s+\S+\s+\S+\s+\S+\s+(.+?)\s*$")
 SAMPLE = re.compile(r"sample\s*=\s*(.+?)(?=\s+[A-Za-z_][A-Za-z0-9_]*\s*=|\s*<|\s*$)", re.M)
 INCLUDE = re.compile(r'#include\s+"([^"]+)"')
@@ -80,6 +93,39 @@ def used_files(sfz: Path, base: Path, seen: set):
         if name.startswith("*"):  # *sine and the like: made, not read
             continue
         seen.add((base / default / name).resolve())
+
+
+def placeholder(sfz: Path) -> bool:
+    """Whether an SFZ plays only built-in sounds (sample=*sine and the like): the Discord bank's instruments not made yet."""
+    if not sfz.exists() or sfz.suffix.lower() != ".sfz":
+        return False
+    names = [m.strip() for m in SAMPLE.findall(re.sub(r"//.*", "", sfz.read_text(encoding="utf-8", errors="replace")))]
+    return all(n.startswith("*") for n in names)
+
+
+def fetch_fluid(folder: Path):
+    """FluidR3_GM.sf2 with its licence and readme, out of Debian's fluid-soundfont-gm package (an ar archive with a data.tar.xz)."""
+    print(f"fetching {FLUID_DEB}")
+    data = urllib.request.urlopen(FLUID_DEB, timeout=300).read()
+    if hashlib.sha256(data).hexdigest() != FLUID_DEB_SHA256:
+        sys.exit("FluidR3_GM: the package is not the one expected")
+    at, files = 8, {}
+    while at < len(data):
+        name, size = data[at:at + 16].decode().strip(), int(data[at + 48:at + 58])
+        body = data[at + 60:at + 60 + size]
+        at += 60 + size + (size & 1)
+        if name.startswith("data.tar"):
+            with tarfile.open(fileobj=io.BytesIO(body)) as tar:
+                for m in tar.getmembers():
+                    base = m.name.rsplit("/", 1)[-1]
+                    if m.isfile() and base in ("FluidR3_GM.sf2", "copyright", "README"):
+                        files[base] = tar.extractfile(m).read()
+    if hashlib.sha256(files.get("FluidR3_GM.sf2", b"")).hexdigest() != FLUID_SF2_SHA256:
+        sys.exit("FluidR3_GM: the SoundFont is not the one expected")
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "FluidR3_GM.sf2").write_bytes(files["FluidR3_GM.sf2"])
+    (folder / "COPYING.txt").write_bytes(files["copyright"])
+    (folder / "README.txt").write_bytes(files["README"])
 
 
 def regions(sfz: Path):
@@ -164,7 +210,7 @@ def main():
             if attempt == 9:
                 raise
             time.sleep(1)
-    jobs, copies, converted = [], [], {}
+    jobs, copies, converted, dropped = [], [], {}, 0
     for tsv in sorted(LIBRARY.glob("*.tsv")):
         lines = tsv.read_text(encoding="utf-8").splitlines()
         folders, kept, instruments = {}, [], []
@@ -174,20 +220,30 @@ def main():
                 folders[name] = (tsv.parent / value).resolve()
                 kept.append(f"{name} = {name[1:]}")
                 continue
-            kept.append(line)
             m = ENTRY.match(line.split("#", 1)[0])
             if m:
-                path = m.group(2)
+                path = m.group(2).split("@", 1)[0]  # a SoundFont's preset: the file
                 for name, folder in folders.items():
                     if path.startswith(name + "/"):
+                        if name == "$FLUID" and not folder.is_dir():
+                            fetch_fluid(folder)
+                        if placeholder(folder / path[len(name) + 1:]):
+                            dropped += 1
+                            break
                         instruments.append((name, folder / path[len(name) + 1:]))
+                else:
+                    kept.append(line)
+                continue
+            kept.append(line)
         for name, folder in folders.items():
             if not folder.is_dir():
                 sys.exit(f"{tsv.name}: {name} is not at {folder}")
             target = out / name[1:]
             files = set()
             for n, sfz in instruments:
-                if n == name:
+                if n == name and sfz.suffix.lower() == ".sf2":
+                    files.add(sfz.resolve())
+                elif n == name:
                     used_files(sfz.resolve(), sfz.resolve().parent, files)
             if len(files) > 0.8 * sum(1 for f in folder.rglob("*") if f.suffix.lower() in KEEP):  # nearly all: take the whole folder
                 files = {f.resolve() for f in folder.rglob("*") if f.is_file() and ".git" not in f.parts and f.suffix.lower() in KEEP}
@@ -223,7 +279,8 @@ def main():
         sfz.write_text(text, encoding="utf-8", newline="")
     kits = gm_kits(out)
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
-    print(f"{out}: {len(jobs)} to FLAC, {len(copies)} copied, {kits} keyboard kits from the GM kit, {size / 2**20:.0f} MB")
+    print(f"{out}: {len(jobs)} to FLAC, {len(copies)} copied, {kits} keyboard kits from the GM kit, "
+          f"{dropped} placeholder lines left out, {size / 2**20:.0f} MB")
 
 
 if __name__ == "__main__":

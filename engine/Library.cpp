@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "Library.h"
+#include "Sf2.h"
 
 #include <algorithm>
 
@@ -75,7 +76,7 @@ void Library::addKits (const std::string& folder, int depth)
         {
             const auto sfz = f.path() / toPath (name + ".sfz");
             if (fs::is_regular_file (sfz, e))
-                entries_.push_back ({ msb == 126 || msb == 127, msb, lsb, program, program, fromPath (sfz) });
+                entries_.push_back ({ msb == 126 || msb == 127, msb, lsb, program, program, 0, 127, fromPath (sfz) });
         }
         else if (depth == 0)
             addKits (fromPath (f.path()), 1);
@@ -160,6 +161,24 @@ void Library::addMap (const std::string& file)
         std::getline (words, sfz);
         sfz.erase (0, sfz.find_first_not_of (" \t"));
         Entry entry;
+        // after the path, a tab and "keys <low>-<high>": the keys the instrument plays here; others are left out (a GM guitar standing in
+        // for a Mega Voice plays its notes, not the noises it keeps above key 95: the user heard them as blips, 2026-12-19)
+        if (const auto tab = sfz.find ('\t'); tab != std::string::npos)
+        {
+            std::istringstream rest (sfz.substr (tab + 1));
+            std::string word, range;
+            rest >> word >> range;
+            const auto dash = range.find ('-');
+            if (word != "keys" || dash == std::string::npos || !number (range.substr (0, dash), entry.keyLow)
+                || !number (range.substr (dash + 1), entry.keyHigh) || entry.keyLow > entry.keyHigh)
+            {
+                problems_.push_back (where + "after the file, only \"keys <low>-<high>\": " + line);
+                continue;
+            }
+            sfz.erase (tab);
+            while (!sfz.empty() && sfz.back() == ' ')
+                sfz.pop_back();
+        }
         entry.drums = kind == "drums";
         int low = -1, high = -1;
         const auto dash = program.find ('-');
@@ -172,6 +191,13 @@ void Library::addMap (const std::string& file)
         }
         entry.low = low;
         entry.high = high;
+        // a SoundFont's preset, "x.sf2@bank/program": the file is what must be there, the preset goes along
+        std::string preset;
+        if (const auto at = sfz.rfind ('@'); at != std::string::npos && isSf2 (sfz.substr (0, at)))
+        {
+            preset = sfz.substr (at);
+            sfz.erase (at);
+        }
         const auto path = resolve (sfz);
         std::error_code e;
         if (path.empty())
@@ -181,12 +207,24 @@ void Library::addMap (const std::string& file)
             problems_.push_back (where + "no such file: " + fromPath (path));
             continue;
         }
-        entry.sfz = fromPath (path.lexically_normal());
+        entry.sfz = fromPath (path.lexically_normal()) + preset;
         entries_.push_back (std::move (entry));
     }
 }
 
 std::string Library::find (Address a, bool drums) const
+{
+    const auto* e = entryFor (a, drums);
+    return e != nullptr ? e->sfz : std::string();
+}
+
+std::pair<int, int> Library::keys (Address a, bool drums) const
+{
+    const auto* e = entryFor (a, drums);
+    return e != nullptr ? std::pair { e->keyLow, e->keyHigh } : std::pair { 0, 127 };
+}
+
+const Library::Entry* Library::entryFor (Address a, bool drums) const
 {
     auto search = [&] (Address want, bool anyProgram = false) -> const Entry* {
         const Entry* best = nullptr;
@@ -208,23 +246,23 @@ std::string Library::find (Address a, bool drums) const
         return best;
     };
     if (const auto* e = search (a))
-        return e->sfz;
+        return e;
     if (!drums)
-        return {};
+        return nullptr;
     if (a.msb != 126 && a.msb != 127) // GM sends no bank for drums: a map can name its kit as drums 0 * *; else Yamaha's numbers
         if (const auto* e = search ({ 127, a.lsb, a.program }))
-            return e->sfz;
+            return e;
     // a kit rather than silence: the bank's first kit, then the standard kit (127/0/0); percussion (126) only if asked for exactly
     if (a.msb == 126)
-        return {};
+        return nullptr;
     if (const auto* e = search ({ 127, a.lsb, 0 }, true))
-        return e->sfz;
+        return e;
     if (const auto* e = search ({ 127, 0, 0 }))
-        return e->sfz;
+        return e;
     for (const auto& e : entries_)
         if (e.drums && e.msb != 126)
-            return e.sfz;
-    return {};
+            return &e;
+    return nullptr;
 }
 namespace
 {

@@ -1,5 +1,7 @@
 # Open
 
+- FluidR3_GM's kits: the stand-ins for the keyboard's brush kits could use its Brush kit (bank 128, program 40) rather than the
+  Discord standard kit's snare 10 dB down; gm_kits() builds SFZ from SFZ regions only today.
 - Drum kits by key (2026-12-19): `docs/kit-keys.tsv` (`tools/kit_keys.py`, from 4,738 factory styles of the current model and its
   predecessors and siblings, 5.6 M drum notes): per kit and key the notes, the styles, the GM key that stands in and how well. Of all
   notes: 77.7 % the same instrument in GM's keys 27-87, 8.4 % a near stand-in, 2.6 % none (loop elements, darbuka, cajon, djembe, SFX),

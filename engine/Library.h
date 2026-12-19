@@ -17,6 +17,7 @@
 #pragma once
 
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace ts
@@ -44,6 +45,8 @@ public:
     /** The instrument for an address, or "" if nothing fits. Drums: the exact kit; for an MSB other than 126 or 127 (GM sends none)
         the same as 127; then the bank's first kit, the standard kit 127/0/0, any kit. Percussion (126) is never a stand-in. */
     std::string find (Address a, bool drums) const;
+    /** The keys the instrument find() gives plays at that address: its map line's "keys <low>-<high>", else all (0, 127). */
+    std::pair<int, int> keys (Address a, bool drums) const;
     size_t size() const { return entries_.size(); }
     /** Everything a program change reaches, one per address and kind: a kit folder, or a map line with its program (or range) given;
         a star in its bank is listed as 0 (GM's melodic lines are "melodic 0 * 5"). A drums line with a star is not listed. The
@@ -58,8 +61,10 @@ private:
     {
         bool drums = false;
         int msb = -1, lsb = -1, low = -1, high = -1; // -1: any
+        int keyLow = 0, keyHigh = 127;
         std::string sfz;
     };
+    const Entry* entryFor (Address a, bool drums) const;
     struct Label
     {
         std::string category, type, name;

@@ -8,8 +8,10 @@
   and .json generated from it) may be committed and shared (the user, 2026-12-18: no manufacturer PDFs, but .ins files the user made are
   fine). What never goes into the repository, a release or to anybody: the manufacturer's PDFs (a user fetches them), other people's files,
   and the keyboard's sounds (sampled kits and voices). The README does not name the keyboard (the user, 2026-12-19); other files may.
-- The plug-in ships a GM set (`tools/make_gm_pack.py`, made while building from the Discord GM bank and VSCO 2 CE): free samples
-  (CC0, CC BY) only, never anything sampled from the keyboard. A test reads every instrument of it.
+- The plug-in ships a GM set (`tools/make_gm_pack.py`, made while building from FluidR3_GM, the Discord GM bank and VSCO 2 CE): free
+  samples (CC0, CC BY, MIT) only, never anything sampled from the keyboard. A test reads every instrument of it, and none may play a
+  built-in sound: the Discord bank's unfinished instruments are a sine, which shipped once and was heard as "blipp/sinus lyder" for a
+  guitar (the user, 2026-12-19). "Complete" means every program and kit plays a sample; check that, not that files read.
 - `Contents/Resources/TommyRompler-kit-keys.tsv` (= `docs/kit-keys.tsv`) is read by the JJazzLab fork at run time to split a drum
   part (kit pieces with grade same/near to a GM-mapped drum plug-in, the rest here): its column names and order stay; new columns go at
   the end. The GM set has a stand-in kit at every kit address in it (`gm-kits.tsv`, made from the table).

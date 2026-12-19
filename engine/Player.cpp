@@ -252,6 +252,10 @@ void Player::noteOn (int key, int velocity)
         noteOff (key);
         return;
     }
+    if (key < keyLow_ || key > keyHigh_)
+    {
+        return;
+    }
     velocity = std::min (velocity, 127);
     bool first = true;
     for (int k = 0; k < 128; ++k)

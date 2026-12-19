@@ -395,19 +395,32 @@ TEST_CASE ("The library that ships names only instruments it holds: every one re
     for (const auto& item : items)
     {
         INFO (item.address.text() << " " << item.sfz);
-        REQUIRE (juce::File (juce::String::fromUTF8 (item.sfz.c_str())).isAChildOf (shipped));
+        const auto file = item.sfz.substr (0, item.sfz.find ('@')); // a SoundFont's preset: its file
+        REQUIRE (juce::File (juce::String::fromUTF8 (file.c_str())).isAChildOf (shipped));
         if (!read.insert (item.sfz).second)
             continue;
-        const auto instrument = ts::readSfz (item.sfz);
+        const auto instrument = ts::isSf2 (item.sfz) ? ts::readSf2 (item.sfz) : ts::readSfz (item.sfz);
         CHECK (instrument.errors.empty());
         CHECK (!instrument.regions.empty());
         for (const auto& r : instrument.regions)
-            if (r.sample.rfind ("*", 0) != 0)
-            {
-                INFO (r.sample);
-                CHECK (juce::File (juce::String::fromUTF8 (r.sample.c_str())).existsAsFile());
-            }
+        {
+            INFO (r.sample);
+            // never a built-in sound: the GM bank's unfinished instruments are a sine (the user heard them as a guitar, 2026-12-19)
+            CHECK (r.sample.rfind ("*", 0) != 0);
+            auto sampleFile = r.sample; // a SoundFont's sample, "x.sf2#n": its file ('#' is also in note names, "F#1v16.wav")
+            if (const auto hash = sampleFile.rfind ('#'); hash != std::string::npos && ts::isSf2 (sampleFile.substr (0, hash)))
+                sampleFile.erase (hash);
+            CHECK (juce::File (juce::String::fromUTF8 (sampleFile.c_str())).existsAsFile());
+        }
     }
+    // every GM program and kit, at GM's bank and the keyboard's own (104), plays something
+    for (int program = 0; program < 128; ++program)
+    {
+        INFO (program);
+        CHECK (!library.find ({ 0, 0, program }, false).empty());
+        CHECK (!library.find ({ 104, 0, program }, false).empty());
+    }
+    CHECK (!library.find ({ 0, 0, 40 }, true).empty());
     // a kit at the keyboard's own addresses plays a GM kit when no sampled kit is installed, never silence; the percussion kits
     // (bank 126) too: each has its own stand-in, its keys on the GM kit's sounds
     CHECK (!library.find ({ 127, 8, 73 }, true).empty());
@@ -485,6 +498,27 @@ TEST_CASE ("The library: the most exact entry wins, and kits come from their fol
     is ({ 127, 3, 25 }, true, "Standard.sfz");        // nothing of the bank: the standard kit
     is ({ 126, 8, 45 }, true, "Perc.sfz");
     CHECK (library.find ({ 126, 0, 0 }, true).empty()); // percussion is never a stand-in
+}
+
+TEST_CASE ("A map line's keys: a GM stand-in for a Mega Voice leaves out the noises above key 95", "[library]")
+{
+    Shelf shelf ("melodic 8 2 3\tg.sfz\tkeys 0-95\t# a Mega Voice's stand-in\nmelodic 0 * 27\tg.sfz\nmelodic 8 2 4\tg.sfz\tkeys 9\n",
+                 { { "g.sfz", 0 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    CHECK (library.problems().size() == 1); // "keys 9": no range, told
+    CHECK (library.keys ({ 8, 2, 3 }, false) == std::pair { 0, 95 });
+    CHECK (library.keys ({ 0, 0, 27 }, false) == std::pair { 0, 127 });
+    CHECK (juce::String (library.find ({ 8, 2, 3 }, false)).endsWith ("g.sfz"));
+    ts::Player p;
+    ts::SamplePool pool { ts::makeFileReader() };
+    REQUIRE (p.load (ts::readSfz (shelf.path ("g.sfz").toStdString()), pool).empty());
+    p.prepare (kRate, 256);
+    p.setKeys (0, 95);
+    p.noteOn (100, 100);
+    CHECK (p.voicesSounding() == 0);
+    p.noteOn (60, 100);
+    CHECK (p.voicesSounding() == 1);
 }
 
 TEST_CASE ("The library's labels: a browser's names and categories, for the exact addresses only", "[library]")

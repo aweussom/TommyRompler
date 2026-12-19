@@ -21,7 +21,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	89	AcousticKit	39	Clap-Power	6384	56	39	same	perc
 127	0	89	AcousticKit	25	Brush-Tap	5299	14	38	near	kit
 127	0	89	AcousticKit	81	Triangle-Open	5116	41	81	same	perc
-127	0	89	AcousticKit	37	Side-Stick-Power	4718	95	31	same	kit
+127	0	89	AcousticKit	37	Side-Stick-Power	4718	95	37	same	kit
 127	0	89	AcousticKit	62	Conga-H-Mute	4687	29	62	same	perc
 127	0	89	AcousticKit	64	Conga-L	4461	26	64	same	perc
 127	0	89	AcousticKit	63	Conga-H-Open	3872	24	63	same	perc
@@ -224,7 +224,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	72	SchlagerKit	45	Tom-3-SC	1496	77	45	same	kit
 127	0	72	SchlagerKit	27	Loop-Element-2c-SC	1367	18		no	perc
 127	0	72	SchlagerKit	40	Snare-6-SC	1277	31	38	same	kit
-127	0	72	SchlagerKit	37	Side-Stick-Power	1277	26	31	same	kit
+127	0	72	SchlagerKit	37	Side-Stick-Power	1277	26	37	same	kit
 127	0	72	SchlagerKit	55	Crash-Cymbal-2-SC	1185	71	57	same	kit
 127	0	72	SchlagerKit	49	Crash-Cymbal-1-SC	1175	54	49	same	kit
 127	0	72	SchlagerKit	41	Tom-1-SC	1143	67	41	same	kit
@@ -280,12 +280,12 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	73	PopDrumKit	18	Hi-Hat-Edge-50-PD	4654	166	46	same	kit
 127	0	73	PopDrumKit	53	Ride-Cymbal-Cup-PD	3814	95	53	same	kit
 127	0	73	PopDrumKit	69	Cabasa	3665	19	69	same	perc
-127	0	73	PopDrumKit	37	Snare-1-Side-Stick-PD	3613	126	31	same	kit
+127	0	73	PopDrumKit	37	Snare-1-Side-Stick-PD	3613	126	37	same	kit
 127	0	73	PopDrumKit	57	Crash-Cymbal-PD-2	3260	196	57	same	kit
 127	0	73	PopDrumKit	59	Ride-Cymbal-Real-2	3085	71	51	same	kit
 127	0	73	PopDrumKit	17	Hi-Hat-Edge-25-PD	2998	113	42	same	kit
-127	0	73	PopDrumKit	34	Snare-2-Open-Rim-PD	2213	65	37	same	kit
-127	0	73	PopDrumKit	28	Snare-2-no-Rim-PD	1983	17	37	same	kit
+127	0	73	PopDrumKit	34	Snare-2-Open-Rim-PD	2213	65	40	near	kit
+127	0	73	PopDrumKit	28	Snare-2-no-Rim-PD	1983	17	38	same	kit
 127	0	73	PopDrumKit	45	Tom-PD-3	1814	179	45	same	kit
 127	0	73	PopDrumKit	39	Clap-Power	1746	33	39	same	perc
 127	0	73	PopDrumKit	43	Tom-PD-2	1591	173	43	same	kit
@@ -294,7 +294,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	73	PopDrumKit	44	Hi-Hat-Pedal-Closed-PD	1284	32	44	same	kit
 127	0	73	PopDrumKit	41	Tom-PD-1	1267	125	41	same	kit
 127	0	73	PopDrumKit	19	Hi-Hat-Edge-75-PD	1266	92	46	same	kit
-127	0	73	PopDrumKit	27	Snare-4-no-Rim-PD	1243	15	37	same	kit
+127	0	73	PopDrumKit	27	Snare-4-no-Rim-PD	1243	15	38	same	kit
 127	0	73	PopDrumKit	64	Conga-L	968	13	64	same	perc
 127	0	73	PopDrumKit	73	Guiro-Short	761	4	73	same	perc
 127	0	73	PopDrumKit	81	Triangle-Open	745	11	81	same	perc
@@ -312,7 +312,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	73	PopDrumKit	75	Claves	402	11	75	same	perc
 127	0	73	PopDrumKit	60	Bongo-H	369	6	60	same	perc
 127	0	73	PopDrumKit	52	China-Cymbal-PD	324	81	52	same	kit
-127	0	73	PopDrumKit	26	Snare-5-no-Rim-PD	310	5	37	same	kit
+127	0	73	PopDrumKit	26	Snare-5-no-Rim-PD	310	5	38	same	kit
 127	0	73	PopDrumKit	83	Jingle-Bells	308	3	83	same	perc
 127	0	73	PopDrumKit	68	Agogo-L	286	1	68	same	perc
 127	0	73	PopDrumKit	66	Timbale-L	251	9	66	same	perc
@@ -489,7 +489,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	87	PowerKit1	35	Kick-Power-Open	3175	13	36	same	kit
 127	0	87	PowerKit1	62	Conga-H-Mute	3139	17	62	same	perc
 127	0	87	PowerKit1	21	Metronome-Click	2616	2	33	near	kit
-127	0	87	PowerKit1	37	Side-Stick-Power	2597	24	31	same	kit
+127	0	87	PowerKit1	37	Side-Stick-Power	2597	24	37	same	kit
 127	0	87	PowerKit1	81	Triangle-Open	2596	10	81	same	perc
 127	0	87	PowerKit1	56	Cowbell	2586	11	56	same	perc
 127	0	87	PowerKit1	46	Hi-Hat-Open-Power	2492	44	46	same	kit
@@ -526,7 +526,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	87	PowerKit1	52	China-Cymbal-Acoustic	140	20	52	same	kit
 127	0	87	PowerKit1	32	Sticks	137	21	31	same	kit
 127	0	87	PowerKit1	48	Tom-Power-5	64	11	48	same	kit
-127	0	87	PowerKit1	34	Open-Rim-Power-1	61	3	37	same	kit
+127	0	87	PowerKit1	34	Open-Rim-Power-1	61	3	40	near	kit
 127	0	87	PowerKit1	25	Brush-Tap	60	1	38	near	kit
 127	0	87	PowerKit1	27	Brush-Slap	49	2	38	near	kit
 127	0	87	PowerKit1	50	Tom-Power-6	28	5	45	same	kit
@@ -555,19 +555,19 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	17	RockDrumKit	17	Hi-Hat-Edge-25-RD	2587	67	42	same	kit
 127	0	17	RockDrumKit	42	Hi-Hat-Edge-00-RD	2490	16	42	same	kit
 127	0	17	RockDrumKit	57	Crash-Cymbal-RD-2	2485	110	57	same	kit
-127	0	17	RockDrumKit	34	Snare-1-Open-Rim-RD	2340	42	37	same	kit
+127	0	17	RockDrumKit	34	Snare-1-Open-Rim-RD	2340	42	40	near	kit
 127	0	17	RockDrumKit	59	Ride-Cymbal-Real-2	2168	36	51	same	kit
 127	0	17	RockDrumKit	43	Tom-RD-2	2066	109	43	same	kit
 127	0	17	RockDrumKit	41	Tom-RD-1	2019	87	41	same	kit
 127	0	17	RockDrumKit	39	Clap-Power	1925	29	39	same	perc
 127	0	17	RockDrumKit	62	Conga-H-Mute	1632	8	62	same	perc
 127	0	17	RockDrumKit	45	Tom-RD-3	1560	109	45	same	kit
-127	0	17	RockDrumKit	28	Snare-3-no-Rim-RD	1524	9	37	same	kit
-127	0	17	RockDrumKit	26	Snare-2-no-Rim-RD	1286	9	37	same	kit
+127	0	17	RockDrumKit	28	Snare-3-no-Rim-RD	1524	9	38	same	kit
+127	0	17	RockDrumKit	26	Snare-2-no-Rim-RD	1286	9	38	same	kit
 127	0	17	RockDrumKit	80	Triangle-Mute	997	7	80	same	perc
 127	0	17	RockDrumKit	47	Tom-RD-4	949	96	47	same	kit
 127	0	17	RockDrumKit	44	Hi-Hat-Pedal-Closed-RD	915	16	44	same	kit
-127	0	17	RockDrumKit	37	Snare-1-Side-Stick-RD	826	42	31	same	kit
+127	0	17	RockDrumKit	37	Snare-1-Side-Stick-RD	826	42	37	same	kit
 127	0	17	RockDrumKit	64	Conga-L	752	5	64	same	perc
 127	0	17	RockDrumKit	81	Triangle-Open	720	8	81	same	perc
 127	0	17	RockDrumKit	36	Kick-1-RD	686	6	36	same	kit
@@ -579,7 +579,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	17	RockDrumKit	46	Hi-Hat-Edge-75-RD	429	15	46	same	kit
 127	0	17	RockDrumKit	63	Conga-H-Open	405	6	63	same	perc
 127	0	17	RockDrumKit	52	China-Cymbal-RD	372	62	52	same	kit
-127	0	17	RockDrumKit	27	Snare-4-no-Rim-RD	334	5	37	same	kit
+127	0	17	RockDrumKit	27	Snare-4-no-Rim-RD	334	5	38	same	kit
 127	0	17	RockDrumKit	55	Splash-Cymbal-RD	242	62	55	same	kit
 127	0	17	RockDrumKit	29	Snare-Roll-RD	211	12	38	near	kit
 127	0	17	RockDrumKit	60	Bongo-H	183	3	60	same	perc
@@ -693,8 +693,8 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	41	RealBrushesKit	59	Ride-Cup-Real-Brushes-2	2642	37	53	near	kit
 127	0	41	RealBrushesKit	40	Vintage-Slap-5	2465	44	38	near	kit
 127	0	41	RealBrushesKit	57	Crash-Cymbal-Real-Brushes-2	2277	67	57	near	kit
-127	0	41	RealBrushesKit	37	Side-Stick-Real-Brushes	2222	24	31	near	kit
-127	0	41	RealBrushesKit	34	Open-Rim-Shot-Real-Brushes	2177	35	37	near	kit
+127	0	41	RealBrushesKit	37	Side-Stick-Real-Brushes	2222	24	37	near	kit
+127	0	41	RealBrushesKit	34	Open-Rim-Shot-Real-Brushes	2177	35	40	near	kit
 127	0	41	RealBrushesKit	26	Vintage-Swirl-2	2056	35	38	near	kit
 127	0	41	RealBrushesKit	46	Hi-Hat-Open-Real-Brushes	1570	58	46	near	kit
 127	0	41	RealBrushesKit	69	Cabasa	1476	4	69	same	perc
@@ -1031,20 +1031,20 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	73	PopDrumKit	18	Hi-Hat-Edge-50-PD	1908	113	46	same	kit
 127	9	73	PopDrumKit	53	Ride-Cymbal-Cup-PD	1738	63	53	same	kit
 127	9	73	PopDrumKit	59	Ride-Cymbal-Real-2	1714	50	51	same	kit
-127	9	73	PopDrumKit	37	Snare-1-Side-Stick-PD	1607	75	31	same	kit
+127	9	73	PopDrumKit	37	Snare-1-Side-Stick-PD	1607	75	37	same	kit
 127	9	73	PopDrumKit	35	Kick-2-PD	1555	15	36	same	kit
 127	9	73	PopDrumKit	69	Cabasa	1431	11	69	same	perc
 127	9	73	PopDrumKit	57	Crash-Cymbal-PD-2	1369	113	57	same	kit
 127	9	73	PopDrumKit	17	Hi-Hat-Edge-25-PD	1321	70	42	same	kit
-127	9	73	PopDrumKit	34	Snare-2-Open-Rim-PD	998	40	37	same	kit
+127	9	73	PopDrumKit	34	Snare-2-Open-Rim-PD	998	40	40	near	kit
 127	9	73	PopDrumKit	43	Tom-PD-2	862	106	43	same	kit
 127	9	73	PopDrumKit	39	Clap-Power	830	23	39	same	perc
 127	9	73	PopDrumKit	45	Tom-PD-3	774	107	45	same	kit
 127	9	73	PopDrumKit	47	Tom-PD-4	608	100	47	same	kit
 127	9	73	PopDrumKit	41	Tom-PD-1	553	90	41	same	kit
-127	9	73	PopDrumKit	27	Snare-4-no-Rim-PD	492	13	37	same	kit
+127	9	73	PopDrumKit	27	Snare-4-no-Rim-PD	492	13	38	same	kit
 127	9	73	PopDrumKit	22	Hi-Hat-Pedal-Splash	446	47	46	near	kit
-127	9	73	PopDrumKit	28	Snare-2-no-Rim-PD	376	5	37	same	kit
+127	9	73	PopDrumKit	28	Snare-2-no-Rim-PD	376	5	38	same	kit
 127	9	73	PopDrumKit	80	Triangle-Mute	365	5	80	same	perc
 127	9	73	PopDrumKit	62	Conga-H-Mute	339	8	62	same	perc
 127	9	73	PopDrumKit	19	Hi-Hat-Edge-75-PD	320	55	46	same	kit
@@ -1070,7 +1070,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	73	PopDrumKit	44	Hi-Hat-Pedal-Closed-PD	36	5	44	same	kit
 127	9	73	PopDrumKit	30	Snare-5-PD	33	3	38	same	kit
 127	9	73	PopDrumKit	46	Hi-Hat-Edge-75-PD	32	6	46	same	kit
-127	9	73	PopDrumKit	26	Snare-5-no-Rim-PD	15	2	37	same	kit
+127	9	73	PopDrumKit	26	Snare-5-no-Rim-PD	15	2	38	same	kit
 127	9	73	PopDrumKit	86		9	1		?	perc
 127	9	73	PopDrumKit	87		8	1		?	perc
 127	9	73	PopDrumKit	71	Samba-Whistle-H	7	1	71	same	perc
@@ -1112,7 +1112,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	48	SymphonyKit	77	Wood-Block-L	84	2	76	same	perc
 127	0	48	SymphonyKit	84	Bell-Tree	61	5	84	same	perc
 127	0	48	SymphonyKit	55	Splash-Cymbal	56	1	55	same	kit
-127	0	48	SymphonyKit	34	Open-Rim-Shot	54	1	37	same	kit
+127	0	48	SymphonyKit	34	Open-Rim-Shot	54	1	40	near	kit
 127	0	48	SymphonyKit	53	Ride-Cymbal-Cup	52	2	53	same	kit
 127	0	48	SymphonyKit	45	Low-Tom	40	1	45	same	kit
 127	0	48	SymphonyKit	47	Mid-Tom-L	40	1	41	same	kit
@@ -1141,19 +1141,19 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	17	RockDrumKit	15	Hi-Hat-Tip-10-RD	1836	41	42	same	kit
 127	8	17	RockDrumKit	17	Hi-Hat-Edge-25-RD	1694	53	42	same	kit
 127	8	17	RockDrumKit	53	Ride-Cymbal-Cup-RD	1381	37	53	same	kit
-127	8	17	RockDrumKit	34	Snare-1-Open-Rim-RD	1344	30	37	same	kit
+127	8	17	RockDrumKit	34	Snare-1-Open-Rim-RD	1344	30	40	near	kit
 127	8	17	RockDrumKit	57	Crash-Cymbal-RD-2	1327	86	57	same	kit
 127	8	17	RockDrumKit	39	Clap-Power	1083	30	39	same	perc
 127	8	17	RockDrumKit	59	Ride-Cymbal-Real-2	1047	30	51	same	kit
 127	8	17	RockDrumKit	41	Tom-RD-1	1008	68	41	same	kit
 127	8	17	RockDrumKit	45	Tom-RD-3	933	85	45	same	kit
 127	8	17	RockDrumKit	40	Snare-3-RD	648	14	38	same	kit
-127	8	17	RockDrumKit	28	Snare-3-no-Rim-RD	644	5	37	same	kit
+127	8	17	RockDrumKit	28	Snare-3-no-Rim-RD	644	5	38	same	kit
 127	8	17	RockDrumKit	47	Tom-RD-4	634	74	47	same	kit
 127	8	17	RockDrumKit	42	Hi-Hat-Edge-00-RD	610	9	42	same	kit
-127	8	17	RockDrumKit	26	Snare-2-no-Rim-RD	499	6	37	same	kit
+127	8	17	RockDrumKit	26	Snare-2-no-Rim-RD	499	6	38	same	kit
 127	8	17	RockDrumKit	64	Conga-L	486	5	64	same	perc
-127	8	17	RockDrumKit	37	Snare-1-Side-Stick-RD	416	28	31	same	kit
+127	8	17	RockDrumKit	37	Snare-1-Side-Stick-RD	416	28	37	same	kit
 127	8	17	RockDrumKit	62	Conga-H-Mute	411	6	62	same	perc
 127	8	17	RockDrumKit	36	Kick-1-RD	405	5	36	same	kit
 127	8	17	RockDrumKit	22	Hi-Hat-Pedal-Splash	344	29	46	near	kit
@@ -1164,7 +1164,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	17	RockDrumKit	81	Triangle-Open	260	4	81	same	perc
 127	8	17	RockDrumKit	32	Stick-Count-VO	249	68	31	same	kit
 127	8	17	RockDrumKit	50	Tom-RD-6	245	28	45	same	kit
-127	8	17	RockDrumKit	27	Snare-4-no-Rim-RD	219	6	37	same	kit
+127	8	17	RockDrumKit	27	Snare-4-no-Rim-RD	219	6	38	same	kit
 127	8	17	RockDrumKit	19	Hi-Hat-Edge-75-RD	193	43	46	same	kit
 127	8	17	RockDrumKit	63	Conga-H-Open	184	5	63	same	perc
 127	8	17	RockDrumKit	52	China-Cymbal-RD	176	39	52	same	kit
@@ -1216,7 +1216,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	27	DanceKit	61	Bongo-Analog-L	626	7	61	same	perc
 127	0	27	DanceKit	28	Reverse-Cymbal	610	23	49	same	kit
 127	0	27	DanceKit	73	Guiro-Short	598	2	73	same	perc
-127	0	27	DanceKit	37	Side-Stick-Analog	579	10	31	same	kit
+127	0	27	DanceKit	37	Side-Stick-Analog	579	10	37	same	kit
 127	0	27	DanceKit	80	Triangle-Mute	572	3	80	same	perc
 127	0	27	DanceKit	53	Ride-Cymbal-Cup	499	3	53	same	kit
 127	0	27	DanceKit	29	Reverse-Dance-2	488	11		no	perc
@@ -1270,7 +1270,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	0	StandardKit	56	Cowbell	840	6	56	same	perc
 127	0	0	StandardKit	32	Sticks	784	6	31	same	kit
 127	0	0	StandardKit	35	Kick-Tight	759	5	36	same	kit
-127	0	0	StandardKit	37	Side-Stick	754	7	31	same	kit
+127	0	0	StandardKit	37	Side-Stick	754	7	37	same	kit
 127	0	0	StandardKit	59	Ride-Cymbal-2	708	9	51	same	kit
 127	0	0	StandardKit	75	Claves	592	6	75	same	perc
 127	0	0	StandardKit	73	Guiro-Short	486	1	73	same	perc
@@ -1306,7 +1306,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	0	StandardKit	47	Mid-Tom-L	22	3	41	same	kit
 127	0	0	StandardKit	66	Timbale-L	20	2	66	same	perc
 127	0	0	StandardKit	79	Cuica-Open	14	1	79	same	perc
-127	0	0	StandardKit	34	Open-Rim-Shot	5	1	37	same	kit
+127	0	0	StandardKit	34	Open-Rim-Shot	5	1	40	near	kit
 127	0	0	StandardKit	29	Snare-Roll	4	1	38	near	kit
 127	0	0	StandardKit	71	Samba-Whistle-H	4	1	71	same	perc
 127	0	66	80sPopKit	42	Hi-Hat-1-Closed-82P	10965	19	42	same	kit
@@ -1329,7 +1329,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	66	80sPopKit	20	Clap-4-81P	855	9	39	same	perc
 127	0	66	80sPopKit	56	Cowbell-82P	806	7	56	same	perc
 127	0	66	80sPopKit	44	Hi-Hat-1-Pedal-82P	794	11	44	same	kit
-127	0	66	80sPopKit	37	Side-Stick-1-82P	774	5	31	same	kit
+127	0	66	80sPopKit	37	Side-Stick-1-82P	774	5	37	same	kit
 127	0	66	80sPopKit	19	Clap-1-83P	740	6	39	same	perc
 127	0	66	80sPopKit	49	Crash-Cymbal-PD-1	739	31	49	same	kit
 127	0	66	80sPopKit	30	Snare-4-81P	560	5	38	same	kit
@@ -1341,13 +1341,13 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	66	80sPopKit	45	Tom-A4-82P	374	17	43	same	kit
 127	0	66	80sPopKit	57	Crash-Cymbal-PD-2	338	27	57	same	kit
 127	0	66	80sPopKit	32	Snare-1-83P	337	4	38	same	kit
-127	0	66	80sPopKit	25	Side-Stick-3-82P	336	1	31	same	kit
+127	0	66	80sPopKit	25	Side-Stick-3-82P	336	1	37	same	kit
 127	0	66	80sPopKit	82	Cabasa-81P	332	1	69	same	perc
 127	0	66	80sPopKit	86	Tom-B5-80P	279	13	48	same	kit
 127	0	66	80sPopKit	43	Tom-A5-82P	207	13	43	same	kit
 127	0	66	80sPopKit	31	Snare-3-81P	188	3	38	same	kit
 127	0	66	80sPopKit	62	Conga-Mute-82P	188	1	62	same	perc
-127	0	66	80sPopKit	29	Side-Stick-2-81P	182	4	31	same	kit
+127	0	66	80sPopKit	29	Side-Stick-2-81P	182	4	37	same	kit
 127	0	66	80sPopKit	88	Tom-B3-80P	175	9	45	same	kit
 127	0	66	80sPopKit	89	Tom-B2-80P	174	10	43	same	kit
 127	0	66	80sPopKit	51	Ride-1-82P	164	4	51	same	kit
@@ -1382,7 +1382,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	66	80sPopKit	80	Tom-A2-81P	8	1	41	same	kit
 127	0	66	80sPopKit	22	Metronome-1-83P	7	3	33	near	kit
 127	0	66	80sPopKit	91		5	1		?	perc
-127	0	66	80sPopKit	23	Side-Stick-1-83P	4	1	31	same	kit
+127	0	66	80sPopKit	23	Side-Stick-1-83P	4	1	37	same	kit
 127	8	73	PopDrumKit	33	Kick-4-PD	6603	60	36	same	kit
 127	8	73	PopDrumKit	14	Hi-Hat-Edge-00-PD	5131	77	42	same	kit
 127	8	73	PopDrumKit	82	Shaker	5003	23	82	same	perc
@@ -1403,22 +1403,22 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	73	PopDrumKit	18	Hi-Hat-Edge-50-PD	1567	93	46	same	kit
 127	8	73	PopDrumKit	40	Snare-2-PD	1276	19	38	same	kit
 127	8	73	PopDrumKit	69	Cabasa	1265	11	69	same	perc
-127	8	73	PopDrumKit	37	Snare-1-Side-Stick-PD	1239	65	31	same	kit
+127	8	73	PopDrumKit	37	Snare-1-Side-Stick-PD	1239	65	37	same	kit
 127	8	73	PopDrumKit	57	Crash-Cymbal-PD-2	1224	91	57	same	kit
-127	8	73	PopDrumKit	34	Snare-2-Open-Rim-PD	682	33	37	same	kit
+127	8	73	PopDrumKit	34	Snare-2-Open-Rim-PD	682	33	40	near	kit
 127	8	73	PopDrumKit	45	Tom-PD-3	667	90	45	same	kit
 127	8	73	PopDrumKit	59	Ride-Cymbal-Real-2	649	23	51	same	kit
 127	8	73	PopDrumKit	43	Tom-PD-2	616	88	43	same	kit
 127	8	73	PopDrumKit	30	Snare-5-PD	541	6	38	same	kit
 127	8	73	PopDrumKit	41	Tom-PD-1	519	82	41	same	kit
 127	8	73	PopDrumKit	47	Tom-PD-4	518	84	47	same	kit
-127	8	73	PopDrumKit	28	Snare-2-no-Rim-PD	495	4	37	same	kit
+127	8	73	PopDrumKit	28	Snare-2-no-Rim-PD	495	4	38	same	kit
 127	8	73	PopDrumKit	39	Clap-Power	487	17	39	same	perc
 127	8	73	PopDrumKit	81	Triangle-Open	416	11	81	same	perc
 127	8	73	PopDrumKit	64	Conga-L	406	10	64	same	perc
 127	8	73	PopDrumKit	63	Conga-H-Open	388	9	63	same	perc
 127	8	73	PopDrumKit	61	Bongo-L	385	7	61	same	perc
-127	8	73	PopDrumKit	27	Snare-4-no-Rim-PD	373	13	37	same	kit
+127	8	73	PopDrumKit	27	Snare-4-no-Rim-PD	373	13	38	same	kit
 127	8	73	PopDrumKit	62	Conga-H-Mute	371	9	62	same	perc
 127	8	73	PopDrumKit	80	Triangle-Mute	358	7	80	same	perc
 127	8	73	PopDrumKit	19	Hi-Hat-Edge-75-PD	337	52	46	same	kit
@@ -1445,7 +1445,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	73	PopDrumKit	66	Timbale-L	28	2	66	same	perc
 127	8	73	PopDrumKit	46	Hi-Hat-Edge-75-PD	24	5	46	same	kit
 127	8	73	PopDrumKit	58	Vibraslap	22	3	58	same	perc
-127	8	73	PopDrumKit	26	Snare-5-no-Rim-PD	15	2	37	same	kit
+127	8	73	PopDrumKit	26	Snare-5-no-Rim-PD	15	2	38	same	kit
 127	8	73	PopDrumKit	76	Wood-Block-H	10	2	76	same	perc
 127	8	73	PopDrumKit	56	Cowbell-1-JB	4	2	56	same	perc
 127	8	73	PopDrumKit	74	Guiro-Long	2	1	74	same	perc
@@ -1453,7 +1453,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	76	JazzBrushExpanded	35	Kick-2-JB	6155	73	36	same	kit
 127	9	76	JazzBrushExpanded	38	Snare-Brush-Mute-with-Shaft-JB	6046	90	38	near	kit
 127	9	76	JazzBrushExpanded	51	Ride-Cymbal-Tip-JB	4858	72	51	same	kit
-127	9	76	JazzBrushExpanded	74	Snare-2-no-Rim-JS	3069	40	37	same	kit
+127	9	76	JazzBrushExpanded	74	Snare-2-no-Rim-JS	3069	40	38	same	kit
 127	9	76	JazzBrushExpanded	65	Snare-Brush-Mute-Snappy-Off-Pressed-JB	2640	49	38	near	kit
 127	9	76	JazzBrushExpanded	34	Snare-Brush-Pressed-JB	2511	73	38	near	kit
 127	9	76	JazzBrushExpanded	87	Ride-Cymbal-Tip-JS	2408	31	51	same	kit
@@ -1463,7 +1463,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	76	JazzBrushExpanded	66	Snare-Brush-Mute-Snappy-Off-Edge-Pressed-JB	1481	43	38	near	kit
 127	9	76	JazzBrushExpanded	24	Snare-Brush-Swirl-Loop-2-JB	1449	56		no	perc
 127	9	76	JazzBrushExpanded	33	Kick-4-VO	1443	18	36	same	kit
-127	9	76	JazzBrushExpanded	37	Snare-2-Side-Stick-JS	1367	48	31	same	kit
+127	9	76	JazzBrushExpanded	37	Snare-2-Side-Stick-JS	1367	48	37	same	kit
 127	9	76	JazzBrushExpanded	23	Snare-Brush-Swirl-Loop-1-JB	1346	49		no	perc
 127	9	76	JazzBrushExpanded	44	Hi-Hat-Pedal-Closed-JB	1228	17	44	same	kit
 127	9	76	JazzBrushExpanded	62	Snare-Brush-Snappy-Off-Edge-Pressed-JB	1149	39	38	near	kit
@@ -1504,7 +1504,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	76	JazzBrushExpanded	70	Snare-Brush-Swish-R-JB	156	24	38	near	kit
 127	9	76	JazzBrushExpanded	79	Tom-JS-2	146	23	43	same	kit
 127	9	76	JazzBrushExpanded	81	Tom-JS-3	114	23	45	same	kit
-127	9	76	JazzBrushExpanded	73	Snare-2-Side-Stick-JS	111	1	31	same	kit
+127	9	76	JazzBrushExpanded	73	Snare-2-Side-Stick-JS	111	1	37	same	kit
 127	9	76	JazzBrushExpanded	32	Stick-Count-VO	105	30	31	same	kit
 127	9	76	JazzBrushExpanded	48	Tom-JB-5	89	35	48	same	kit
 127	9	76	JazzBrushExpanded	59	Ride-Brush-Backend-JB	86	26	51	near	kit
@@ -1599,7 +1599,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 126	8	42	AfroCubanKit	14	Djembe-Close-AF	52	1		no	perc
 126	8	42	AfroCubanKit	15	Djembe-Open-AF	52	1		no	perc
 126	8	42	AfroCubanKit	71	Shekere-2-Tone-AF	32	1	69	near	perc
-126	8	42	AfroCubanKit	59	Timbale-Lo-Side-Stick-AF	28	1	31	same	kit
+126	8	42	AfroCubanKit	59	Timbale-Lo-Side-Stick-AF	28	1	37	same	kit
 126	8	42	AfroCubanKit	49	Crash-Cymbal-AF	27	5	49	same	kit
 126	8	42	AfroCubanKit	16	Djembe-Slap-AF	26	1		no	perc
 126	8	42	AfroCubanKit	52	Chabell-Top-AF	25	1	56	same	perc
@@ -1778,18 +1778,18 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	17	RockDrumKit	39	Clap-Power	1147	26	39	same	perc
 127	9	17	RockDrumKit	59	Ride-Cymbal-Real-2	1057	24	51	same	kit
 127	9	17	RockDrumKit	17	Hi-Hat-Edge-25-RD	997	38	42	same	kit
-127	9	17	RockDrumKit	34	Snare-1-Open-Rim-RD	884	26	37	same	kit
+127	9	17	RockDrumKit	34	Snare-1-Open-Rim-RD	884	26	40	near	kit
 127	9	17	RockDrumKit	53	Ride-Cymbal-Cup-RD	878	26	53	same	kit
 127	9	17	RockDrumKit	45	Tom-RD-3	809	72	45	same	kit
-127	9	17	RockDrumKit	26	Snare-2-no-Rim-RD	765	9	37	same	kit
+127	9	17	RockDrumKit	26	Snare-2-no-Rim-RD	765	9	38	same	kit
 127	9	17	RockDrumKit	80	Triangle-Mute	684	6	80	same	perc
 127	9	17	RockDrumKit	40	Snare-3-RD	610	11	38	same	kit
 127	9	17	RockDrumKit	41	Tom-RD-1	591	61	41	same	kit
 127	9	17	RockDrumKit	36	Kick-1-RD	522	6	36	same	kit
 127	9	17	RockDrumKit	81	Triangle-Open	510	7	81	same	perc
 127	9	17	RockDrumKit	47	Tom-RD-4	427	59	47	same	kit
-127	9	17	RockDrumKit	37	Snare-1-Side-Stick-RD	377	23	31	same	kit
-127	9	17	RockDrumKit	28	Snare-3-no-Rim-RD	340	2	37	same	kit
+127	9	17	RockDrumKit	37	Snare-1-Side-Stick-RD	377	23	37	same	kit
+127	9	17	RockDrumKit	28	Snare-3-no-Rim-RD	340	2	38	same	kit
 127	9	17	RockDrumKit	62	Conga-H-Mute	321	2	62	same	perc
 127	9	17	RockDrumKit	56	Cowbell-RD	299	4	56	same	perc
 127	9	17	RockDrumKit	22	Hi-Hat-Pedal-Splash	280	21	46	near	kit
@@ -1804,7 +1804,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	17	RockDrumKit	52	China-Cymbal-RD	143	36	52	same	kit
 127	9	17	RockDrumKit	63	Conga-H-Open	127	2	63	same	perc
 127	9	17	RockDrumKit	44	Hi-Hat-Pedal-Closed-RD	122	7	44	same	kit
-127	9	17	RockDrumKit	27	Snare-4-no-Rim-RD	113	4	37	same	kit
+127	9	17	RockDrumKit	27	Snare-4-no-Rim-RD	113	4	38	same	kit
 127	9	17	RockDrumKit	73	Guiro-Short	100	2	73	same	perc
 127	9	17	RockDrumKit	74	Guiro-Long	92	2	74	same	perc
 127	9	17	RockDrumKit	68	Agogo-L	78	2	68	same	perc
@@ -1876,7 +1876,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	75	JazzBrushKitComp	36	Kick-3-JB	2862	29	36	same	kit
 127	0	75	JazzBrushKitComp	25	Snare-Brush-Snappy-Off-Edge-Pressed-JB	2529	42	38	near	kit
 127	0	75	JazzBrushKitComp	31	Snare-Brush-Pressed-Low-Range-Cpt	1944	56	38	near	kit
-127	0	75	JazzBrushKitComp	37	Snare-2-Side-Stick-JS	1760	36	31	same	kit
+127	0	75	JazzBrushKitComp	37	Snare-2-Side-Stick-JS	1760	36	37	same	kit
 127	0	75	JazzBrushKitComp	42	Hi-Hat-Center-00-JB	1744	31	42	same	kit
 127	0	75	JazzBrushKitComp	33	Kick-4-VO	1675	16	36	same	kit
 127	0	75	JazzBrushKitComp	28	Snare-Brush-Swirl-Loop-2-with-Attack-Cpt	1565	45		no	perc
@@ -1928,7 +1928,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	74	VintageOpenKit	21	Hi-Hat-Pedal-Closed-VO	4127	81	44	same	kit
 127	9	74	VintageOpenKit	51	Ride-Cymbal-Tip-VO	3833	56	51	same	kit
 127	9	74	VintageOpenKit	14	Hi-Hat-Edge-00-VO	2678	51	42	same	kit
-127	9	74	VintageOpenKit	34	Snare-2-Open-Rim-VO	2268	50	37	same	kit
+127	9	74	VintageOpenKit	34	Snare-2-Open-Rim-VO	2268	50	40	near	kit
 127	9	74	VintageOpenKit	13	Hi-Hat-Tip-00-VO	2222	41	42	same	kit
 127	9	74	VintageOpenKit	33	Kick-4-VO	2051	21	36	same	kit
 127	9	74	VintageOpenKit	54	Tambourine	1812	13	54	same	perc
@@ -1940,7 +1940,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	74	VintageOpenKit	57	Crash-Cymbal-VO-2	858	71	57	same	kit
 127	9	74	VintageOpenKit	22	Hi-Hat-Pedal-Splash	830	50	46	near	kit
 127	9	74	VintageOpenKit	53	Ride-Cymbal-Cup-VO	780	28	53	same	kit
-127	9	74	VintageOpenKit	37	Snare-1-Side-Stick-VO	764	39	31	same	kit
+127	9	74	VintageOpenKit	37	Snare-1-Side-Stick-VO	764	39	37	same	kit
 127	9	74	VintageOpenKit	31	Snare-4-VO	723	6	38	same	kit
 127	9	74	VintageOpenKit	42	Hi-Hat-Tip-00-VO	609	6	42	same	kit
 127	9	74	VintageOpenKit	17	Hi-Hat-Edge-25-VO	565	37	42	same	kit
@@ -1951,9 +1951,9 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	74	VintageOpenKit	43	Tom-VO-2	458	61	43	same	kit
 127	9	74	VintageOpenKit	47	Tom-VO-4	395	59	47	same	kit
 127	9	74	VintageOpenKit	48	Tom-VO-5	385	51	48	same	kit
-127	9	74	VintageOpenKit	25	Tambourine-Stick	297	5	31	same	kit
+127	9	74	VintageOpenKit	25	Tambourine-Stick	297	5	54	near	perc
 127	9	74	VintageOpenKit	44	Hi-Hat-Pedal-Closed-VO	295	9	44	same	kit
-127	9	74	VintageOpenKit	28	Snare-2-no-Rim-VO	263	2	37	same	kit
+127	9	74	VintageOpenKit	28	Snare-2-no-Rim-VO	263	2	38	same	kit
 127	9	74	VintageOpenKit	41	Tom-VO-1	257	46	41	same	kit
 127	9	74	VintageOpenKit	32	Stick-Count-VO	247	57	31	same	kit
 127	9	74	VintageOpenKit	39	Clap-Power	198	8	39	same	perc
@@ -2000,7 +2000,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	88	PowerKit2	47	Tom-Power-4	300	7	47	same	kit
 127	0	88	PowerKit2	25	Brush-Tap	264	1	38	near	kit
 127	0	88	PowerKit2	41	Tom-Power-1	238	8	41	same	kit
-127	0	88	PowerKit2	37	Side-Stick-Power	228	5	31	same	kit
+127	0	88	PowerKit2	37	Side-Stick-Power	228	5	37	same	kit
 127	0	88	PowerKit2	27	Brush-Slap	224	2	38	near	kit
 127	0	88	PowerKit2	55	Splash-Cymbal-Acoustic	90	9	55	same	kit
 127	0	88	PowerKit2	31	Snare-Soft-Power-2	80	1	40	near	kit
@@ -2016,7 +2016,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	88	PowerKit2	14	Surdo-Open	16	1	87	same	perc
 127	0	88	PowerKit2	13	Surdo-Mute	16	1	86	same	perc
 127	0	88	PowerKit2	33	Kick-Ambient+	12	1	36	same	kit
-127	0	88	PowerKit2	34	Open-Rim-Power-2	10	1	37	same	kit
+127	0	88	PowerKit2	34	Open-Rim-Power-2	10	1	40	near	kit
 127	0	88	PowerKit2	50	Tom-Power-6	10	2	45	same	kit
 127	0	88	PowerKit2	72	Samba-Whistle-L	8	1	71	same	perc
 127	0	88	PowerKit2	66	Timbale-L	7	1	66	same	perc
@@ -2184,7 +2184,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	74	VintageOpenKit	54	Tambourine	2883	18	54	same	perc
 127	8	74	VintageOpenKit	13	Hi-Hat-Tip-00-VO	2348	39	42	same	kit
 127	8	74	VintageOpenKit	33	Kick-4-VO	2183	22	36	same	kit
-127	8	74	VintageOpenKit	34	Snare-2-Open-Rim-VO	2120	54	37	same	kit
+127	8	74	VintageOpenKit	34	Snare-2-Open-Rim-VO	2120	54	40	near	kit
 127	8	74	VintageOpenKit	14	Hi-Hat-Edge-00-VO	1447	44	42	same	kit
 127	8	74	VintageOpenKit	35	Kick-2-VO	1370	13	36	same	kit
 127	8	74	VintageOpenKit	49	Crash-Cymbal-VO-1	1257	77	49	same	kit
@@ -2200,17 +2200,17 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	74	VintageOpenKit	43	Tom-VO-2	574	60	43	same	kit
 127	8	74	VintageOpenKit	45	Tom-VO-3	570	60	45	same	kit
 127	8	74	VintageOpenKit	41	Tom-VO-1	555	46	41	same	kit
-127	8	74	VintageOpenKit	37	Snare-1-Side-Stick-VO	521	28	31	same	kit
+127	8	74	VintageOpenKit	37	Snare-1-Side-Stick-VO	521	28	37	same	kit
 127	8	74	VintageOpenKit	17	Hi-Hat-Edge-25-VO	514	36	42	same	kit
 127	8	74	VintageOpenKit	29	Snare-Roll-PD	421	30	38	near	kit
 127	8	74	VintageOpenKit	47	Tom-VO-4	387	56	47	same	kit
 127	8	74	VintageOpenKit	22	Hi-Hat-Pedal-Splash	359	41	46	near	kit
-127	8	74	VintageOpenKit	25	Tambourine-Stick	353	8	31	same	kit
+127	8	74	VintageOpenKit	25	Tambourine-Stick	353	8	54	near	perc
 127	8	74	VintageOpenKit	20	Hi-Hat-Edge-99-VO	256	26	46	same	kit
 127	8	74	VintageOpenKit	32	Stick-Count-VO	213	49	31	same	kit
 127	8	74	VintageOpenKit	44	Hi-Hat-Pedal-Closed-VO	203	4	44	same	kit
 127	8	74	VintageOpenKit	19	Hi-Hat-Edge-75-VO	202	31	46	same	kit
-127	8	74	VintageOpenKit	27	Snare-3-no-Rim-VO	201	1	37	same	kit
+127	8	74	VintageOpenKit	27	Snare-3-no-Rim-VO	201	1	38	same	kit
 127	8	74	VintageOpenKit	30	Snare-3-VO	196	4	38	same	kit
 127	8	74	VintageOpenKit	48	Tom-VO-5	182	35	48	same	kit
 127	8	74	VintageOpenKit	69	Cabasa	140	2	69	same	perc
@@ -2222,7 +2222,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	74	VintageOpenKit	64	Conga-L	74	1	64	same	perc
 127	8	74	VintageOpenKit	83	Jingle-Bells	63	1	83	same	perc
 127	8	74	VintageOpenKit	65	Timbale-H	62	1	65	same	perc
-127	8	74	VintageOpenKit	26	Snare-4-no-Rim-VO	57	2	37	same	kit
+127	8	74	VintageOpenKit	26	Snare-4-no-Rim-VO	57	2	38	same	kit
 127	8	74	VintageOpenKit	55	Splash-Cymbal-PD	52	23	55	same	kit
 127	8	74	VintageOpenKit	61	Bongo-L	41	2	61	same	perc
 127	8	74	VintageOpenKit	50	Tom-VO-6	25	15	45	same	kit
@@ -2242,7 +2242,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	74	VintageOpenKit	21	Hi-Hat-Pedal-Closed-VO	3549	67	44	same	kit
 127	0	74	VintageOpenKit	51	Ride-Cymbal-Tip-VO	3369	46	51	same	kit
 127	0	74	VintageOpenKit	54	Tambourine	2366	13	54	same	perc
-127	0	74	VintageOpenKit	34	Snare-2-Open-Rim-VO	2107	45	37	same	kit
+127	0	74	VintageOpenKit	34	Snare-2-Open-Rim-VO	2107	45	40	near	kit
 127	0	74	VintageOpenKit	13	Hi-Hat-Tip-00-VO	2081	33	42	same	kit
 127	0	74	VintageOpenKit	33	Kick-4-VO	1930	19	36	same	kit
 127	0	74	VintageOpenKit	35	Kick-2-VO	1568	12	36	same	kit
@@ -2255,7 +2255,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	74	VintageOpenKit	53	Ride-Cymbal-Cup-VO	696	23	53	same	kit
 127	0	74	VintageOpenKit	15	Hi-Hat-Tip-10-VO	675	30	42	same	kit
 127	0	74	VintageOpenKit	17	Hi-Hat-Edge-25-VO	668	37	42	same	kit
-127	0	74	VintageOpenKit	37	Snare-1-Side-Stick-VO	569	28	31	same	kit
+127	0	74	VintageOpenKit	37	Snare-1-Side-Stick-VO	569	28	37	same	kit
 127	0	74	VintageOpenKit	43	Tom-VO-2	563	56	43	same	kit
 127	0	74	VintageOpenKit	45	Tom-VO-3	561	55	45	same	kit
 127	0	74	VintageOpenKit	18	Hi-Hat-Edge-50-VO	524	45	46	same	kit
@@ -2266,13 +2266,13 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	74	VintageOpenKit	22	Hi-Hat-Pedal-Splash	397	38	46	near	kit
 127	0	74	VintageOpenKit	47	Tom-VO-4	377	53	47	same	kit
 127	0	74	VintageOpenKit	44	Hi-Hat-Pedal-Closed-VO	301	8	44	same	kit
-127	0	74	VintageOpenKit	25	Tambourine-Stick	300	6	31	same	kit
+127	0	74	VintageOpenKit	25	Tambourine-Stick	300	6	54	near	perc
 127	0	74	VintageOpenKit	30	Snare-3-VO	278	4	38	same	kit
 127	0	74	VintageOpenKit	20	Hi-Hat-Edge-99-VO	270	26	46	same	kit
 127	0	74	VintageOpenKit	48	Tom-VO-5	245	35	48	same	kit
 127	0	74	VintageOpenKit	19	Hi-Hat-Edge-75-VO	204	30	46	same	kit
 127	0	74	VintageOpenKit	32	Stick-Count-VO	204	47	31	same	kit
-127	0	74	VintageOpenKit	27	Snare-3-no-Rim-VO	201	1	37	same	kit
+127	0	74	VintageOpenKit	27	Snare-3-no-Rim-VO	201	1	38	same	kit
 127	0	74	VintageOpenKit	52	China-Cymbal-PD	124	34	52	same	kit
 127	0	74	VintageOpenKit	70	Maracas	117	1	70	same	perc
 127	0	74	VintageOpenKit	63	Conga-H-Open	113	1	63	same	perc
@@ -2281,7 +2281,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	74	VintageOpenKit	64	Conga-L	74	1	64	same	perc
 127	0	74	VintageOpenKit	50	Tom-VO-6	65	13	45	same	kit
 127	0	74	VintageOpenKit	83	Jingle-Bells	63	1	83	same	perc
-127	0	74	VintageOpenKit	26	Snare-4-no-Rim-VO	57	2	37	same	kit
+127	0	74	VintageOpenKit	26	Snare-4-no-Rim-VO	57	2	38	same	kit
 127	0	74	VintageOpenKit	55	Splash-Cymbal-PD	47	20	55	same	kit
 127	0	74	VintageOpenKit	61	Bongo-L	38	1	61	same	perc
 127	0	74	VintageOpenKit	46	Hi-Hat-Edge-75-VO	18	6	46	same	kit
@@ -2328,8 +2328,8 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	83		96		279	6		?	perc
 127	0	83		31	Snare Soft	271	11	40	near	kit
 127	0	83		100		258	5		?	perc
-127	0	83		34	Open Rim Shot	243	9	37	same	kit
-127	0	83		37	Side Stick	243	9	31	same	kit
+127	0	83		34	Open Rim Shot	243	9	40	near	kit
+127	0	83		37	Side Stick	243	9	37	same	kit
 127	0	83		102		241	7		?	perc
 127	0	83		58	Vibraslap	234	5	58	same	perc
 127	0	83		64	Conga L	225	5	64	same	perc
@@ -2420,11 +2420,11 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	76	JazzBrushExpanded	62	Snare-Brush-Snappy-Off-Edge-Pressed-JB	1199	39	38	near	kit
 127	8	76	JazzBrushExpanded	33	Kick-4-VO	1051	14	36	same	kit
 127	8	76	JazzBrushExpanded	24	Snare-Brush-Swirl-Loop-2-JB	1049	47		no	perc
-127	8	76	JazzBrushExpanded	74	Snare-2-no-Rim-JS	865	12	37	same	kit
+127	8	76	JazzBrushExpanded	74	Snare-2-no-Rim-JS	865	12	38	same	kit
 127	8	76	JazzBrushExpanded	53	Ride-Cymbal-Cup-JB	857	50	53	same	kit
 127	8	76	JazzBrushExpanded	66	Snare-Brush-Mute-Snappy-Off-Edge-Pressed-JB	742	28	38	near	kit
 127	8	76	JazzBrushExpanded	49	Crash-Cymbal-JB-1	735	75	49	same	kit
-127	8	76	JazzBrushExpanded	37	Snare-2-Side-Stick-JS	716	32	31	same	kit
+127	8	76	JazzBrushExpanded	37	Snare-2-Side-Stick-JS	716	32	37	same	kit
 127	8	76	JazzBrushExpanded	28	Snare-Brush-Linear-Sweep-Long-L-JB	709	33	38	near	kit
 127	8	76	JazzBrushExpanded	23	Snare-Brush-Swirl-Loop-1-JB	675	32		no	perc
 127	8	76	JazzBrushExpanded	29	Snare-Brush-Linear-Sweep-Long-R-JB	649	33	38	near	kit
@@ -2487,7 +2487,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	76	JazzBrushExpanded	35	Kick-2-JB	3766	47	36	same	kit
 127	0	76	JazzBrushExpanded	65	Snare-Brush-Mute-Snappy-Off-Pressed-JB	2037	32	38	near	kit
 127	0	76	JazzBrushExpanded	34	Snare-Brush-Pressed-JB	1850	57	38	near	kit
-127	0	76	JazzBrushExpanded	74	Snare-2-no-Rim-JS	1652	19	37	same	kit
+127	0	76	JazzBrushExpanded	74	Snare-2-no-Rim-JS	1652	19	38	same	kit
 127	0	76	JazzBrushExpanded	40	Snare-Brush-with-Shaft-JB	1537	52	38	near	kit
 127	0	76	JazzBrushExpanded	36	Kick-3-JB	1371	19	36	same	kit
 127	0	76	JazzBrushExpanded	61	Snare-Brush-Snappy-Off-Pressed-JB	1027	32	38	near	kit
@@ -2496,7 +2496,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	76	JazzBrushExpanded	24	Snare-Brush-Swirl-Loop-2-JB	930	42		no	perc
 127	0	76	JazzBrushExpanded	62	Snare-Brush-Snappy-Off-Edge-Pressed-JB	882	28	38	near	kit
 127	0	76	JazzBrushExpanded	53	Ride-Cymbal-Cup-JB	817	44	53	same	kit
-127	0	76	JazzBrushExpanded	37	Snare-2-Side-Stick-JS	791	31	31	same	kit
+127	0	76	JazzBrushExpanded	37	Snare-2-Side-Stick-JS	791	31	37	same	kit
 127	0	76	JazzBrushExpanded	23	Snare-Brush-Swirl-Loop-1-JB	773	32		no	perc
 127	0	76	JazzBrushExpanded	44	Hi-Hat-Pedal-Closed-JB	766	12	44	same	kit
 127	0	76	JazzBrushExpanded	49	Crash-Cymbal-JB-1	700	70	49	same	kit
@@ -2555,7 +2555,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	76	JazzBrushExpanded	86	Tom-JS-6	2	1	45	same	kit
 127	0	76	JazzBrushExpanded	5		1	1		?	perc
 127	9	82		12		4771	40		?	perc
-127	9	82		34	Open Rim Shot	3235	39	37	same	kit
+127	9	82		34	Open Rim Shot	3235	39	40	near	kit
 127	9	82		21	Metronome Click	2854	55	33	near	kit
 127	9	82		54	Tambourine	2755	17	54	same	perc
 127	9	82		14	Surdo Open	2518	41	87	same	perc
@@ -2583,7 +2583,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	82		36	Kick	487	4	36	same	kit
 127	9	82		45	Low Tom	423	53	45	same	kit
 127	9	82		19	Finger Snap	350	39	39	near	perc
-127	9	82		37	Side Stick	347	17	31	same	kit
+127	9	82		37	Side Stick	347	17	37	same	kit
 127	9	82		22	Metronome Bell	332	19	34	near	kit
 127	9	82		9		331	2		?	perc
 127	9	82		82	Shaker	273	2	82	same	perc
@@ -2628,7 +2628,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	25	AnalogKit	73	Guiro-Short	735	1	73	same	perc
 127	0	25	AnalogKit	19	Finger-Snap	725	3	39	near	perc
 127	0	25	AnalogKit	39	Hand-Clap	717	4	39	same	perc
-127	0	25	AnalogKit	37	Side-Stick-Analog	605	2	31	same	kit
+127	0	25	AnalogKit	37	Side-Stick-Analog	605	2	37	same	kit
 127	0	25	AnalogKit	40	Snare-Analog-2	453	1	38	same	kit
 127	0	25	AnalogKit	33	Kick	432	1	36	same	kit
 127	0	25	AnalogKit	41	Tom-Analog-1	264	2	41	same	kit
@@ -2786,13 +2786,13 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	81		53	Ride Cymbal Cup	597	19	53	same	kit
 127	9	81		57	Crash Cymbal 2	551	49	57	same	kit
 127	9	81		43	Floor Tom H	539	46	41	same	kit
-127	9	81		37	Side Stick	402	20	31	same	kit
+127	9	81		37	Side Stick	402	20	37	same	kit
 127	9	81		70	Maracas	396	4	70	same	perc
 127	9	81		11		390	3		?	perc
 127	9	81		45	Low Tom	317	46	45	same	kit
 127	9	81		44	Hi-Hat Pedal	312	9	44	same	kit
 127	9	81		39	Hand Clap	299	11	39	same	perc
-127	9	81		34	Open Rim Shot	296	6	37	same	kit
+127	9	81		34	Open Rim Shot	296	6	40	near	kit
 127	9	81		47	Mid Tom L	276	42	41	same	kit
 127	9	81		64	Conga L	235	2	64	same	perc
 127	9	81		19	Finger Snap	164	29	39	near	perc
@@ -3639,19 +3639,19 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	78	JazzStickKit	51	Ride-Cymbal-Tip-JS	3262	32	51	same	kit
 127	9	78	JazzStickKit	21	Hi-Hat-Pedal-Closed-JS	2621	36	44	same	kit
 127	9	78	JazzStickKit	35	Kick-2-JS	1896	20	36	same	kit
-127	9	78	JazzStickKit	38	Snare-2-no-Rim-JS	1795	21	37	same	kit
+127	9	78	JazzStickKit	38	Snare-2-no-Rim-JS	1795	21	38	same	kit
 127	9	78	JazzStickKit	31	Snare-4-JS	1795	19	38	same	kit
 127	9	78	JazzStickKit	33	Kick-5-VM	1201	12	36	same	kit
 127	9	78	JazzStickKit	36	Kick-3-JS	856	9	36	same	kit
-127	9	78	JazzStickKit	34	Snare-2-Open-Rim-JS	835	25	37	same	kit
+127	9	78	JazzStickKit	34	Snare-2-Open-Rim-JS	835	25	40	near	kit
 127	9	78	JazzStickKit	14	Hi-Hat-Edge-00-JS	824	22	42	same	kit
-127	9	78	JazzStickKit	37	Snare-2-Side-Stick-JS	551	25	31	same	kit
+127	9	78	JazzStickKit	37	Snare-2-Side-Stick-JS	551	25	37	same	kit
 127	9	78	JazzStickKit	59	Ride-Cymbal-Real-2	489	10	51	same	kit
 127	9	78	JazzStickKit	15	Hi-Hat-Tip-10-JS	487	17	42	same	kit
 127	9	78	JazzStickKit	49	Crash-Cymbal-JS-1	474	41	49	same	kit
 127	9	78	JazzStickKit	13	Hi-Hat-Tip-00-JS	456	16	42	same	kit
 127	9	78	JazzStickKit	53	Ride-Cymbal-Cup-JS	390	21	53	same	kit
-127	9	78	JazzStickKit	28	Snare-4-no-Rim-JS	361	5	37	same	kit
+127	9	78	JazzStickKit	28	Snare-4-no-Rim-JS	361	5	38	same	kit
 127	9	78	JazzStickKit	18	Hi-Hat-Edge-50-JS	306	27	46	same	kit
 127	9	78	JazzStickKit	45	Tom-JS-3	304	32	45	same	kit
 127	9	78	JazzStickKit	16	Hi-Hat-Edge-10-JS	303	18	42	same	kit
@@ -3674,12 +3674,12 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	78	JazzStickKit	19	Hi-Hat-Edge-75-JS	73	23	46	same	kit
 127	9	78	JazzStickKit	39	Clap-Power	73	3	39	same	perc
 127	9	78	JazzStickKit	55	Splash-Cymbal-JS	67	24	55	same	kit
-127	9	78	JazzStickKit	26	Snare-2-Snappy-Off-no-Rim-JS	58	1	37	same	kit
+127	9	78	JazzStickKit	26	Snare-2-Snappy-Off-no-Rim-JS	58	1	38	same	kit
 127	9	78	JazzStickKit	46	Hi-Hat-Edge-99-JS	25	3	46	same	kit
 127	9	78	JazzStickKit	50	Tom-JS-6	23	9	45	same	kit
 127	9	78	JazzStickKit	40	Snare-2-Snappy-Off-JS	23	5	38	same	kit
-127	9	78	JazzStickKit	25	Snappy-Off-Side-Stick-JS	7	2	31	same	kit
-127	9	78	JazzStickKit	27	Snare-1-no-Rim-JS	2	1	37	same	kit
+127	9	78	JazzStickKit	25	Snappy-Off-Side-Stick-JS	7	2	37	same	kit
+127	9	78	JazzStickKit	27	Snare-1-no-Rim-JS	2	1	38	same	kit
 127	9	78	JazzStickKit	81	Triangle-Open	2	1	81	same	perc
 127	9	78	JazzStickKit	84	Wind-Chime	2	1	84	same	perc
 127	9	78	JazzStickKit	56	Cowbell-2-JB	1	1	56	same	perc
@@ -3769,7 +3769,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	1	StandardKit2	66	Timbale-L	30	1	66	same	perc
 127	0	1	StandardKit2	75	Claves	13	2	75	same	perc
 127	0	1	StandardKit2	55	Splash-Cymbal	13	1	55	same	kit
-127	0	1	StandardKit2	37	Side-Stick	11	1	31	same	kit
+127	0	1	StandardKit2	37	Side-Stick	11	1	37	same	kit
 127	0	1	StandardKit2	57	Crash-Cymbal-2	7	1	57	same	kit
 127	0	1	StandardKit2	49	Crash-Cymbal-1	7	1	49	same	kit
 127	0	1	StandardKit2	58	Vibraslap	5	1	58	same	perc
@@ -3849,7 +3849,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 126	0	42	AfroCubanKit	74	Shekere-1-Tone-AF	41	1	69	near	perc
 126	0	42	AfroCubanKit	71	Shekere-2-Tone-AF	32	1	69	near	perc
 126	0	42	AfroCubanKit	16	Djembe-Slap-AF	26	1		no	perc
-126	0	42	AfroCubanKit	59	Timbale-Lo-Side-Stick-AF	14	1	31	same	kit
+126	0	42	AfroCubanKit	59	Timbale-Lo-Side-Stick-AF	14	1	37	same	kit
 126	0	42	AfroCubanKit	49	Crash-Cymbal-AF	10	2	49	same	kit
 126	0	42	AfroCubanKit	90	Chimes-Down-AF	6	2	84	same	perc
 126	0	42	AfroCubanKit	58	Timbale-Hi-Cask-Tip---Shank-AF	3	1	65	same	perc
@@ -3878,9 +3878,9 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	8	RoomKit	43	Tom-Room-2	44	10	43	same	kit
 127	0	8	RoomKit	84	Bell-Tree	33	12	84	same	perc
 127	0	8	RoomKit	31	Snare-Soft	19	7	40	near	kit
-127	0	8	RoomKit	37	Side-Stick	16	4	31	same	kit
+127	0	8	RoomKit	37	Side-Stick	16	4	37	same	kit
 127	0	8	RoomKit	69	Cabasa	8	1	69	same	perc
-127	0	8	RoomKit	34	Open-Rim-Shot	4	3	37	same	kit
+127	0	8	RoomKit	34	Open-Rim-Shot	4	3	40	near	kit
 127	0	8	RoomKit	30	Castanet	4	1	85	same	perc
 127	0	8	RoomKit	59	Ride-Cymbal-2	3	1	51	same	kit
 127	0	8	RoomKit	52	Chinese-Cymbal	1	1	52	same	kit
@@ -3910,13 +3910,13 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	40	BrushKit	42	Hi-Hat-Closed	188	3	42	same	kit
 127	0	40	BrushKit	47	Tom-Brush-4	134	18	47	near	kit
 127	0	40	BrushKit	46	Hi-Hat-Open	121	19	46	same	kit
-127	0	40	BrushKit	37	Side-Stick	120	4	31	same	kit
+127	0	40	BrushKit	37	Side-Stick	120	4	37	same	kit
 127	0	40	BrushKit	53	Ride-Cymbal-Cup	114	10	53	same	kit
 127	0	40	BrushKit	63	Conga-H-Open	100	1	63	same	perc
 127	0	40	BrushKit	75	Claves	85	1	75	same	perc
 127	0	40	BrushKit	45	Tom-Brush-3	81	19	45	near	kit
 127	0	40	BrushKit	84	Bell-Tree	79	4	84	same	perc
-127	0	40	BrushKit	34	Open-Rim-Shot	64	5	37	same	kit
+127	0	40	BrushKit	34	Open-Rim-Shot	64	5	40	near	kit
 127	0	40	BrushKit	48	Tom-Brush-5	60	14	48	near	kit
 127	0	40	BrushKit	62	Conga-H-Mute	53	1	62	same	perc
 127	0	40	BrushKit	43	Tom-Brush-2	50	15	43	near	kit
@@ -3958,7 +3958,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	68	DubstepKit	17	White-Noise-Down-2	137	1		no	perc
 127	0	68	DubstepKit	56	Cowbell-82P	129	2	56	same	perc
 127	0	68	DubstepKit	41	Tom-T9-1	117	7	41	same	kit
-127	0	68	DubstepKit	37	Rim-Shot-1-DS	112	3	37	same	kit
+127	0	68	DubstepKit	37	Rim-Shot-1-DS	112	3	40	near	kit
 127	0	68	DubstepKit	20	Synth-Scratch-DS	110	4	29	same	perc
 127	0	68	DubstepKit	28	Snare-11-DS	108	2	38	same	kit
 127	0	68	DubstepKit	27	Snare-4-DS	103	2	38	same	kit
@@ -3997,9 +3997,9 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	77	VintageMutedKit	15	Hi-Hat-Tip-10-VM	764	12	42	same	kit
 127	9	77	VintageMutedKit	35	Kick-2-VM	722	7	36	same	kit
 127	9	77	VintageMutedKit	38	Snare-1-VM	635	11	38	same	kit
-127	9	77	VintageMutedKit	28	Snare-2-no-Rim-VM	590	3	37	same	kit
+127	9	77	VintageMutedKit	28	Snare-2-no-Rim-VM	590	3	38	same	kit
 127	9	77	VintageMutedKit	16	Hi-Hat-Edge-10-VM	532	19	42	same	kit
-127	9	77	VintageMutedKit	34	Snare-1-Open-Rim-VM	421	8	37	same	kit
+127	9	77	VintageMutedKit	34	Snare-1-Open-Rim-VM	421	8	40	near	kit
 127	9	77	VintageMutedKit	69	Cabasa	402	2	69	same	perc
 127	9	77	VintageMutedKit	49	Crash-Cymbal-VM-1	366	27	49	same	kit
 127	9	77	VintageMutedKit	18	Hi-Hat-Edge-50-VM	363	23	46	same	kit
@@ -4009,18 +4009,18 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	77	VintageMutedKit	30	Snare-3-VM	199	2	38	same	kit
 127	9	77	VintageMutedKit	57	Crash-Cymbal-VM-2	178	23	57	same	kit
 127	9	77	VintageMutedKit	19	Hi-Hat-Edge-75-VM	170	14	46	same	kit
-127	9	77	VintageMutedKit	37	Snare-1-Side-Stick-VM	163	7	31	same	kit
+127	9	77	VintageMutedKit	37	Snare-1-Side-Stick-VM	163	7	37	same	kit
 127	9	77	VintageMutedKit	39	Clap-Power	151	4	39	same	perc
 127	9	77	VintageMutedKit	41	Tom-VM-1	137	15	41	same	kit
 127	9	77	VintageMutedKit	53	Ride-Cymbal-Cup-VM	134	10	53	same	kit
 127	9	77	VintageMutedKit	22	Hi-Hat-Pedal-Splash	108	10	46	near	kit
 127	9	77	VintageMutedKit	56	Cowbell-1-JB	101	1	56	same	perc
-127	9	77	VintageMutedKit	27	Snare-3-no-Rim-VM	93	1	37	same	kit
+127	9	77	VintageMutedKit	27	Snare-3-no-Rim-VM	93	1	38	same	kit
 127	9	77	VintageMutedKit	43	Tom-VM-2	89	18	43	same	kit
 127	9	77	VintageMutedKit	47	Tom-VM-4	88	18	47	same	kit
 127	9	77	VintageMutedKit	59	Ride-Cymbal-Real-2	87	6	51	same	kit
 127	9	77	VintageMutedKit	32	Stick-Count-VM	71	21	31	same	kit
-127	9	77	VintageMutedKit	25	Tambourine-Stick	71	1	31	same	kit
+127	9	77	VintageMutedKit	25	Tambourine-Stick	71	1	54	near	perc
 127	9	77	VintageMutedKit	20	Hi-Hat-Edge-99-VM	59	11	46	same	kit
 127	9	77	VintageMutedKit	52	China-Cymbal-PD	49	14	52	same	kit
 127	9	77	VintageMutedKit	62	Conga-H-Mute	42	1	62	same	perc
@@ -4176,18 +4176,18 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 126	0	114		68		4	1		?	perc
 127	8	78	JazzStickKit	51	Ride-Cymbal-Tip-JS	2605	26	51	same	kit
 127	8	78	JazzStickKit	21	Hi-Hat-Pedal-Closed-JS	2359	32	44	same	kit
-127	8	78	JazzStickKit	38	Snare-2-no-Rim-JS	2088	17	37	same	kit
+127	8	78	JazzStickKit	38	Snare-2-no-Rim-JS	2088	17	38	same	kit
 127	8	78	JazzStickKit	31	Snare-4-JS	1660	19	38	same	kit
 127	8	78	JazzStickKit	35	Kick-2-JS	1285	14	36	same	kit
 127	8	78	JazzStickKit	33	Kick-5-VM	896	9	36	same	kit
 127	8	78	JazzStickKit	36	Kick-3-JS	790	9	36	same	kit
-127	8	78	JazzStickKit	34	Snare-2-Open-Rim-JS	624	21	37	same	kit
+127	8	78	JazzStickKit	34	Snare-2-Open-Rim-JS	624	21	40	near	kit
 127	8	78	JazzStickKit	14	Hi-Hat-Edge-00-JS	559	21	42	same	kit
-127	8	78	JazzStickKit	28	Snare-4-no-Rim-JS	479	5	37	same	kit
+127	8	78	JazzStickKit	28	Snare-4-no-Rim-JS	479	5	38	same	kit
 127	8	78	JazzStickKit	59	Ride-Cymbal-Real-2	463	10	51	same	kit
 127	8	78	JazzStickKit	49	Crash-Cymbal-JS-1	392	32	49	same	kit
 127	8	78	JazzStickKit	13	Hi-Hat-Tip-00-JS	359	14	42	same	kit
-127	8	78	JazzStickKit	37	Snare-2-Side-Stick-JS	330	18	31	same	kit
+127	8	78	JazzStickKit	37	Snare-2-Side-Stick-JS	330	18	37	same	kit
 127	8	78	JazzStickKit	18	Hi-Hat-Edge-50-JS	327	28	46	same	kit
 127	8	78	JazzStickKit	15	Hi-Hat-Tip-10-JS	290	14	42	same	kit
 127	8	78	JazzStickKit	54	Tambourine	255	3	54	same	perc
@@ -4207,16 +4207,16 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	78	JazzStickKit	32	Stick-Count-VO	66	17	31	same	kit
 127	8	78	JazzStickKit	39	Clap-Power	63	2	39	same	perc
 127	8	78	JazzStickKit	55	Splash-Cymbal-JS	59	20	55	same	kit
-127	8	78	JazzStickKit	26	Snare-2-Snappy-Off-no-Rim-JS	58	1	37	same	kit
+127	8	78	JazzStickKit	26	Snare-2-Snappy-Off-no-Rim-JS	58	1	38	same	kit
 127	8	78	JazzStickKit	48	Tom-JS-5	42	13	48	same	kit
 127	8	78	JazzStickKit	30	Snare-1-JS	27	3	38	same	kit
 127	8	78	JazzStickKit	40	Snare-2-Snappy-Off-JS	21	4	38	same	kit
 127	8	78	JazzStickKit	50	Tom-JS-6	18	7	45	same	kit
 127	8	78	JazzStickKit	42	Hi-Hat-Edge-00-JS	13	1	42	same	kit
 127	8	78	JazzStickKit	46	Hi-Hat-Edge-99-JS	8	2	46	same	kit
-127	8	78	JazzStickKit	25	Snappy-Off-Side-Stick-JS	7	2	31	same	kit
+127	8	78	JazzStickKit	25	Snappy-Off-Side-Stick-JS	7	2	37	same	kit
 127	8	78	JazzStickKit	84	Wind-Chime	3	1	84	same	perc
-127	8	78	JazzStickKit	27	Snare-1-no-Rim-JS	2	1	37	same	kit
+127	8	78	JazzStickKit	27	Snare-1-no-Rim-JS	2	1	38	same	kit
 127	8	78	JazzStickKit	81	Triangle-Open	2	1	81	same	perc
 127	8	78	JazzStickKit	12		1	1		?	perc
 127	8	78	JazzStickKit	56	Cowbell-2-JB	1	1	56	same	perc
@@ -4314,7 +4314,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	86	StudioKit	40	Snare-Studio-L	334	9	38	same	kit
 127	0	86	StudioKit	51	Ride-Cymbal-1	305	7	51	same	kit
 127	0	86	StudioKit	53	Ride-Cymbal-Cup	206	5	53	same	kit
-127	0	86	StudioKit	37	Side-Stick	161	7	31	same	kit
+127	0	86	StudioKit	37	Side-Stick	161	7	37	same	kit
 127	0	86	StudioKit	59	Ride-Cymbal-2	156	3	51	same	kit
 127	0	86	StudioKit	62	Conga-H-Mute	137	3	62	same	perc
 127	0	86	StudioKit	30	Castanet	129	1	85	same	perc
@@ -4338,7 +4338,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	86	StudioKit	60	Bongo-H	21	1	60	same	perc
 127	0	86	StudioKit	84	Bell-Tree	20	6	84	same	perc
 127	0	86	StudioKit	80	Triangle-Mute	16	1	80	same	perc
-127	0	86	StudioKit	34	Open-Rim-Shot	16	2	37	same	kit
+127	0	86	StudioKit	34	Open-Rim-Shot	16	2	40	near	kit
 127	0	86	StudioKit	52	Chinese-Cymbal	8	2	52	same	kit
 127	0	86	StudioKit	29	Snare-Roll	2	1	38	near	kit
 126	8	9		36		759	7		?	perc
@@ -4431,7 +4431,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	77	VintageMutedKit	70	Maracas	789	3	70	same	perc
 127	0	77	VintageMutedKit	15	Hi-Hat-Tip-10-VM	745	15	42	same	kit
 127	0	77	VintageMutedKit	82	Shaker	601	2	82	same	perc
-127	0	77	VintageMutedKit	28	Snare-2-no-Rim-VM	543	3	37	same	kit
+127	0	77	VintageMutedKit	28	Snare-2-no-Rim-VM	543	3	38	same	kit
 127	0	77	VintageMutedKit	51	Ride-Cymbal-Tip-VM	525	9	51	same	kit
 127	0	77	VintageMutedKit	16	Hi-Hat-Edge-10-VM	519	15	42	same	kit
 127	0	77	VintageMutedKit	18	Hi-Hat-Edge-50-VM	506	19	46	same	kit
@@ -4440,15 +4440,15 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	77	VintageMutedKit	33	Kick-4-VM	400	1	36	same	kit
 127	0	77	VintageMutedKit	69	Cabasa	388	2	69	same	perc
 127	0	77	VintageMutedKit	59	Ride-Cymbal-Real-2	336	6	51	same	kit
-127	0	77	VintageMutedKit	34	Snare-1-Open-Rim-VM	309	6	37	same	kit
+127	0	77	VintageMutedKit	34	Snare-1-Open-Rim-VM	309	6	40	near	kit
 127	0	77	VintageMutedKit	30	Snare-3-VM	283	3	38	same	kit
 127	0	77	VintageMutedKit	49	Crash-Cymbal-VM-1	281	21	49	same	kit
 127	0	77	VintageMutedKit	17	Hi-Hat-Edge-25-VM	233	13	42	same	kit
 127	0	77	VintageMutedKit	31	Snare-4-VM	211	2	38	same	kit
 127	0	77	VintageMutedKit	39	Clap-Power	189	5	39	same	perc
-127	0	77	VintageMutedKit	37	Snare-1-Side-Stick-VM	171	7	31	same	kit
+127	0	77	VintageMutedKit	37	Snare-1-Side-Stick-VM	171	7	37	same	kit
 127	0	77	VintageMutedKit	57	Crash-Cymbal-VM-2	144	15	57	same	kit
-127	0	77	VintageMutedKit	25	Tambourine-Stick	113	2	31	same	kit
+127	0	77	VintageMutedKit	25	Tambourine-Stick	113	2	54	near	perc
 127	0	77	VintageMutedKit	53	Ride-Cymbal-Cup-VM	108	7	53	same	kit
 127	0	77	VintageMutedKit	47	Tom-VM-4	103	13	47	same	kit
 127	0	77	VintageMutedKit	64	Conga-L	101	2	64	same	perc
@@ -4550,18 +4550,18 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	78	JazzStickKit	21	Hi-Hat-Pedal-Closed-JS	1982	26	44	same	kit
 127	0	78	JazzStickKit	31	Snare-4-JS	1414	13	38	same	kit
 127	0	78	JazzStickKit	35	Kick-2-JS	1370	13	36	same	kit
-127	0	78	JazzStickKit	38	Snare-2-no-Rim-JS	1242	14	37	same	kit
+127	0	78	JazzStickKit	38	Snare-2-no-Rim-JS	1242	14	38	same	kit
 127	0	78	JazzStickKit	36	Kick-3-JS	673	6	36	same	kit
-127	0	78	JazzStickKit	34	Snare-2-Open-Rim-JS	636	17	37	same	kit
+127	0	78	JazzStickKit	34	Snare-2-Open-Rim-JS	636	17	40	near	kit
 127	0	78	JazzStickKit	33	Kick-5-VM	577	6	36	same	kit
 127	0	78	JazzStickKit	14	Hi-Hat-Edge-00-JS	386	14	42	same	kit
 127	0	78	JazzStickKit	15	Hi-Hat-Tip-10-JS	386	13	42	same	kit
-127	0	78	JazzStickKit	37	Snare-2-Side-Stick-JS	382	16	31	same	kit
+127	0	78	JazzStickKit	37	Snare-2-Side-Stick-JS	382	16	37	same	kit
 127	0	78	JazzStickKit	13	Hi-Hat-Tip-00-JS	364	11	42	same	kit
 127	0	78	JazzStickKit	49	Crash-Cymbal-JS-1	332	28	49	same	kit
 127	0	78	JazzStickKit	30	Snare-1-JS	303	3	38	same	kit
 127	0	78	JazzStickKit	18	Hi-Hat-Edge-50-JS	245	21	46	same	kit
-127	0	78	JazzStickKit	28	Snare-4-no-Rim-JS	227	3	37	same	kit
+127	0	78	JazzStickKit	28	Snare-4-no-Rim-JS	227	3	38	same	kit
 127	0	78	JazzStickKit	57	Crash-Cymbal-JS-2	214	27	57	same	kit
 127	0	78	JazzStickKit	45	Tom-JS-3	189	21	45	same	kit
 127	0	78	JazzStickKit	54	Tambourine	179	2	54	same	perc
@@ -4588,7 +4588,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	78	JazzStickKit	46	Hi-Hat-Edge-99-JS	7	1	46	same	kit
 127	0	78	JazzStickKit	81	Triangle-Open	2	1	81	same	perc
 127	0	78	JazzStickKit	12		1	1		?	perc
-127	0	78	JazzStickKit	25	Snappy-Off-Side-Stick-JS	1	1	31	same	kit
+127	0	78	JazzStickKit	25	Snappy-Off-Side-Stick-JS	1	1	37	same	kit
 127	0	78	JazzStickKit	56	Cowbell-2-JB	1	1	56	same	perc
 126	9	50		62		1315	11		?	perc
 126	9	50		18		996	11		?	perc
@@ -4791,7 +4791,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	77	VintageMutedKit	54	Tambourine	488	3	54	same	perc
 127	8	77	VintageMutedKit	15	Hi-Hat-Tip-10-VM	432	7	42	same	kit
 127	8	77	VintageMutedKit	33	Kick-4-VM	400	1	36	same	kit
-127	8	77	VintageMutedKit	28	Snare-2-no-Rim-VM	351	1	37	same	kit
+127	8	77	VintageMutedKit	28	Snare-2-no-Rim-VM	351	1	38	same	kit
 127	8	77	VintageMutedKit	30	Snare-3-VM	350	4	38	same	kit
 127	8	77	VintageMutedKit	18	Hi-Hat-Edge-50-VM	348	12	46	same	kit
 127	8	77	VintageMutedKit	16	Hi-Hat-Edge-10-VM	326	7	42	same	kit
@@ -4800,12 +4800,12 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	77	VintageMutedKit	62	Conga-H-Mute	240	2	62	same	perc
 127	8	77	VintageMutedKit	49	Crash-Cymbal-VM-1	211	15	49	same	kit
 127	8	77	VintageMutedKit	39	Clap-Power	210	5	39	same	perc
-127	8	77	VintageMutedKit	34	Snare-1-Open-Rim-VM	163	5	37	same	kit
+127	8	77	VintageMutedKit	34	Snare-1-Open-Rim-VM	163	5	40	near	kit
 127	8	77	VintageMutedKit	53	Ride-Cymbal-Cup-VM	141	7	53	same	kit
 127	8	77	VintageMutedKit	41	Tom-VM-1	131	9	41	same	kit
-127	8	77	VintageMutedKit	37	Snare-1-Side-Stick-VM	128	5	31	same	kit
+127	8	77	VintageMutedKit	37	Snare-1-Side-Stick-VM	128	5	37	same	kit
 127	8	77	VintageMutedKit	31	Snare-4-VM	119	2	38	same	kit
-127	8	77	VintageMutedKit	25	Tambourine-Stick	113	2	31	same	kit
+127	8	77	VintageMutedKit	25	Tambourine-Stick	113	2	54	near	perc
 127	8	77	VintageMutedKit	57	Crash-Cymbal-VM-2	101	13	57	same	kit
 127	8	77	VintageMutedKit	56	Cowbell-1-JB	101	1	56	same	perc
 127	8	77	VintageMutedKit	43	Tom-VM-2	100	11	43	same	kit
@@ -4833,7 +4833,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	75	JazzBrushKitComp	38	Snare-Brush-Mute-with-Shaft-JB	725	17	38	near	kit
 127	9	75	JazzBrushKitComp	27	Snare-Brush-Pressed-JB	673	13	38	near	kit
 127	9	75	JazzBrushKitComp	36	Kick-3-JB	621	6	36	same	kit
-127	9	75	JazzBrushKitComp	37	Snare-2-Side-Stick-JS	558	7	31	same	kit
+127	9	75	JazzBrushKitComp	37	Snare-2-Side-Stick-JS	558	7	37	same	kit
 127	9	75	JazzBrushKitComp	31	Snare-Brush-Pressed-Low-Range-Cpt	511	13	38	near	kit
 127	9	75	JazzBrushKitComp	80	Triangle-Mute	503	1	80	same	perc
 127	9	75	JazzBrushKitComp	35	Kick-2-JB	476	6	36	same	kit
@@ -4941,7 +4941,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	71	TrapKit	44	Hi-Hat-Closed-5-TP	377	3	42	same	kit
 127	0	71	TrapKit	46	Hi-Hat-Open-1-TP	338	5	46	same	kit
 127	0	71	TrapKit	19	Finger-Snap-1-TP	312	4	39	near	perc
-127	0	71	TrapKit	37	Rim-Shot-1-TP	236	3	37	same	kit
+127	0	71	TrapKit	37	Rim-Shot-1-TP	236	3	40	near	kit
 127	0	71	TrapKit	82	Hi-Hat-Open-5-TP	183	1	46	same	kit
 127	0	71	TrapKit	20	Finger-Snap-2-TP	167	5	39	near	perc
 127	0	71	TrapKit	25	Snare-4-TP	136	1	38	same	kit
@@ -4977,7 +4977,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	8	75	JazzBrushKitComp	51	Ride-Cymbal-Tip-JB	901	14	51	same	kit
 127	8	75	JazzBrushKitComp	38	Snare-Brush-Mute-with-Shaft-JB	715	15	38	near	kit
 127	8	75	JazzBrushKitComp	36	Kick-3-JB	713	8	36	same	kit
-127	8	75	JazzBrushKitComp	37	Snare-2-Side-Stick-JS	522	8	31	same	kit
+127	8	75	JazzBrushKitComp	37	Snare-2-Side-Stick-JS	522	8	37	same	kit
 127	8	75	JazzBrushKitComp	80	Triangle-Mute	503	1	80	same	perc
 127	8	75	JazzBrushKitComp	25	Snare-Brush-Snappy-Off-Edge-Pressed-JB	478	9	38	near	kit
 127	8	75	JazzBrushKitComp	33	Kick-4-VO	432	5	36	same	kit
@@ -5583,11 +5583,11 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	67	80sR-B-Kit	34	Snare-3-81R	194	3	38	same	kit
 127	0	67	80sR-B-Kit	27	Clap-2-81R	173	1	39	same	perc
 127	0	67	80sR-B-Kit	36	Kick-1-80R	171	3	36	same	kit
-127	0	67	80sR-B-Kit	32	Side-Stick-4-80R	78	1	31	same	kit
-127	0	67	80sR-B-Kit	37	Side-Stick-1-80R	76	2	31	same	kit
+127	0	67	80sR-B-Kit	32	Side-Stick-4-80R	78	1	37	same	kit
+127	0	67	80sR-B-Kit	37	Side-Stick-1-80R	76	2	37	same	kit
 127	0	67	80sR-B-Kit	51	Ride-1-81R	59	2	51	same	kit
 127	0	67	80sR-B-Kit	49	Crash-Cymbal-1-81R	58	3	49	same	kit
-127	0	67	80sR-B-Kit	25	Side-Stick-2-81R	50	1	31	same	kit
+127	0	67	80sR-B-Kit	25	Side-Stick-2-81R	50	1	37	same	kit
 127	0	67	80sR-B-Kit	28	Clap-3-80R	48	1	39	same	perc
 127	0	67	80sR-B-Kit	38	Snare-3-80R	48	1	38	same	kit
 127	0	67	80sR-B-Kit	20	Hi-Hat-1-Open-81R	47	2	46	same	kit
@@ -5602,7 +5602,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	67	80sR-B-Kit	47	Tom-A3-81R	4	2	41	same	kit
 127	0	67	80sR-B-Kit	48	Tom-A2-81R	4	2	41	same	kit
 127	0	67	80sR-B-Kit	53	Ride-Bell-80R	3	1	53	same	kit
-127	0	67	80sR-B-Kit	23	Side-Stick-5-81R	2	2	31	same	kit
+127	0	67	80sR-B-Kit	23	Side-Stick-5-81R	2	2	37	same	kit
 127	0	67	80sR-B-Kit	84	Bell Tree	2	2	84	same	perc
 127	0	67	80sR-B-Kit	46	Hi-Hat-2-Open-81R	2	1	46	same	kit
 127	9	48	SymphonyKit	81	Triangle-Open	936	7	81	same	perc
@@ -5611,7 +5611,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	9	48	SymphonyKit	49	Hand-Cymbal	514	8	49	same	kit
 127	9	48	SymphonyKit	35	Gran-Cassa	493	8	36	near	kit
 127	9	48	SymphonyKit	57	Hand-Cymbal-2	470	9	49	same	kit
-127	9	48	SymphonyKit	34	Open-Rim-Shot	414	1	37	same	kit
+127	9	48	SymphonyKit	34	Open-Rim-Shot	414	1	40	near	kit
 127	9	48	SymphonyKit	30	Castanet	404	1	85	same	perc
 127	9	48	SymphonyKit	29	Snare-Roll	217	9	38	near	kit
 127	9	48	SymphonyKit	52	Chinese-Cymbal	183	5	52	same	kit
@@ -6076,12 +6076,12 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 126	0	106	VocalBeatbox	67	Special-13-Fanfare-1-BB	4	1		?	perc
 126	0	106	VocalBeatbox	68	Special-12-Trumpet-1-BB	4	1		?	perc
 126	0	106	VocalBeatbox	13	Kick-3-Fitubom-2-BB	4	1	36	same	kit
-126	0	106	VocalBeatbox	63	Tom-3-Rim-Click-BB	4	1	33	near	kit
+126	0	106	VocalBeatbox	63	Tom-3-Rim-Click-BB	4	1	37	same	kit
 126	0	106	VocalBeatbox	89	Special-7-Laughter-1-BB	4	1		no	perc
 126	0	106	VocalBeatbox	74	Special-4-Scratch-1-BB	3	1	29	same	perc
-126	0	106	VocalBeatbox	60	Tom-6-Rim-Click-BB	3	1	33	near	kit
-126	0	106	VocalBeatbox	62	Tom-4-Rim-Click-BB	3	1	33	near	kit
-126	0	106	VocalBeatbox	61	Tom-5-Rim-Click-BB	3	1	33	near	kit
+126	0	106	VocalBeatbox	60	Tom-6-Rim-Click-BB	3	1	37	same	kit
+126	0	106	VocalBeatbox	62	Tom-4-Rim-Click-BB	3	1	37	same	kit
+126	0	106	VocalBeatbox	61	Tom-5-Rim-Click-BB	3	1	37	same	kit
 126	0	106	VocalBeatbox	83	Special-16-VScratch-1-BB	3	1	29	same	perc
 126	0	106	VocalBeatbox	41	Tom-6-Classic-1-BB	3	1	41	same	kit
 126	0	106	VocalBeatbox	65	Special-6-Now-BB	2	1		?	perc
@@ -6394,7 +6394,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	70	ElectroKit	18	Kick-6-EK	12	1	36	same	kit
 127	0	70	ElectroKit	27	Clap-6-EK	4	1	39	same	perc
 127	0	70	ElectroKit	76	SFX-2-EK	4	1		no	perc
-127	0	70	ElectroKit	37	Rim-Shot-1-EK	4	1	37	same	kit
+127	0	70	ElectroKit	37	Rim-Shot-1-EK	4	1	40	near	kit
 127	0	70	ElectroKit	28	Snare-1-EK	4	1	38	same	kit
 126	0	75		91		120	2		?	perc
 126	0	75		48		109	2		?	perc
@@ -6520,7 +6520,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 127	0	116		46	Hi-Hat Open	44	1	46	same	kit
 127	0	116		68	Agogo L	33	1	68	same	perc
 127	0	116		38	Snare	31	1	38	same	kit
-127	0	116		37	Side Stick	23	1	31	same	kit
+127	0	116		37	Side Stick	23	1	37	same	kit
 127	0	116		47	Mid Tom L	5	1	41	same	kit
 127	0	116		45	Low Tom	5	1	45	same	kit
 127	0	116		43	Floor Tom H	5	1	41	same	kit
@@ -6647,7 +6647,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 126	8	16		52		1	1		?	perc
 127	8	117		35	Kick Tight	101	1	36	same	kit
 127	8	117		42	Hi-Hat Closed	84	1	42	same	kit
-127	8	117		37	Side Stick	80	1	31	same	kit
+127	8	117		37	Side Stick	80	1	37	same	kit
 127	8	117		46	Hi-Hat Open	78	1	46	same	kit
 127	8	117		101		51	1		?	perc
 127	8	117		38	Snare	50	1	38	same	kit
@@ -6720,7 +6720,7 @@ msb	lsb	program	kit	key	name	notes	styles	gm_key	grade	part
 126	0	110	GospelAdLibs	37		16	1		?	perc
 126	0	110	GospelAdLibs	49	Hoo!	14	1		?	perc
 126	0	110	GospelAdLibs	29		14	1		?	perc
-127	0	24	ElectroKit	34	Open-Rim-Shot	106	1	37	same	kit
+127	0	24	ElectroKit	34	Open-Rim-Shot	106	1	40	near	kit
 127	0	24	ElectroKit	40	Snare-Noisy-3	106	1	38	same	kit
 126	0	77		40		15	1		?	perc
 126	0	77		48		12	1		?	perc

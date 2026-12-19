@@ -120,16 +120,21 @@ def gm_kits(out: Path) -> int:
 
     kits = {}
     for line in table.read_text(encoding="utf-8").splitlines()[1:]:
-        msb, lsb, program, name, key, _, _, _, gm_key, grade, _ = line.split("\t")
+        msb, lsb, program, name, key, keyname, _, _, gm_key, grade, _ = line.split("\t")
+        low = keyname.lower()
+        # brushes: no GM kit has them. A sweep or swirl played as a snare hit is wrong on every beat (the user, 2026-12-19: "alt for
+        # mye skarptromme"): left out. A brush stroke becomes the snare well under a stick's level.
+        if re.search(r"swirl|sweep", low):
+            continue
         if gm_key and grade in ("same", "near"):
-            kits.setdefault((int(msb), int(lsb), int(program), name), {})[int(key)] = int(gm_key)
+            kits.setdefault((int(msb), int(lsb), int(program), name), {})[int(key)] = (int(gm_key), -10.0 if "brush" in low else 0.0)
     lines = ["# A GM stand-in for every drum kit the arranger styles use, at the kit's own bank and program: each key plays the GM",
              "# kit's sound for it (docs/kit-keys.tsv). Written by tools/make_gm_pack.py. A sampled kit at the same address, read later, wins.",
              "$GM = GM", ""]
     for (msb, lsb, program, name), keys in sorted(kits.items()):
         title = f"{msb:03}-{lsb:03}-{program:03} {name or 'Kit'}"
         body = [f"// {title}: the GM kit's sounds on this kit's keys (TommyRompler's GM set)"]
-        for key, gm_key in sorted(keys.items()):
+        for key, (gm_key, trim) in sorted(keys.items()):
             for r in source:
                 if not covers(r, gm_key):
                     continue
@@ -137,6 +142,8 @@ def gm_kits(out: Path) -> int:
                 opcodes = {k: v for k, v in r.items() if k not in ("key", "lokey", "hikey", "pitch_keycenter")}
                 # the same pitch as on the GM key: the centre moves with the key
                 opcodes = {"key": str(key), "pitch_keycenter": str(key - (gm_key - center)), **opcodes}
+                if trim:
+                    opcodes["volume"] = f"{float(re.match(r'-?[\d.]+', opcodes.get('volume', '0'))[0]) + trim:g}"
                 body.append("<region> " + " ".join(f"{k}={v}" for k, v in opcodes.items() if k != "sample") + f" sample={opcodes['sample']}")
         (gm.parent / f"Kit {title}.sfz").write_text("\n".join(body) + "\n", encoding="utf-8", newline="\n")
         lines.append(f"drums {msb} {lsb} {program}\t$GM/Drums/Kit {title}.sfz")

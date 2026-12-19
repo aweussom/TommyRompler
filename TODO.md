@@ -68,3 +68,13 @@ Played already: the pianos (CFX, C7, Upright: TommyPiano), Suitcase (TommyEPiano
 A Mega Voice is one voice with its playing techniques in velocity zones, and noises above key 95. Only a sample set of the Genos voice
 itself plays that faithfully; a free stand-in plays the notes. Until then: GM sounds by category (SF2 reader and GeneralUser GS, above).
 
+
+## Far ahead: HALion as an export target (2026-12-19, not now)
+
+The engine stays here. HALion would only be an extra place to play the same voices, for people who want its effects and editing.
+- What the Lua API (HALion 7, not the free Sonic) gives: `Program()`, `Layer()`, `Zone()`, `zone:setParameter("SampleOsc.Filename" / Rootkey / loop)`,
+  round robin via the "Layer Alternate" MIDI module, `savePreset(file, layer, "H7"|"HS", "program")`. File access only under Documents\Steinberg.
+- The plan if it comes: a Python step turns each SFZ into a table and FLAC into WAV; a Lua script in HALion builds one program per voice.
+- Holes: `savePreset` saves a layer or program, never a multi (Slot Rack); no documented way to set a slot's MIDI channel from a script;
+  no command line, so no headless render for tests; Library Creator (VST Sound) has no script API; SFZ import and FLAC likely unsupported.
+- Bank/program select by MSB/LSB would have to be rewritten in Lua.

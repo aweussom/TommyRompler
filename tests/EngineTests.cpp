@@ -378,6 +378,41 @@ TEST_CASE ("Every VSCO 2 CE instrument reads with nothing left out and every sam
     CHECK (files == 75);
 }
 
+TEST_CASE ("The library that ships names only instruments it holds: every one reads, with every sample there, as many as from the sources")
+{
+    // the maps in library/ point at the GM bank and VSCO beside the instruments' folder; the shipped copy holds what they use, as FLAC
+    const juce::File shipped (TOMMYROMPLER_SHIPPED);
+    REQUIRE (shipped.getChildFile ("made").existsAsFile());
+    ts::Library library, sources;
+    library.add (shipped.getFullPathName().toStdString());
+    sources.add (juce::File (__FILE__).getParentDirectory().getSiblingFile ("library").getFullPathName().toStdString());
+    for (const auto& problem : library.problems())
+        FAIL_CHECK (problem);
+    const auto items = library.items();
+    CHECK (items.size() == sources.items().size());
+    CHECK (items.size() > 150);
+    std::set<std::string> read;
+    for (const auto& item : items)
+    {
+        INFO (item.address.text() << " " << item.sfz);
+        REQUIRE (juce::File (juce::String::fromUTF8 (item.sfz.c_str())).isAChildOf (shipped));
+        if (!read.insert (item.sfz).second)
+            continue;
+        const auto instrument = ts::readSfz (item.sfz);
+        CHECK (instrument.errors.empty());
+        CHECK (!instrument.regions.empty());
+        for (const auto& r : instrument.regions)
+            if (r.sample.rfind ("*", 0) != 0)
+            {
+                INFO (r.sample);
+                CHECK (juce::File (juce::String::fromUTF8 (r.sample.c_str())).existsAsFile());
+            }
+    }
+    // a kit at the keyboard's own addresses plays a GM kit when no sampled kit is installed, never silence
+    CHECK (!library.find ({ 127, 8, 73 }, true).empty());
+    CHECK (!library.find ({ 127, 0, 0 }, true).empty());
+}
+
 namespace
 {
 /** A folder of instruments for the tests: each SFZ a sine at its own level, so the level tells which one plays. */

@@ -1,5 +1,7 @@
 # Open
 
+- First release with the GM set inside (2026-12-19). Percussion kits at bank 126 (the styles' PopPercKit is in 145 of them) are silent
+  without the sampled kits: a GM stand-in would need the keys mapped.
 - Listen to the GM stop-gap (listening page, 2026-12-18) and choose per program between the Discord bank and VSCO by ear; the
   Discord bank's Shanai (111) names no samples, its SitarSliding misses files, and a few opcodes are not played (pitcheg, eg06, fileg,
   fil_random). SF2 reads the generators of the specification but no modulators; its velocity curve is SFZ's (velocity squared).

@@ -7,7 +7,9 @@
   drum-setup SysEx as key gains, the kit handling, the XG address map. Tables the user or we made (the user's own `.ins` voice list, maps
   and .json generated from it) may be committed and shared (the user, 2026-12-18: no manufacturer PDFs, but .ins files the user made are
   fine). What never goes into the repository, a release or to anybody: the manufacturer's PDFs (a user fetches them), other people's files,
-  and the keyboard's sounds (sampled kits and voices). The keyboard is not named in this repository.
+  and the keyboard's sounds (sampled kits and voices). The README does not name the keyboard (the user, 2026-12-19); other files may.
+- The plug-in ships a GM set (`tools/make_gm_pack.py`, made while building from the Discord GM bank and VSCO 2 CE): free samples
+  (CC0, CC BY) only, never anything sampled from the keyboard. A test reads every instrument of it.
 - An opcode the parser does not know is listed (`Instrument::unknown`), never silently dropped.
 - Audio thread: `Player::render` and the MIDI calls allocate nothing. `load` and `prepare` happen with the audio stopped.
 - CC120, CC121 and CC123 act at once; nothing is kept from one song to the next (a host seeking sends them, then the whole state).

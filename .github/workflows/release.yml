@@ -1,4 +1,6 @@
 # Builds TommyRompler on GitHub with TommyCommon's workflow: a tag v1.2.3 makes that release; "Run workflow" only builds, to try.
+# The library inside the plug-in is made while building, from the Discord SFZ GM Bank and the VSCO 2 CE folders the maps use
+# (tools/make_gm_pack.py; Python and ffmpeg): nothing of them is kept in this repository.
 name: release
 on:
   push:
@@ -9,5 +11,9 @@ jobs:
     uses: aweussom/TommyCommon/.github/workflows/plugin.yml@main
     with:
       folder: sampler/TommyRompler
+      python: true
+      checkouts: |
+        ext/Discord-SFZ-GM-Bank sfzinstruments/Discord-SFZ-GM-Bank
+        ext/vsco2ce/VSCO-2-CE-1.1.0 sgossner/VSCO-2-CE 1.1.0 Brass Keys/Organ Percussion Strings Woodwinds
     permissions:
       contents: write

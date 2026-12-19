@@ -35,10 +35,28 @@ target_compile_options(rompler PRIVATE /utf-8 /Zc:__cplusplus /arch:AVX2)
 target_compile_definitions(rompler PRIVATE _USE_MATH_DEFINES NOMINMAX JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_STANDALONE_APPLICATION=1)
 target_link_libraries(rompler PRIVATE SamplerEngine juce::juce_audio_formats juce::juce_recommended_config_flags)
 
+# the library that ships inside the plug-in (Contents/Resources/library): the maps in library/ with every instrument they name, from the
+# Discord SFZ GM Bank and VSCO 2 CE beside the instruments' folder (fetched by the release workflow; ffmpeg makes FLAC; ~440 MB, a minute)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(gm_library "${CMAKE_CURRENT_BINARY_DIR}/library")
+file(GLOB gm_maps CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/library/*.tsv")
+add_custom_command(OUTPUT "${gm_library}/made"
+  COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/tools/make_gm_pack.py" "${gm_library}"
+  COMMAND ${CMAKE_COMMAND} -E touch "${gm_library}/made"
+  DEPENDS tools/make_gm_pack.py ${gm_maps} COMMENT "Making the GM library" VERBATIM)
+add_custom_target(gm_library DEPENDS "${gm_library}/made")
+add_dependencies(TommyRompler_VST3 gm_library)
+add_custom_command(TARGET TommyRompler_VST3 POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E rm -rf "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library"
+  COMMAND ${CMAKE_COMMAND} -E copy_directory "${gm_library}" "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library"
+  COMMAND ${CMAKE_COMMAND} -E rm -f "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library/made" VERBATIM)
+
 include(FetchContent)
 FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.8.1 GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(Catch2)
 add_executable(Tests tests/EngineTests.cpp "${TOMMY_COMMON}/tests/Main.cpp")
 target_link_libraries(Tests PRIVATE Plugin Catch2::Catch2)
-target_compile_definitions(Tests PRIVATE JucePlugin_Name="TommyRompler" JUCE_STANDALONE_APPLICATION=0 JUCE_MODAL_LOOPS_PERMITTED=1)
+target_compile_definitions(Tests PRIVATE JucePlugin_Name="TommyRompler" JUCE_STANDALONE_APPLICATION=0 JUCE_MODAL_LOOPS_PERMITTED=1
+  TOMMYROMPLER_SHIPPED="${gm_library}")
+add_dependencies(Tests gm_library)
 add_dependencies(TommyRompler_VST3 rompler) # built with the plug-in

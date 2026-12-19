@@ -1,5 +1,12 @@
 # Open
 
+- Drum kits by key (2026-12-19): `docs/kit-keys.tsv` (`tools/kit_keys.py`, from 4,738 factory styles of the current model and its
+  predecessors and siblings, 5.6 M drum notes): per kit and key the notes, the styles, the GM key that stands in and how well. Of all
+  notes: 77.7 % the same instrument in GM's keys 27-87, 8.4 % a near stand-in, 2.6 % none (loop elements, darbuka, cajon, djembe, SFX),
+  11.4 % not known (SFX kits at 126/8, not sampled, no names). The part column: kit pieces (kick, snare, toms, hi-hat, cymbals) any
+  GM-mapped drum instrument can play; perc for the rest. Next: GM kits remapped per keyboard kit in the GM set; the gaps from generated
+  one-shots or a friend's percussion (the user, 2026-12-19). JJazzLab plays the kit pieces on a GM-mapped drum plug-in when one is
+  installed (its own choice) and the rest here.
 - First release with the GM set inside (2026-12-19). Percussion kits at bank 126 (the styles' PopPercKit is in 145 of them) are silent
   without the sampled kits: a GM stand-in would need the keys mapped.
 - Listen to the GM stop-gap (listening page, 2026-12-18) and choose per program between the Discord bank and VSCO by ear; the

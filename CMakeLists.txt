@@ -46,6 +46,8 @@ add_custom_command(OUTPUT "${gm_library}/made"
   DEPENDS tools/make_gm_pack.py ${gm_maps} docs/kit-keys.tsv COMMENT "Making the GM library" VERBATIM)
 add_custom_target(gm_library DEPENDS "${gm_library}/made")
 add_dependencies(TommyRompler_VST3 gm_library)
+# the copies below run after a link only: a new library or kit table must relink the plug-in, or the bundle keeps the old ones (it did, 2026-12-19)
+set_property(TARGET TommyRompler_VST3 APPEND PROPERTY LINK_DEPENDS "${gm_library}/made" "${CMAKE_CURRENT_SOURCE_DIR}/docs/kit-keys.tsv")
 add_custom_command(TARGET TommyRompler_VST3 POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E rm -rf "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library"
   COMMAND ${CMAKE_COMMAND} -E copy_directory "${gm_library}" "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library"

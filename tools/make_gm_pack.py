@@ -82,6 +82,69 @@ def used_files(sfz: Path, base: Path, seen: set):
         seen.add((base / default / name).resolve())
 
 
+def regions(sfz: Path):
+    """The regions of an SFZ, each with its group's opcodes under its own: [{opcode: value}]. Headers other than group and region
+    (control, global) are not used by the GM kit."""
+    text = re.sub(r"//.*", "", sfz.read_text(encoding="utf-8", errors="replace"))
+    out, group, current = [], {}, None
+    for token in re.finditer(r"<(\w+)>|([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)(?=\s+[A-Za-z_][A-Za-z0-9_]*\s*=|\s*<|\s*$)", text, re.M):
+        if token[1]:
+            if token[1] == "group":
+                group, current = {}, None
+            elif token[1] == "region":
+                current = dict(group)
+                out.append(current)
+            else:
+                current = None
+            continue
+        (current if current is not None else group)[token[2]] = token[3].strip()
+    return out
+
+
+def gm_kits(out: Path) -> int:
+    """One drum kit for each keyboard kit address in docs/kit-keys.tsv, made of the GM kit's own regions: each key plays its GM
+    stand-in (same or near), as it sounds on the GM key; a key with none is left out. Written beside the GM kit, with a map."""
+    table = ROOT / "docs" / "kit-keys.tsv"
+    gm = out / "GM" / "Drums" / "001-Standard Kit.sfz"
+    if not table.exists() or not gm.exists():
+        return 0
+    source = regions(gm)
+
+    def num(value):  # the digits it starts with: the GM kit has "hikey=72offset=320" on one line
+        return int(re.match(r"-?\d+", value)[0])
+
+    def covers(r, key):
+        if "key" in r:
+            return num(r["key"]) == key
+        return num(r.get("lokey", "0")) <= key <= num(r.get("hikey", "127"))
+
+    kits = {}
+    for line in table.read_text(encoding="utf-8").splitlines()[1:]:
+        msb, lsb, program, name, key, _, _, _, gm_key, grade, _ = line.split("\t")
+        if gm_key and grade in ("same", "near"):
+            kits.setdefault((int(msb), int(lsb), int(program), name), {})[int(key)] = int(gm_key)
+    lines = ["# A GM stand-in for every drum kit the arranger styles use, at the kit's own bank and program: each key plays the GM",
+             "# kit's sound for it (docs/kit-keys.tsv). Written by tools/make_gm_pack.py. A sampled kit at the same address, read later, wins.",
+             "$GM = GM", ""]
+    for (msb, lsb, program, name), keys in sorted(kits.items()):
+        title = f"{msb:03}-{lsb:03}-{program:03} {name or 'Kit'}"
+        body = [f"// {title}: the GM kit's sounds on this kit's keys (TommyRompler's GM set)"]
+        for key, gm_key in sorted(keys.items()):
+            for r in source:
+                if not covers(r, gm_key):
+                    continue
+                center = num(r.get("pitch_keycenter", r.get("key", "60")))
+                opcodes = {k: v for k, v in r.items() if k not in ("key", "lokey", "hikey", "pitch_keycenter")}
+                # the same pitch as on the GM key: the centre moves with the key
+                opcodes = {"key": str(key), "pitch_keycenter": str(key - (gm_key - center)), **opcodes}
+                body.append("<region> " + " ".join(f"{k}={v}" for k, v in opcodes.items() if k != "sample") + f" sample={opcodes['sample']}")
+        (gm.parent / f"Kit {title}.sfz").write_text("\n".join(body) + "\n", encoding="utf-8", newline="\n")
+        lines.append(f"drums {msb} {lsb} {program}\t$GM/Drums/Kit {title}.sfz")
+        lines.append(f"label {msb} {lsb} {program}\tDrum Kit\tGM stand-in\t{name or title}")
+    (out / "gm-kits.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return len(kits)
+
+
 def main():
     out = Path(sys.argv[1]).resolve()
     for attempt in range(10):  # a virus scanner may hold a file just written for a moment
@@ -151,8 +214,9 @@ def main():
         if pattern:
             text = pattern.sub(lambda m: converted[m.group(0).lower()], text)
         sfz.write_text(text, encoding="utf-8", newline="")
+    kits = gm_kits(out)
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
-    print(f"{out}: {len(jobs)} to FLAC, {len(copies)} copied, {size / 2**20:.0f} MB")
+    print(f"{out}: {len(jobs)} to FLAC, {len(copies)} copied, {kits} keyboard kits from the GM kit, {size / 2**20:.0f} MB")
 
 
 if __name__ == "__main__":

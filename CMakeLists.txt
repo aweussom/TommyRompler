@@ -43,13 +43,16 @@ file(GLOB gm_maps CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/library/*.tsv")
 add_custom_command(OUTPUT "${gm_library}/made"
   COMMAND Python3::Interpreter "${CMAKE_CURRENT_SOURCE_DIR}/tools/make_gm_pack.py" "${gm_library}"
   COMMAND ${CMAKE_COMMAND} -E touch "${gm_library}/made"
-  DEPENDS tools/make_gm_pack.py ${gm_maps} COMMENT "Making the GM library" VERBATIM)
+  DEPENDS tools/make_gm_pack.py ${gm_maps} docs/kit-keys.tsv COMMENT "Making the GM library" VERBATIM)
 add_custom_target(gm_library DEPENDS "${gm_library}/made")
 add_dependencies(TommyRompler_VST3 gm_library)
 add_custom_command(TARGET TommyRompler_VST3 POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E rm -rf "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library"
   COMMAND ${CMAKE_COMMAND} -E copy_directory "${gm_library}" "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library"
-  COMMAND ${CMAKE_COMMAND} -E rm -f "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library/made" VERBATIM)
+  COMMAND ${CMAKE_COMMAND} -E rm -f "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library/made"
+  # the kit table for hosts that split a drum part (JJazzLab: kit pieces to a GM-mapped drum plug-in, the rest here); read at run time
+  COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/docs/kit-keys.tsv"
+    "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/TommyRompler-kit-keys.tsv" VERBATIM)
 
 include(FetchContent)
 FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.8.1 GIT_SHALLOW TRUE)

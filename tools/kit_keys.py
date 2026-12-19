@@ -73,7 +73,7 @@ RULES = [
     (r"stick.?count|count|sticks?\b|stick-real|stick click", 31, "same"),
     (r"metronome.*bell|seq click h", 34, "near"), (r"metronome|click", 33, "near"),
     (r"hi.?q", 27, "same"), (r"whip", 28, "same"),
-    (r"finger.?snap|snap", 39, "near"),
+    (r"finger.?snap|\\bsnap\\b", 39, "near"),
     (r"castanet", 85, "same"),
     (r"side.?stick|cross.?stick|rim.?click|rim-real|\brim\b", 37, "same"),
     (r"open.?rim|rim.?shot|rimshot", 38, "near"),
@@ -99,17 +99,24 @@ RULES = [
     (r"cuica.*(mute)", 78, "same"), (r"cuica", 79, "same"),
     (r"triangle.*(mute|close)", 80, "same"), (r"triangle", 81, "same"),
     (r"jingle|sleigh", 83, "same"), (r"bell.?tree|wind.?chime|chime|mark.?tree", 84, "same"),
-    (r"clap|palmas|handclap", 39, "near"),
+    (r"palmas", 39, "near"), (r"clap", 39, "same"),
     (r"reverse|noise|sfx|zap|laser|explos|gun|siren|phone|door|car\b|train|wind|rain|thunder|applause|bird|dog|heart|fret|guitar|orch|stab", None, "no"),
 ]
 
 
+BRUSH = r"brush|swirl|vintage.?(tap|slap)"
+
+
 def grade(name):
     low = name.lower().replace("_", " ")
+    brushed = re.search(BRUSH, low) is not None
     for pattern, key, g in RULES:
+        if pattern == BRUSH:
+            continue
         if re.search(pattern, low):
-            return key, g
-    return None, "?"
+            # a brush stroke plays the drum or cymbal it is on, but no GM kit has brushes: near at best
+            return key, ("near" if brushed and g == "same" else g)
+    return (38, "near") if brushed else (None, "?")
 
 
 def key_names(folder):
@@ -174,6 +181,27 @@ def main():
             lines.append(f"{kit[0]}\t{kit[1]}\t{kit[2]}\t{kitname}\t{key}\t{name or ''}\t{n}\t{len(used[kit][key])}\t{gm or ''}\t{g}\t{part}")
     out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"{count} styles, {len(notes)} kits, {len(lines) - 1} keys -> {out}")
+    wanted(out)
+
+
+def wanted(table: Path):
+    """drum-sounds-wanted.tsv beside the table: every named sound GM has no stand-in for, or only a near one, by notes; the
+    articulation suffixes and numbers taken off, so one sound on several kits is one line."""
+    rows = [dict(zip(lines[0].split("\t"), line.split("\t"))) for lines in [table.read_text(encoding="utf-8").splitlines()]
+            for line in lines[1:]]
+    total = sum(int(r["notes"]) for r in rows)
+    want = defaultdict(lambda: [0, 0, set(), set(), set()])
+    for r in rows:
+        if r["grade"] not in ("no", "near") or not r["name"]:
+            continue
+        base = re.sub(r"-v?\d+$", "", re.sub(r"-(PP|AF|BR|PD|VO|SC|RD|AC)$", "", r["name"]))
+        w = want[base]
+        w[0] += int(r["notes"]); w[1] = max(w[1], int(r["styles"])); w[2].add(f'{r["msb"]}/{r["lsb"]}/{r["program"]}')
+        w[3].add(r["grade"]); w[4].add(r["gm_key"])
+    out = ["sound\tgrade\tnotes\tshare\tstyles (most on one kit)\tkits\tGM stand-in today"]
+    for name, (n, styles, kits, grades, gm) in sorted(want.items(), key=lambda kv: -kv[1][0]):
+        out.append(f"{name}\t{'/'.join(sorted(grades))}\t{n}\t{100 * n / total:.2f} %\t{styles}\t{len(kits)}\t{' '.join(sorted(k for k in gm if k))}")
+    (table.parent / "drum-sounds-wanted.tsv").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

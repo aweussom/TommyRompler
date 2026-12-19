@@ -389,7 +389,7 @@ TEST_CASE ("The library that ships names only instruments it holds: every one re
     for (const auto& problem : library.problems())
         FAIL_CHECK (problem);
     const auto items = library.items();
-    CHECK (items.size() == sources.items().size());
+    CHECK (items.size() > sources.items().size()); // and the GM stand-ins for the keyboard's kits (gm-kits.tsv)
     CHECK (items.size() > 150);
     std::set<std::string> read;
     for (const auto& item : items)
@@ -408,9 +408,19 @@ TEST_CASE ("The library that ships names only instruments it holds: every one re
                 CHECK (juce::File (juce::String::fromUTF8 (r.sample.c_str())).existsAsFile());
             }
     }
-    // a kit at the keyboard's own addresses plays a GM kit when no sampled kit is installed, never silence
+    // a kit at the keyboard's own addresses plays a GM kit when no sampled kit is installed, never silence; the percussion kits
+    // (bank 126) too: each has its own stand-in, its keys on the GM kit's sounds
     CHECK (!library.find ({ 127, 8, 73 }, true).empty());
     CHECK (!library.find ({ 127, 0, 0 }, true).empty());
+    const auto perc = library.find ({ 126, 8, 45 }, true);
+    CHECK (juce::String::fromUTF8 (perc.c_str()).contains ("126-008-045"));
+    const auto kit = ts::readSfz (perc);
+    std::set<int> keys;
+    for (const auto& r : kit.regions)
+        keys.insert (r.lokey);
+    CHECK (keys.count (55) == 1); // the tambourine, its most played key
+    CHECK (keys.count (69) == 1); // a shaker
+    CHECK (keys.size() > 40);
 }
 
 namespace

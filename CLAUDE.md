@@ -10,6 +10,9 @@
   and the keyboard's sounds (sampled kits and voices). The README does not name the keyboard (the user, 2026-12-19); other files may.
 - The plug-in ships a GM set (`tools/make_gm_pack.py`, made while building from the Discord GM bank and VSCO 2 CE): free samples
   (CC0, CC BY) only, never anything sampled from the keyboard. A test reads every instrument of it.
+- `Contents/Resources/TommyRompler-kit-keys.tsv` (= `docs/kit-keys.tsv`) is read by the JJazzLab fork at run time to split a drum
+  part (kit pieces with grade same/near to a GM-mapped drum plug-in, the rest here): its column names and order stay; new columns go at
+  the end. The GM set has a stand-in kit at every kit address in it (`gm-kits.tsv`, made from the table).
 - An opcode the parser does not know is listed (`Instrument::unknown`), never silently dropped.
 - Audio thread: `Player::render` and the MIDI calls allocate nothing. `load` and `prepare` happen with the audio stopped.
 - CC120, CC121 and CC123 act at once; nothing is kept from one song to the next (a host seeking sends them, then the whole state).

@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
-"""Writes library/gm-discord.tsv: every GM program and kit from the Discord SFZ GM Bank, under the addresses a Genos style uses.
+"""Writes library/gm-discord.tsv: every GM program and kit from the Discord SFZ GM Bank, under the addresses an arranger style uses.
 
-Usage: python tools/make_gm_map.py <genos103.ins>
+Usage: python tools/make_gm_map.py <voices.ins>
 
-- Bank MSB 0 (GM, XG) and 104 (Genos' own voices) keep GM's program numbers: program N plays the bank's program N.
+- Bank MSB 0 (GM, XG) and 104 (the arranger keyboard's own voices) keep GM's program numbers: program N plays the bank's program N.
 - Bank MSB 8 (Mega Voices) numbers its voices otherwise: each is given the GM program of its kind, read from its name and category in the
   user's voice list (a Cakewalk .ins; bank = MSB * 128 + LSB). A stop-gap until the voices are sampled.
 - Drums: the GM kits for MSB 0 only. Yamaha's kits (126, 127) come from sampled kits; the library falls back to those, not to these.

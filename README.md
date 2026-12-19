@@ -1,7 +1,7 @@
 # TommyRompler
 
 Plays sample sets by bank and program, as a VST3 for Windows 11: one MIDI channel of a GM/XG synth, one copy per track. Made to play the
-Genos styles JJazzLab sends, in place of FluidSynth. It records nothing; the Genos sampling robot is a project of its own.
+arranger styles JJazzLab sends, in place of FluidSynth. It records nothing; the sampling robot is a project of its own.
 
 - Bank select (CC0, CC32) and program choose the instrument; drums on channels 9 and 10, and for bank 126 or 127 (the parameter Mode
   can force melodic or drums).
@@ -12,8 +12,8 @@ Genos styles JJazzLab sends, in place of FluidSynth. It records nothing; the Gen
   A map line may name `x.sf2` (the preset of the same bank and program in it, else bank 0, or 128 for drums) or `x.sf2@bank/program`.
   Maps in a folder are read in name order; of two equal lines the later wins.
 - The library in the bundle (`library/`): `gm-discord.tsv`, the [Discord SFZ GM Bank](https://github.com/sfzinstruments/Discord-SFZ-GM-Bank)
-  (CC0 and CC BY) for every GM program and kit, also under Genos' banks 104 (GM's numbers) and 8 (Mega Voices, by their kind:
-  `tools/make_gm_map.py` from the user's `genos103.ins`); then `gm-vsco.tsv`, VSCO 2 CE where it has the instrument. A stop-gap for the
+  (CC0 and CC BY) for every GM program and kit, also under the arranger keyboard's banks 104 (GM's numbers) and 8 (Mega Voices, by their kind:
+  `tools/make_gm_map.py` from the user's own `.ins` voice list); then `gm-vsco.tsv`, VSCO 2 CE where it has the instrument. A stop-gap for the
   JJazzLab fork until the voices are sampled: Yamaha's kits come from sampled kits, which a GM kit never stands in for. Both banks
   live at `../../ext` (`git clone https://github.com/sfzinstruments/Discord-SFZ-GM-Bank` there).
 - An instrument is read on a thread of its own when the program changes; offline, before the next sound, so nothing is lost.

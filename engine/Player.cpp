@@ -127,7 +127,7 @@ Player::Voice& Player::freeVoice()
 void Player::start (const Loaded& l, int key, int velocity, double gain)
 {
     const Region& r = l.r;
-    if (r.group != 0) // what this one shuts off: other keys only; a key struck again rings on under itself, as on the Genos
+    if (r.group != 0) // what this one shuts off: other keys only; a key struck again rings on under itself, as on the arranger keyboard
         for (auto& v : voices_)
             if (v.stage != Stage::Done && v.region != nullptr && v.region->r.offBy == r.group && !v.released && v.key != key)
             {

@@ -1,5 +1,5 @@
 # GM programs (from 0) played by VSCO 2 Community Edition (CC0, github.com/sgossner/VSCO-2-CE), where it has the instrument.
-# Bank MSB 0 (GM, XG) and 104 (Genos' own voices), which keep GM's programs. Read after gm-discord.tsv, so where VSCO has the
+# Bank MSB 0 (GM, XG) and 104 (the arranger keyboard's own voices), which keep GM's programs. Read after gm-discord.tsv, so where VSCO has the
 # instrument it plays, and the GM bank everywhere else; the GM bank's grand is the piano.
 # VSCO lives beside the instruments' folder, at ext/vsco2ce.
 $VSCO = ../../../../ext/vsco2ce/VSCO-2-CE-1.1.0

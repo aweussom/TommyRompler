@@ -24,7 +24,7 @@
 
 ## What sampled Yamaha voices need from the engine (measured 2026-12-18; not urgent)
 
-The user will sample about 167 Genos voices. A survey of 2,928 factory styles (Genos, Genos 2, PSR-SX900/SX920, Tyros 5, drums left out)
+The user will sample about 167 of the keyboard's voices. A survey of 2,928 factory styles (the current model, its predecessors and siblings, drums left out)
 shows what playing them back takes. Done marks what the engine has today.
 
 1. Velocity zones that choose a playing style (Mega Voice): 82 voices, 5.6 M notes, about 10 of 16 bands of 8 used per voice. A zone is
@@ -41,10 +41,10 @@ shows what playing them back takes. Done marks what the engine has today.
    CC73 attack and CC72 release as XG envelope offsets: **missing**. CC1 modulation on organs and woodwinds: **missing**. CC64 never
    appears inside the patterns.
 
-## What the Genos styles play, and what is missing (2026-12-18)
+## What the arranger styles play, and what is missing (2026-12-18)
 
-`docs/genos-style-voices.tsv`: every voice on the accompaniment channels 9-16 of the 550 Genos factory styles, by how many styles use it
-and how many notes it plays (1.77 million notes, 639 voices; read from each style's first track, names from the user's `genos103.ins`).
+`docs/arranger-style-voices.tsv`: every voice on the accompaniment channels 9-16 of the keyboard's 550 factory styles, by how many styles use it
+and how many notes it plays (1.77 million notes, 639 voices; read from each style's first track, names from the user's own `.ins` voice list).
 The voices the player plays are not in styles and are left out (the user: "irrelevant for now").
 
 Played already: the pianos (CFX, C7, Upright: TommyPiano), Suitcase (TommyEPiano), the organs (TommyOrgan), and the kits sampled so far
@@ -65,7 +65,7 @@ Played already: the pianos (CFX, C7, Upright: TommyPiano), Suitcase (TommyEPiano
    (27), TenorSax 8/0/82 (22).
 8. **Pads and synths**: 165 voices, none in more than 22 styles (PremiumPad 104/0/51).
 
-A Mega Voice is one voice with its playing techniques in velocity zones, and noises above key 95. Only a sample set of the Genos voice
+A Mega Voice is one voice with its playing techniques in velocity zones, and noises above key 95. Only a sample set of the keyboard's voice
 itself plays that faithfully; a free stand-in plays the notes. Until then: GM sounds by category (SF2 reader and GeneralUser GS, above).
 
 

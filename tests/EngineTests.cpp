@@ -334,7 +334,7 @@ TEST_CASE ("A choke group: an open hi-hat is shut by the closed one; a release s
     CHECK (rig.player.voicesSounding() == 1);
 }
 
-TEST_CASE ("A drum in a group that shuts itself off: struck again, the first stroke rings on (as the Genos and the reference player)")
+TEST_CASE ("A drum in a group that shuts itself off: struck again, the first stroke rings on (as the arranger keyboard and the reference player)")
 {
     Rig rig ("<region> sample=*noise key=38 group=3 off_by=3 loop_mode=one_shot ampeg_release=0.15");
     rig.player.noteOn (38, 127);

@@ -140,6 +140,18 @@ void Channel::midi (const uint8_t* d, size_t size)
                     current_->setKeyGain (k, keyGain (k));
             return;
         }
+        // XG drum setup reset: F0 43 1n 4C 00 00 7D ss F7, setup ss back to the kit as it is
+        if (size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && d[4] == 0 && d[5] == 0 && d[6] == 0x7D)
+        {
+            if (const int s = d[7] & 127; s < 2)
+            {
+                setupGain_[size_t (s)].fill (1.0f);
+                if (current_ != nullptr)
+                    for (int k = 0; k < 128; ++k)
+                        current_->setKeyGain (k, keyGain (k));
+            }
+            return;
+        }
         // XG drum setup: F0 43 1n 4C 3s kk pp vv F7; setup 0 (30) is channel 10's, setup 1 (31) channel 9's, or as the part mode says;
         // pp 02 is the level
         if (size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && (d[4] & 0xF0) == 0x30 && d[6] == 0x02)

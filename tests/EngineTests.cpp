@@ -528,6 +528,10 @@ TEST_CASE ("A channel: the program chooses, the controllers and the kit levels c
         send (d, { 0xB9, 120, 0 });
         send (d, { 0x99, 38, 127 });
         CHECK (level (d) - full == Catch::Approx (-11.9).margin (0.3));
+        send (d, { 0xF0, 0x43, 0x10, 0x4C, 0x00, 0x00, 0x7D, 0x00, 0xF7 }); // XG drum setup reset, setup 0: the kit as it is
+        send (d, { 0xB9, 120, 0 });
+        send (d, { 0x99, 38, 127 });
+        CHECK (level (d) - full == Catch::Approx (0).margin (0.3));
     }
 }
 

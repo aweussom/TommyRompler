@@ -51,5 +51,6 @@ private:
     std::unique_ptr<SampleReader> reader_;
     mutable std::mutex lock_;
     std::map<std::string, std::shared_ptr<const Sample>> samples_;
+    std::map<std::string, std::pair<uintmax_t, int64_t>> stamps_; // a file's size and time when it was read: changed on disk, it is read again
 };
 } // namespace ts

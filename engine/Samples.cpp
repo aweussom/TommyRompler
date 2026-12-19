@@ -4,6 +4,7 @@
 #include "Sf2.h"
 
 #include <cmath>
+#include <filesystem>
 #include <random>
 
 namespace ts
@@ -45,12 +46,34 @@ std::shared_ptr<const Sample> made (const std::string& name)
 }
 } // namespace
 
+namespace
+{
+/** A file's size and last write, to see it changed; zeros when it cannot be looked at (made sounds, SoundFont parts). */
+std::pair<uintmax_t, int64_t> stamp (const std::string& path)
+{
+    std::error_code e;
+    const std::filesystem::path file (std::u8string (path.begin(), path.end())); // UTF-8, as the paths are
+    const auto size = std::filesystem::file_size (file, e);
+    if (e)
+        return {};
+    const auto time = std::filesystem::last_write_time (file, e);
+    return { size, e ? 0 : int64_t (time.time_since_epoch().count()) };
+}
+} // namespace
+
 std::shared_ptr<const Sample> SamplePool::get (const std::string& path, std::string& error)
 {
+    const auto now = stamp (path);
     {
         std::scoped_lock l (lock_);
         if (const auto found = samples_.find (path); found != samples_.end())
-            return found->second;
+        {
+            if (stamps_[path] == now)
+                return found->second;
+            // changed on disk since (a set cut again): what was made from it goes too; players that hold it keep it until they let go
+            for (auto i = samples_.begin(); i != samples_.end();)
+                i = i->first == path || i->first.rfind (path + "@", 0) == 0 ? samples_.erase (i) : std::next (i);
+        }
     }
     auto sample = path.size() && path[0] == '*' ? made (path) : isSf2 (path) ? readSf2Sample (path, error) : reader_->read (path, error);
     if (sample == nullptr)
@@ -60,6 +83,7 @@ std::shared_ptr<const Sample> SamplePool::get (const std::string& path, std::str
         return {};
     }
     std::scoped_lock l (lock_);
+    stamps_[path] = now;
     return samples_.emplace (path, sample).first->second;
 }
 
@@ -145,6 +169,8 @@ void SamplePool::trim()
     std::scoped_lock l (lock_);
     for (auto i = samples_.begin(); i != samples_.end();)
         i = i->second.use_count() == 1 ? samples_.erase (i) : std::next (i);
+    for (auto i = stamps_.begin(); i != stamps_.end();)
+        i = samples_.count (i->first) == 0 ? stamps_.erase (i) : std::next (i);
 }
 
 size_t SamplePool::bytes() const

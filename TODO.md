@@ -1,5 +1,14 @@
 # Open
 
+- "TommyRompler LE" for the user's laptop (the user, 2026-12-20): the same plug-in, its sampled voices and kits made smaller, private
+  like them. Waits for soundfreeze's keyboard pianos, electric pianos and organs; then the laptop package drops TommyPiano (2.0 GB) and
+  TommyDrums (740 MB: its kits are in the samples too). Measured on 150 random samples (FLAC 16-bit stereo today = 100 %): mono FLAC
+  55 %, Vorbis q4 stereo 33 %, q6 stereo 48 %, q4 mono 22 %. Stereo, side vs mid: voices median -46 dB, but 42 % really stereo
+  (strings, guitars, brass); kits median -8 dB, 78 % really stereo (panned pieces, room), so mono only where side is below about -40 dB.
+  Vorbis, not Opus (48 kHz only and a pre-skip: bad for samples and loops); JUCE's registerBasicFormats reads Ogg Vorbis, untested
+  here. Transients (cymbals, hi-hats) suffer most in lossy codecs (pre-echo): give kits a higher quality and listen to them first.
+  The ZIP stays stored: FLAC and Vorbis do not shrink further.
+
 - FluidR3_GM's kits: the stand-ins for the keyboard's brush kits could use its Brush kit (bank 128, program 40) rather than the
   Discord standard kit's snare 10 dB down; gm_kits() builds SFZ from SFZ regions only today.
 - Drum kits by key (2026-12-19): `docs/kit-keys.tsv` (`tools/kit_keys.py`, from 4,738 factory styles of the current model and its

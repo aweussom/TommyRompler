@@ -52,6 +52,12 @@ public:
     bool drums() const;
     const std::string& instrument() const { return path_; } // the loader's last; "" if none fitted
     int voicesSounding() const { return current_ != nullptr ? current_->voicesSounding() : 0; }
+    /** For a log, read from any thread: note-ons played and left out (waiting for their instrument) so far, and the address the
+        audio thread's instrument plays (packed as wanted; negative: none yet). */
+    int notesPlayed() const { return played_.load (std::memory_order_relaxed); }
+    int notesWaited() const { return waited_.load (std::memory_order_relaxed); }
+    int playing() const { return heldFor_.load(); }
+    int wanted() const { return wanted_.load(); }
 
 private:
     void want (Address a);
@@ -84,5 +90,6 @@ private:
     std::string path_; // the loader's
     std::pair<int, int> keys_ { 0, 127 }; // the loader's: the keys path_ plays at its address
     bool handed_ = false;
+    std::atomic<int> played_ { 0 }, waited_ { 0 }; // note-ons, for a log
 };
 } // namespace ts

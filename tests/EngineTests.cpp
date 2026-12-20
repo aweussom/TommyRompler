@@ -653,6 +653,38 @@ TEST_CASE ("A note waits for its instrument: until the one wanted is read, nothi
     CHECK (level (c) > -25); // read: it plays
 }
 
+TEST_CASE ("An instrument read before the host's prepare plays at the host's rate", "[channel]")
+{
+    // a project's voice is read in setStateInformation, before prepareToPlay: it kept the rate it was read at (2026-12-20)
+    Shelf shelf ("melodic * * 33 bass.sfz\n", { { "bass.sfz", -12 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    ts::SamplePool pool { ts::makeFileReader() };
+    const uint8_t program[] { 0xC0, 33 }, note[] { 0x90, 45, 127 };
+    const auto play = [&] (ts::Channel& c) {
+        std::vector<float> l (4096), r (4096);
+        c.midi (note, 3);
+        c.render (l.data(), r.data(), 4096);
+        return l;
+    };
+    ts::Channel early (library, pool), late (library, pool);
+    early.prepare (48000, 512); // read at the plug-in's start values, then the host's rate
+    early.midi (program, 2);
+    while (early.pending())
+        early.load();
+    early.prepare (44100, 512);
+    late.prepare (44100, 512); // the host's rate first
+    late.midi (program, 2);
+    while (late.pending())
+        late.load();
+    const auto a = play (early), b = play (late);
+    double diff = 0, sum = 0;
+    for (size_t k = 0; k < a.size(); ++k)
+        diff += std::abs (a[k] - b[k]), sum += std::abs (b[k]);
+    CHECK (sum > 1);
+    CHECK (diff < 1e-3 * sum);
+}
+
 TEST_CASE ("The plug-in: a GM System On at the same moment as the bank and program goes first, and keeps them", "[channel]")
 {
     // a song's two tracks at tick 0: the bank and program on one, GM System On on the other, after them (JJazzLab, 2026-12-18)

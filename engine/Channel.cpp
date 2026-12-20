@@ -25,6 +25,10 @@ void Channel::prepare (double rate, int maxBlock)
     block_ = maxBlock;
     if (current_ != nullptr)
         current_->prepare (rate, maxBlock);
+    // one read but not yet taken up (the state's voice, read before the host's first prepare) plays at this rate too: before, it kept
+    // the rate it was read at, and at another output rate played at the wrong pitch
+    if (Player* p = next_.load(); p != nullptr)
+        p->prepare (rate, maxBlock);
     if (!started_) // the defaults, once; a mode set before keeps its choice
     {
         started_ = true;
@@ -187,7 +191,13 @@ void Channel::midi (const uint8_t* d, size_t size)
             // a note for an instrument not yet read waits: before, the one it had played it (the user heard "a piano sound" for a kit's
             // first bars, 2026-12-18)
             if (p != nullptr && (b == 0 || heldFor_.load() == wanted_.load()))
+            {
                 b > 0 ? p->noteOn (a, b) : p->noteOff (a);
+                if (b > 0)
+                    played_.fetch_add (1, std::memory_order_relaxed);
+            }
+            else if (b > 0)
+                waited_.fetch_add (1, std::memory_order_relaxed);
             break;
         case 0x80:
             if (p != nullptr)

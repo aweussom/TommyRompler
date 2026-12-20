@@ -70,6 +70,19 @@ play it that way.
 
 `play` tells which instrument each channel took and what it could not find.
 
+## A log, for finding a delay
+
+Set the environment variable `TOMMYROMPLER_LOG` to a file (for example `C:\Temp\rompler.log`) before starting the host. Every
+TommyRompler then appends to it, with the time to the millisecond:
+- when it is made and given a project's state;
+- the host's sample rate;
+- each instrument it reads, with how long reading took;
+- when the instrument is handed over and plays;
+- the first note played;
+- notes left out while their instrument was still being read.
+
+Without the variable it writes nothing.
+
 ## Building
 
 From `instruments/`: `pwsh -File common\build.ps1 sampler\TommyRompler -Test`. The test `[vsco]` reads all 75 instruments of VSCO 2 CE if it

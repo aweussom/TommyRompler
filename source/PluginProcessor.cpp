@@ -43,6 +43,26 @@ juce::AudioProcessor::BusesProperties PluginProcessor::buses()
 namespace
 {
 
+// an opt-in log, for finding where time goes: set TOMMYROMPLER_LOG to a file and every instance appends to it. Never from the audio
+// thread (the loader watches what the audio thread counted).
+void trace (const void* who, const juce::String& what)
+{
+    static const juce::String path = juce::SystemStats::getEnvironmentVariable ("TOMMYROMPLER_LOG", {});
+    if (path.isEmpty())
+        return;
+    static juce::CriticalSection lock;
+    const juce::ScopedLock l (lock);
+    juce::File (path).appendText (juce::Time::getCurrentTime().formatted ("%H:%M:%S.") + juce::String (juce::Time::getCurrentTime().getMilliseconds()).paddedLeft ('0', 3)
+                                  + " " + juce::String::toHexString ((juce::pointer_sized_int) who).getLastCharacters (5) + " " + what + "\n",
+                                  false, false, "\n");
+}
+
+juce::String packed (int w)
+{
+    return w < 0 ? juce::String ("none")
+                 : juce::String (w >> 16 & 127) + "/" + juce::String (w >> 8 & 127) + "/" + juce::String (w & 127) + ((w >> 24 & 1) ? " (drums)" : "");
+}
+
 juce::File shippedLibrary()
 {
     // TommyRompler.vst3/Contents/x86_64-win/TommyRompler.vst3 -> Contents/Resources/library
@@ -91,6 +111,7 @@ PluginProcessor::PluginProcessor()
     if (wrapperType == wrapperType_Standalone) // on its own it is a sound module: all sixteen channels from a MIDI port
         state.getParameter ("parts")->setValueNotifyingHost (1.0f);
     channel_.prepare (48000, 512);
+    trace (this, "made");
     startThread (juce::Thread::Priority::low);
 }
 
@@ -165,8 +186,15 @@ void PluginProcessor::loadNow()
 {
     const juce::ScopedLock lock (loading_);
     while (channel_.pending())
-        if (const auto problem = channel_.load(); !problem.empty())
+    {
+        const int w = channel_.wanted();
+        const auto t = juce::Time::getMillisecondCounterHiRes();
+        const auto problem = channel_.load();
+        if (!problem.empty())
             DBG ("TommyRompler: " << problem);
+        trace (this, "channel " + juce::String (channel_.channel()) + " read " + packed (w) + " in " + juce::String (juce::roundToInt (juce::Time::getMillisecondCounterHiRes() - t))
+                         + " ms: " + juce::String (channel_.instrument()) + (problem.empty() ? juce::String() : " PROBLEM " + juce::String (problem)));
+    }
     if (multiReady_ && multi_.pending())
         if (const auto problems = multi_.load(); !problems.empty())
             DBG ("TommyRompler: " << problems);
@@ -175,8 +203,20 @@ void PluginProcessor::loadNow()
 
 void PluginProcessor::run()
 {
+    int playing = -9, played = 0, waited = 0;
     while (!threadShouldExit())
     {
+        if (const int p = channel_.playing(); p != playing) // what the audio thread counted, into the log
+            trace (this, "channel " + juce::String (channel_.channel()) + " plays " + packed (playing = p));
+        if (const int n = channel_.notesWaited(); n != waited)
+            trace (this, "channel " + juce::String (channel_.channel()) + ": " + juce::String (n - waited) + " note(s) left out, waiting for " + packed (channel_.wanted())),
+                waited = n;
+        if (const int n = channel_.notesPlayed(); n != played)
+        {
+            if (played == 0)
+                trace (this, "channel " + juce::String (channel_.channel()) + ": first note played");
+            played = n;
+        }
         if (sixteen() && !multiReady_)
         {
             const juce::ScopedLock lock (loading_);
@@ -191,6 +231,7 @@ void PluginProcessor::run()
 
 void PluginProcessor::prepareToPlay (double rate, int block)
 {
+    trace (this, "prepareToPlay " + juce::String (rate) + " Hz, " + juce::String (block));
     const juce::ScopedLock lock (loading_);
     rate_ = rate;
     block_ = block;
@@ -330,6 +371,7 @@ void PluginProcessor::setStateInformation (const void* data, int size)
     if (xml == nullptr || !xml->hasTagName (state.state.getType()))
         return;
     const auto tree = juce::ValueTree::fromXml (*xml);
+    trace (this, "setStateInformation channel " + tree.getProperty ("channel").toString() + " address " + tree.getProperty ("address").toString());
     state.replaceState (tree);
     {
         suspendProcessing (true); // first, then the loader's lock: offline the audio thread takes that lock too
@@ -362,6 +404,7 @@ void PluginProcessor::setStateInformation (const void* data, int size)
         loadNow();
         suspendProcessing (false);
     }
+    trace (this, "setStateInformation done");
 }
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new PluginProcessor(); }

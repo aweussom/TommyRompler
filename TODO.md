@@ -1,5 +1,9 @@
 # Open
 
+- GM program 2 (Electric Grand) in the GM set: Greg Sullivan's CP80 (SFZ, CC BY 3.0, about 15 MB of the 40 MB E-Pianos set, the one
+  TommyPiano's "CP80" uses) instead of the Discord bank's. JamKomp sends GM 2 to 0/0/2 here since TommyPiano left the laptop package
+  (2026-12-20); the address stays, only the sound improves. make_gm_pack.py must fetch it in CI like the others; CREDITS.md.
+
 - "TommyRompler LE" for the user's laptop (the user, 2026-12-20): the same plug-in, its sampled voices and kits made smaller, private
   like them. Waits for soundfreeze's keyboard pianos, electric pianos and organs; then the laptop package drops TommyPiano (2.0 GB) and
   TommyDrums (740 MB: its kits are in the samples too). Measured on 150 random samples (FLAC 16-bit stereo today = 100 %): mono FLAC

@@ -14,7 +14,8 @@ arranger styles JJazzLab sends, in place of FluidSynth. It records nothing; the 
 - GM and XG System On start afresh; CC7, 10, 11, 64, 120, 121, 123 and the pitch bend; the XG drum-setup SysEx
   (`F0 43 1n 4C 3s kk pp vv F7`; setup 0 is channel 10's, 1 channel 9's, or as the XG part mode says) sets each key's level (pp 02,
   (vv/127)²), pitch (00 semitones, 01 cents, 40 none) and pan (04: 01 left, 40 centre, 7F right, 00 random per note). The pan replaces the
-  instrument's own; a stereo sample is moved by balance from where its two sides put it. Sends, filter and envelope are not read yet.
+  instrument's own; a stereo sample is moved by balance from where its two sides put it. Sends, filter and envelope are not read yet. A program change to another kit starts its setup afresh, as
+  on the keyboard; the same program again keeps it.
 - Instruments are SFZ files or SoundFonts (SF2), found through libraries (`source/Libraries.h`, `engine/Library.h`): maps of
   bank/program to file, and kit folders named `MMM-LLL-PPP-Name`. On this machine `%APPDATA%\TommyRompler\libraries.txt` names them.
   A map line may name `x.sf2` (the preset of the same bank and program in it, else bank 0, or 128 for drums) or `x.sf2@bank/program`.

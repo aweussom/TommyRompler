@@ -661,7 +661,15 @@ TEST_CASE ("A channel: the program chooses, the controllers and the kit levels c
         send (d, { 0xB9, 120, 0 });
         send (d, { 0x99, 38, 127 });
         CHECK (level (d) - full == Catch::Approx (-11.9).margin (0.3));
-        send (d, { 0xC9, 5 }); // another kit: the levels stay
+        send (d, { 0xC9, 0 }); // the same kit again (a host before Play): the levels stay
+        send (d, { 0xB9, 120, 0 });
+        send (d, { 0x99, 38, 127 });
+        CHECK (level (d) - full == Catch::Approx (-11.9).margin (0.3));
+        send (d, { 0xC9, 5 }); // another kit: its setup starts afresh, as on the keyboard
+        send (d, { 0xB9, 120, 0 });
+        send (d, { 0x99, 38, 127 });
+        CHECK (level (d) - full == Catch::Approx (0).margin (0.3));
+        send (d, { 0xF0, 0x43, 0x10, 0x4C, 0x30, 38, 0x02, 64, 0xF7 }); // the style's levels after its program
         send (d, { 0xB9, 120, 0 });
         send (d, { 0x99, 38, 127 });
         CHECK (level (d) - full == Catch::Approx (-11.9).margin (0.3));

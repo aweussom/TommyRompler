@@ -246,10 +246,20 @@ void Channel::midi (const uint8_t* d, size_t size)
             }
             break;
         case 0xC0:
+        {
             program_ = a;
+            const int before = wanted_.load();
             want ({ msb_, lsb_, program_ });
+            // the keyboard starts a part's drum setup afresh at a program change; here only at another kit, so a host that sends
+            // the same program again (JamKomp's before Play, a host's chase) keeps the levels the style set after it
+            if (const int s = setup(); s >= 0 && drums() && wanted_.load() != before)
+            {
+                setupKeys_[size_t (s)].fill (DrumKey {});
+                applyKeys();
+            }
             asleep_.store (false);
             break;
+        }
         case 0xE0:
             bend_ = a | b << 7;
             if (p != nullptr)

@@ -16,6 +16,11 @@
   The user heard no difference on a Sennheiser headset (A/B, same MIDI through the engine: bass, strings, steel guitar, sax, brass,
   JazzKit, RockKit). Next: the laptop package takes the LE copy.
 
+- Loop seams in the sampled sustained voices (2026-12-20, 8/5/49 KinoLargeAmbiOctCb in 70sDisco1): loops of about 2 s, and on keys
+  D3-E5 a step at the seam of 6-23 times the mean sample step and up to 3-5 dB more level at the loop's end than at its start: a faint
+  pulse every 2 s on a held pad (the "very wrong" sound there was JJazzLab's stacked chords, fixed on their side). Two ways: the engine
+  plays SFZ's loop_crossfade (not read today), or the sampling tool finds better loop points. First scan every looped set for seams
+  (heavy: not while the keyboard is being recorded), then ask soundfreeze.
 - The rest of the XG drum setup per key (pitch, level and pan are read, 2026-12-20): the alternate group (03), reverb, chorus and
   variation sends (05-07), filter cutoff and resonance (0B, 0C), EG attack and decay (0D-0F). The sends need the reverb and chorus
   in the host (TommyFX on JJazzLab's sends); filter and envelope are per voice here already.

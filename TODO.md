@@ -8,6 +8,9 @@
   Vorbis, not Opus (48 kHz only and a pre-skip: bad for samples and loops); JUCE's registerBasicFormats reads Ogg Vorbis, untested
   here. Transients (cymbals, hi-hats) suffer most in lossy codecs (pre-echo): give kits a higher quality and listen to them first.
   The ZIP stays stored: FLAC and Vorbis do not shrink further.
+  **Update 2026-12-20:** `tools/make_le.py` made it: 25,050 samples, 2,120 MB -> 651 MB (31 %), 9,296 mono, every length checked.
+  The user heard no difference on a Sennheiser headset (A/B, same MIDI through the engine: bass, strings, steel guitar, sax, brass,
+  JazzKit, RockKit). Next: the laptop package takes the LE copy.
 
 - FluidR3_GM's kits: the stand-ins for the keyboard's brush kits could use its Brush kit (bank 128, program 40) rather than the
   Discord standard kit's snare 10 dB down; gm_kits() builds SFZ from SFZ regions only today.

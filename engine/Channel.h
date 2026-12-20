@@ -82,8 +82,16 @@ private:
     int msb_ = 0, lsb_ = 0, program_ = 0;
     std::array<int, 128> cc_ {};
     int bend_ = 8192;
-    std::array<std::array<float, 128>, 2> setupGain_ {}; // the two XG drum setups' key levels, kept whichever channel is this one
-    float keyGain (int key) const;
+    struct DrumKey
+    {
+        float gain = 1;                       // level, squared
+        int coarse = 0, fine = 0;             // semitones, cents
+        float pan = Player::kKeyPanOwn;       // -1..1, or the kit's own, or random
+    };
+    std::array<std::array<DrumKey, 128>, 2> setupKeys_ {}; // the two XG drum setups, kept whichever channel is this one
+    DrumKey drumKey (int key) const;
+    void applyKey (Player& p, int key) const;
+    void applyKeys();
     std::array<int, 16> partMode_ {}; // XG part mode by channel: -1 none said, 0 normal, 1 drum, 2 drum setup 1 (4C 30), 3 setup 2 (4C 31)
     int setup() const;                // which drum setup is this channel's, or -1
 

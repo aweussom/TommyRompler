@@ -354,6 +354,62 @@ TEST_CASE ("A key's gain, set from outside, as a drum kit's levels")
     CHECK (std::abs (db (rms (rig.run (0.2).l, 0.05)) - full + 11.9) < 0.1);
 }
 
+TEST_CASE ("A key's pitch and place, set from outside, as a drum kit's tuning and pan")
+{
+    Rig rig ("<region> sample=*sine pitch_keycenter=60 ampeg_release=0.005");
+    rig.player.setKeyPitch (60, 12.0f);
+    rig.player.noteOn (60, 127);
+    auto o = rig.run (0.5);
+    CHECK (std::abs (frequency (o.l, 0.1, 0.5) - 200) < 1.5);
+    rig.player.allSoundOff();
+    rig.player.setKeyPitch (60, 0.0f);
+    rig.player.setKeyPan (60, -1.0f); // a mono sample is placed: all left
+    rig.player.noteOn (60, 127);
+    o = rig.run (0.2);
+    CHECK (db (rms (o.r, 0.05)) < -80);
+    CHECK (db (rms (o.l, 0.05)) > -10);
+    rig.player.allSoundOff();
+    rig.player.setKeyPan (60, ts::Player::kKeyPanOwn); // the instrument's own place again: the centre
+    rig.player.noteOn (60, 127);
+    o = rig.run (0.2);
+    CHECK (std::abs (db (rms (o.l, 0.05)) - db (rms (o.r, 0.05))) < 0.1);
+}
+
+TEST_CASE ("A stereo sample is moved by balance, from where its sides put it")
+{
+    juce::TemporaryFile wav (".wav");
+    {
+        juce::AudioBuffer<float> b (2, 48000); // sits left: the right side 6 dB down
+        for (int i = 0; i < 48000; ++i)
+        {
+            const float s = float (std::sin (2 * 3.14159265358979 * 100.0 * i / 48000.0));
+            b.setSample (0, i, 0.4f * s);
+            b.setSample (1, i, 0.2f * s);
+        }
+        std::unique_ptr<juce::OutputStream> out = std::make_unique<juce::FileOutputStream> (wav.getFile());
+        juce::WavAudioFormat f;
+        auto w = f.createWriterFor (out, juce::AudioFormatWriterOptions().withSampleRate (48000).withNumChannels (2).withBitsPerSample (24));
+        REQUIRE (w != nullptr);
+        w->writeFromAudioSampleBuffer (b, 0, 48000);
+    }
+    Rig rig ("<region> sample=" + wav.getFile().getFullPathName().replaceCharacter ('\\', '/').toStdString() + " pitch_keycenter=60 ampeg_release=0.005");
+    REQUIRE (rig.errors.empty());
+    auto play = [&] (float pan) {
+        rig.player.allSoundOff();
+        rig.player.setKeyPan (60, pan);
+        rig.player.noteOn (60, 127);
+        const auto o = rig.run (0.2);
+        return std::pair { db (rms (o.l, 0.05)), db (rms (o.r, 0.05)) };
+    };
+    const auto own = play (ts::Player::kKeyPanOwn);
+    CHECK (own.first - own.second == Catch::Approx (6.0).margin (0.1)); // as recorded
+    const auto centre = play (0.0f);
+    CHECK (std::abs (centre.first - centre.second) < 0.1);
+    const auto right = play (1.0f);
+    CHECK (right.first < -80);
+    CHECK (right.second - own.second == Catch::Approx (6.0).margin (0.1)); // a side is at most doubled
+}
+
 TEST_CASE ("Every VSCO 2 CE instrument reads with nothing left out and every sample there", "[vsco]")
 {
     const juce::File folder (kVsco);
@@ -999,6 +1055,39 @@ TEST_CASE ("XG part mode makes a channel drums, with the setup it names", "[chan
     send (c, { 0x90, 38, 127 });
     CHECK (c.drums());
     CHECK (level (c) == Catch::Approx (-6 - 11.9 - 3.0).margin (0.6)); // the kit, the key's level; a sine's RMS is 3 dB under its peak
+}
+
+TEST_CASE ("A drum setup's pitch and pan for a key, and back to the kit as it is", "[channel]")
+{
+    Shelf shelf ("drums * * * kit.sfz\n", { { "kit.sfz", 0 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Channel c (library, pool);
+    c.prepare (kRate, 512);
+    auto play = [&] {
+        send (c, { 0xB9, 120, 0 });
+        send (c, { 0x99, 60, 127 });
+        std::vector<float> l (size_t (0.5 * kRate)), r (l.size());
+        for (size_t at = 0; at < l.size(); at += 512)
+            c.render (l.data() + at, r.data() + at, int (std::min<size_t> (512, l.size() - at)));
+        return std::tuple { frequency (l, 0.1, 0.5), db (rms (l, 0.1)), db (rms (r, 0.1)) };
+    };
+    send (c, { 0xB9, 7, 127 });
+    const auto [f0, l0, r0] = play();
+    CHECK (std::abs (f0 - 100) < 1.5);
+    CHECK (std::abs (l0 - r0) < 0.1);
+    send (c, { 0xF0, 0x43, 0x10, 0x4C, 0x30, 60, 0x00, 64 + 7, 0xF7 }); // coarse: up a fifth
+    send (c, { 0xF0, 0x43, 0x10, 0x4C, 0x30, 60, 0x04, 1, 0xF7 });      // pan: hard left
+    const auto [f1, l1, r1] = play();
+    CHECK (std::abs (f1 - 100 * std::pow (2.0, 7 / 12.0)) < 1.5);
+    CHECK (r1 < -80);
+    send (c, { 0xF0, 0x43, 0x10, 0x4C, 0x30, 60, 0x01, 64 + 50, 0xF7 }); // fine: 50 cents more
+    CHECK (std::abs (std::get<0> (play()) - 100 * std::pow (2.0, 7.5 / 12.0)) < 1.5);
+    send (c, { 0xF0, 0x43, 0x10, 0x4C, 0x00, 0x00, 0x7D, 0x00, 0xF7 }); // the kit as it is
+    const auto [f2, l2, r2] = play();
+    CHECK (std::abs (f2 - 100) < 1.5);
+    CHECK (std::abs (l2 - r2) < 0.1);
 }
 
 TEST_CASE ("An unlooped sample at another rate is made at the output's rate: a tone keeps its pitch, closely", "[sfz]")

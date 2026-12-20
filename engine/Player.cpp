@@ -49,6 +49,18 @@ std::vector<std::string> Player::load (const Instrument& instrument, SamplePool&
         l.mode = r.loopMode == LoopMode::Default ? (hasLoop ? LoopMode::Continuous : LoopMode::NoLoop) : r.loopMode;
         if ((l.mode == LoopMode::Continuous || l.mode == LoopMode::Sustain) && !hasLoop)
             l.mode = LoopMode::NoLoop;
+        if (sample->channels > 1) // where its two sides put it: the first 0.3 s from the start it plays from
+        {
+            double sl = 0, sr = 0;
+            const int64_t a = std::clamp<int64_t> (r.offset, 0, l.end), b = std::min<int64_t> (l.end, a + int64_t (0.3 * sample->rate));
+            for (int64_t i = a; i <= b; ++i)
+            {
+                sl += double (sample->at (0, i)) * sample->at (0, i);
+                sr += double (sample->at (1, i)) * sample->at (1, i);
+            }
+            if (sl + sr > 0)
+                l.angle = std::atan2 (std::sqrt (sr), std::sqrt (sl));
+        }
         regions_.push_back (std::move (l));
     }
     defaultSwitch_ = lastSwitch_ = instrument.swDefault;
@@ -150,11 +162,14 @@ void Player::start (const Loaded& l, int key, int velocity, double gain)
     v.keyDown = true;
     v.started = clock_;
     v.position = std::clamp (double (r.offset) * l.scale, 0.0, double (l.end));
-    const double semitones = (key - r.keycenter) * r.keytrack / 100.0 + r.transpose + r.tune / 100.0;
+    const double semitones = (key - r.keycenter) * r.keytrack / 100.0 + r.transpose + r.tune / 100.0 + keyPitch_[size_t (key)];
     v.ratio = std::pow (2.0, semitones / 12.0) * l.sample->rate / rate_;
 
     const double level = fromDb (r.volume) * r.amplitude / 100.0 * velocityGain (r, velocity) * keyGain_[size_t (key)] * gain;
-    const double pan = std::clamp (r.pan, -100.0, 100.0) / 100.0;
+    double keyPan = keyPan_[size_t (key)];
+    if (keyPan > 1)
+        keyPan = std::uniform_real_distribution<double> (-1.0, 1.0) (random_);
+    const double pan = keyPan >= -1 && l.sample->channels == 1 ? keyPan : std::clamp (r.pan, -100.0, 100.0) / 100.0;
     if (l.sample->channels == 1)
     {
         const double angle = (pan + 1) * kPi / 4; // equal power, 0 dB in each side at the centre
@@ -165,6 +180,12 @@ void Player::start (const Loaded& l, int key, int velocity, double gain)
     {
         v.gainL = float (level * (pan > 0 ? 1 - pan : 1));
         v.gainR = float (level * (pan < 0 ? 1 + pan : 1));
+        if (keyPan >= -1) // moved by balance from where it sits to where the key is wanted, each side at most doubled
+        {
+            const double to = (keyPan + 1) * kPi / 4;
+            v.gainL *= float (std::min (2.0, std::cos (to) / std::max (0.05, std::cos (l.angle))));
+            v.gainR *= float (std::min (2.0, std::sin (to) / std::max (0.05, std::sin (l.angle))));
+        }
     }
     if (r.cutoff > 0)
         v.cutoff = r.cutoff * std::pow (2.0, ((key - r.filKeycenter) * r.filKeytrack + velocity / 127.0 * r.filVeltrack) / 1200.0);

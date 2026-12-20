@@ -4,7 +4,7 @@
   GPL-3 by ToneWerk; FluidSynth is LGPL). Ideas from sfizz (BSD-2) are fine; code copied from it keeps its notice.
 - The engine uses JUCE only in `JuceReader.cpp`. Nothing of the plug-in, the shell or a GUI goes into `engine/`.
 - Support for the arranger keyboard is open code here (the user, 2026-12-18: others who want to sample their own keyboard are free to): the
-  drum-setup SysEx as key gains, the kit handling, the XG address map. Tables the user or we made (the user's own `.ins` voice list, maps
+  drum-setup SysEx (each key's level, pitch and pan), the kit handling, the XG address map. Tables the user or we made (the user's own `.ins` voice list, maps
   and .json generated from it) may be committed and shared (the user, 2026-12-18: no manufacturer PDFs, but .ins files the user made are
   fine). What never goes into the repository, a release or to anybody: the manufacturer's PDFs (a user fetches them), other people's files,
   and the keyboard's sounds (sampled kits and voices). The README does not name the keyboard (the user, 2026-12-19); other files may.

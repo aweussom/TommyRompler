@@ -1,8 +1,8 @@
 # Open
 
 - GM program 2 (Electric Grand) in the GM set: Greg Sullivan's CP80 (SFZ, CC BY 3.0, about 15 MB of the 40 MB E-Pianos set, the one
-  TommyPiano's "CP80" uses) instead of the Discord bank's. JamKomp sends GM 2 to 0/0/2 here since TommyPiano left the laptop package
-  (2026-12-20); the address stays, only the sound improves. make_gm_pack.py must fetch it in CI like the others; CREDITS.md.
+  TommyPiano's "CP80" uses) instead of the Discord bank's. Less urgent since TommyPiano stays in the laptop package (the user,
+  2026-12-20); the address stays, only the sound improves. make_gm_pack.py must fetch it in CI like the others; CREDITS.md.
 
 - "TommyRompler LE" for the user's laptop (the user, 2026-12-20): the same plug-in, its sampled voices and kits made smaller, private
   like them. Waits for soundfreeze's keyboard pianos, electric pianos and organs; then the laptop package drops TommyPiano (2.0 GB) and
@@ -16,6 +16,9 @@
   The user heard no difference on a Sennheiser headset (A/B, same MIDI through the engine: bass, strings, steel guitar, sax, brass,
   JazzKit, RockKit). Next: the laptop package takes the LE copy.
 
+- The rest of the XG drum setup per key (pitch, level and pan are read, 2026-12-20): the alternate group (03), reverb, chorus and
+  variation sends (05-07), filter cutoff and resonance (0B, 0C), EG attack and decay (0D-0F). The sends need the reverb and chorus
+  in the host (TommyFX on JJazzLab's sends); filter and envelope are per voice here already.
 - FluidR3_GM's kits: the stand-ins for the keyboard's brush kits could use its Brush kit (bank 128, program 40) rather than the
   Discord standard kit's snare 10 dB down; gm_kits() builds SFZ from SFZ regions only today.
 - Drum kits by key (2026-12-19): `docs/kit-keys.tsv` (`tools/kit_keys.py`, from 4,738 factory styles of the current model and its

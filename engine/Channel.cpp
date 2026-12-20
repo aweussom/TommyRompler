@@ -42,10 +42,25 @@ Address Channel::address() const
     return w < 0 ? Address {} : Address { w >> 16 & 127, w >> 8 & 127, w & 127 };
 }
 
-float Channel::keyGain (int key) const
+Channel::DrumKey Channel::drumKey (int key) const
 {
     const int s = setup();
-    return s < 0 ? 1.0f : setupGain_[size_t (s)][size_t (key & 127)];
+    return s < 0 ? DrumKey {} : setupKeys_[size_t (s)][size_t (key & 127)];
+}
+
+void Channel::applyKey (Player& p, int key) const
+{
+    const DrumKey k = drumKey (key);
+    p.setKeyGain (key, k.gain);
+    p.setKeyPitch (key, float (k.coarse) + float (k.fine) / 100.0f);
+    p.setKeyPan (key, k.pan);
+}
+
+void Channel::applyKeys()
+{
+    if (current_ != nullptr)
+        for (int k = 0; k < 128; ++k)
+            applyKey (*current_, k);
 }
 
 int Channel::setup() const
@@ -91,8 +106,8 @@ void Channel::reset()
     cc_[10] = 64;
     cc_[11] = 127;
     bend_ = 8192;
-    for (auto& s : setupGain_)
-        s.fill (1.0f);
+    for (auto& s : setupKeys_)
+        s.fill (DrumKey {});
     partMode_.fill (-1);
     if (current_ != nullptr)
     {
@@ -110,7 +125,7 @@ void Channel::apply (Player& p) const
         p.controller (n, cc_[size_t (n)]);
     p.pitchBend (bend_);
     for (int k = 0; k < 128; ++k)
-        p.setKeyGain (k, keyGain (k));
+        applyKey (p, k);
 }
 
 bool Channel::isSystemOn (const uint8_t* d, size_t size)
@@ -140,9 +155,7 @@ void Channel::midi (const uint8_t* d, size_t size)
             partMode_[d[5]] = d[7] & 127;
             if (drums() != before)
                 want ({ msb_, lsb_, program_ });
-            if (current_ != nullptr)
-                for (int k = 0; k < 128; ++k)
-                    current_->setKeyGain (k, keyGain (k));
+            applyKeys();
             return;
         }
         // XG drum setup reset: F0 43 1n 4C 00 00 7D ss F7, setup ss back to the kit as it is
@@ -150,23 +163,30 @@ void Channel::midi (const uint8_t* d, size_t size)
         {
             if (const int s = d[7] & 127; s < 2)
             {
-                setupGain_[size_t (s)].fill (1.0f);
-                if (current_ != nullptr)
-                    for (int k = 0; k < 128; ++k)
-                        current_->setKeyGain (k, keyGain (k));
+                setupKeys_[size_t (s)].fill (DrumKey {});
+                applyKeys();
             }
             return;
         }
         // XG drum setup: F0 43 1n 4C 3s kk pp vv F7; setup 0 (30) is channel 10's, setup 1 (31) channel 9's, or as the part mode says;
-        // pp 02 is the level
-        if (size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && (d[4] & 0xF0) == 0x30 && d[6] == 0x02)
+        // pp 00 coarse pitch (semitones, 40 none), 01 fine (cents), 02 level, 04 pan (00 random, 01 left .. 40 centre .. 7F right);
+        // the rest (sends, filter, envelope) not yet
+        if (size >= 9 && d[1] == 0x43 && (d[2] & 0xF0) == 0x10 && d[3] == 0x4C && (d[4] & 0xF0) == 0x30 && d[6] <= 0x04)
         {
             if (const int s = d[4] & 0x0F; s < 2)
             {
-                const float level = float (d[7] & 127) / 127.0f;
-                setupGain_[size_t (s)][d[5] & 127] = level * level;
+                DrumKey& k = setupKeys_[size_t (s)][d[5] & 127];
+                const int v = d[7] & 127;
+                switch (d[6])
+                {
+                    case 0x00: k.coarse = v - 64; break;
+                    case 0x01: k.fine = v - 64; break;
+                    case 0x02: k.gain = float (v * v) / (127.0f * 127.0f); break;
+                    case 0x04: k.pan = v == 0 ? Player::kKeyPanRandom : std::clamp (float (v - 64) / 63.0f, -1.0f, 1.0f); break;
+                    default: break; // 03, the alternate group: not yet
+                }
                 if (current_ != nullptr)
-                    current_->setKeyGain (d[5] & 127, keyGain (d[5] & 127));
+                    applyKey (*current_, d[5] & 127);
             }
         }
         return;
@@ -178,9 +198,7 @@ void Channel::midi (const uint8_t* d, size_t size)
     {
         const bool before = drums();
         channel_ = c;
-        if (current_ != nullptr) // its drum setup may follow the channel
-            for (int k = 0; k < 128; ++k)
-                current_->setKeyGain (k, keyGain (k));
+        applyKeys(); // its drum setup may follow the channel
         if (drums() != before) // drums or not may follow the channel
             want ({ msb_, lsb_, program_ });
     }

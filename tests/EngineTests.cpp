@@ -464,6 +464,8 @@ void send (ts::Channel& c, std::initializer_list<int> bytes)
     std::vector<uint8_t> m;
     for (const int b : bytes)
         m.push_back (uint8_t (b));
+    if (m.size() >= 3 && (m[0] & 0xF0) == 0x90 && m[2] > 0) // as offline: a note asks for its sound first
+        c.wake();
     while (c.pending()) // as offline: what is wanted is read before the next event
         c.load();
     c.midi (m.data(), m.size());
@@ -653,6 +655,34 @@ TEST_CASE ("A note waits for its instrument: until the one wanted is read, nothi
     CHECK (level (c) > -25); // read: it plays
 }
 
+TEST_CASE ("A fresh channel reads nothing until a sound is asked for", "[channel]")
+{
+    // JamKomp's three instances each read a piano nobody played, 3.7 s at 48 kHz (2026-12-20)
+    Shelf shelf ("melodic * * 0 piano.sfz\nmelodic * * 33 bass.sfz\n", { { "piano.sfz", 0 }, { "bass.sfz", -12 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Channel c (library, pool);
+    c.prepare (kRate, 512);
+    CHECK (c.asleep());
+    CHECK (!c.pending()); // no piano read
+    const uint8_t cc[] { 0xB0, 7, 100 }, program[] { 0xC0, 33 };
+    c.midi (cc, 3);
+    CHECK (!c.pending()); // a controller asks for nothing
+    c.midi (program, 2);
+    CHECK (c.pending()); // a program does
+    CHECK (c.address().program == 33);
+    ts::Channel d (library, pool);
+    d.prepare (kRate, 512);
+    const uint8_t note[] { 0x90, 60, 100 };
+    d.midi (note, 3); // a first note asks for the bank and program it has (live it waits for it)
+    CHECK (d.pending());
+    while (d.pending())
+        d.load();
+    d.midi (note, 3);
+    CHECK (level (d) > -20); // the piano, read (volume 100, velocity 100)
+}
+
 TEST_CASE ("An instrument read before the host's prepare plays at the host's rate", "[channel]")
 {
     // a project's voice is read in setStateInformation, before prepareToPlay: it kept the rate it was read at (2026-12-20)
@@ -725,6 +755,9 @@ TEST_CASE ("Sixteen parts: each channel its own instrument; SysEx to all; level,
         }
     };
     const auto play = [&] (std::initializer_list<std::vector<uint8_t>> messages, float* const* outs = nullptr) {
+        for (const auto& b : messages) // as offline: a note asks for its part's sound before it is played
+            if (b.size() >= 3 && (b[0] & 0xF0) == 0x90 && b[2] > 0)
+                m.part (b[0] & 0x0F).wake();
         settle();
         for (const auto& b : messages)
             m.midi (b.data(), b.size());

@@ -23,4 +23,7 @@
   tick (JJazzLab, 2026-12-18).
 - A note waits for its instrument: until the one wanted is read, nothing plays it, never the instrument from before (the user heard "a
   piano sound" for a kit's first bars, 2026-12-18).
+- A fresh channel, and one after a GM or XG System On, reads nothing until a sound is asked for: a program change, a project's
+  state, or its first note (live that note waits for it; offline it is read first). JamKomp's instances each read a piano nobody
+  played, 3.7 s at 48 kHz (the user, 2026-12-20: "Ikke laste piano uten at det spørres om").
 - Tests open no sound card: `common/build.ps1 sampler/TommyRompler -Test`.

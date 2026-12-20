@@ -41,7 +41,13 @@ public:
     void render (float* l, float* r, int n);
 
     /** True if an instrument is wanted that load() has not yet read. */
-    bool pending() const { return wanted_.load() != loaded_.load(); }
+    bool pending() const { return !asleep_.load() && wanted_.load() != loaded_.load(); }
+    /** True until the channel is asked for a sound: a program change, or a note (it then wants what its bank and program say). A
+        fresh channel, and one after a GM or XG System On, reads nothing before that: JamKomp's three instances each read a piano
+        nobody played, 3.7 s at 48 kHz (2026-12-20). */
+    bool asleep() const { return asleep_.load(); }
+    /** Asks for the sound now, as a note would: offline, before a note that must not wait. */
+    void wake() { asleep_.store (false); }
     /** Reads the wanted instrument and hands it to the audio thread. Returns what went wrong, or "". Not on the audio thread. */
     std::string load();
 
@@ -91,5 +97,6 @@ private:
     std::pair<int, int> keys_ { 0, 127 }; // the loader's: the keys path_ plays at its address
     bool handed_ = false;
     std::atomic<int> played_ { 0 }, waited_ { 0 }; // note-ons, for a log
+    std::atomic<bool> asleep_ { true };
 };
 } // namespace ts

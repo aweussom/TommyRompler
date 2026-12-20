@@ -100,6 +100,7 @@ void Channel::reset()
         apply (*current_);
     }
     want ({ 0, 0, 0 });
+    asleep_.store (true); // nothing read until a sound is asked for
 }
 
 void Channel::apply (Player& p) const
@@ -190,6 +191,8 @@ void Channel::midi (const uint8_t* d, size_t size)
         case 0x90:
             // a note for an instrument not yet read waits: before, the one it had played it (the user heard "a piano sound" for a kit's
             // first bars, 2026-12-18)
+            if (b > 0)
+                asleep_.store (false); // the first note asks for the sound; live it waits for it
             if (p != nullptr && (b == 0 || heldFor_.load() == wanted_.load()))
             {
                 b > 0 ? p->noteOn (a, b) : p->noteOff (a);
@@ -227,6 +230,7 @@ void Channel::midi (const uint8_t* d, size_t size)
         case 0xC0:
             program_ = a;
             want ({ msb_, lsb_, program_ });
+            asleep_.store (false);
             break;
         case 0xE0:
             bend_ = a | b << 7;

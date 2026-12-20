@@ -340,6 +340,13 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
         }
         if (ts::Channel::isSystemOn (meta.data, size_t (meta.numBytes)))
             continue;
+        if (offline && meta.numBytes >= 3 && (meta.data[0] & 0xF0) == 0x90 && meta.data[2] > 0) // offline a first note asks for its sound and gets it
+        {
+            if (!many)
+                channel_.wake();
+            else if (multiReady_)
+                multi_.part (meta.data[0] & 0x0F).wake();
+        }
         if (offline && pending())
             load();
         deliver (meta.data, size_t (meta.numBytes));
@@ -355,10 +362,14 @@ void PluginProcessor::getStateInformation (juce::MemoryBlock& dest)
     auto tree = state.copyState();
     const auto a = channel_.address();
     tree.setProperty ("channel", channel_.channel(), nullptr);
-    tree.setProperty ("address", juce::String (a.text()), nullptr);
+    if (!channel_.asleep()) // nothing asked for: nothing to read again
+        tree.setProperty ("address", juce::String (a.text()), nullptr);
     for (int c = 0; c < ts::Multi::kParts; ++c) // the sixteen parts' instruments, when they are in use
         if (multiReady_)
-            tree.setProperty ("part" + juce::String (c + 1), juce::String (multi_.part (c).address().text()), nullptr);
+        {
+            if (!multi_.part (c).asleep())
+                tree.setProperty ("part" + juce::String (c + 1), juce::String (multi_.part (c).address().text()), nullptr);
+        }
         else if (restore_[size_t (c)].isNotEmpty())
             tree.setProperty ("part" + juce::String (c + 1), restore_[size_t (c)], nullptr);
     if (const auto xml = tree.createXml())

@@ -14,14 +14,20 @@ namespace ts
 {
 struct Sample
 {
-    std::vector<float> data[2]; // one or two channels, with kPad frames of silence after the end, for the interpolation
+    // One or two channels, with kPad frames of silence after the end, for the interpolation. 16 bit, half the memory of float (a
+    // tablet's few GB, 2026-12-21): a value times scale is the sound. A 16-bit file comes back exactly; a louder one (a lossy file
+    // decodes past 1.0) gets a larger scale, so nothing clips.
+    std::vector<int16_t> data[2];
+    float scale = 1.0f / 32768.0f;
     int channels = 1;
     double rate = 44100;
     int64_t frames = 0;
     int64_t loopStart = -1, loopEnd = -1; // from the file; end is the last frame of the loop, as in SFZ
     static constexpr int kPad = 4;
 
-    float at (int c, int64_t i) const { return data[channels > 1 ? c : 0][size_t (i)]; }
+    float at (int c, int64_t i) const { return float (data[channels > 1 ? c : 0][size_t (i)]) * scale; }
+    /** Keeps float frames: channel c's frame i is x[c][i * stride]. Sets channels and frames, and pads; rate and loop are left. */
+    void store (const float* const* x, int count, int64_t n, size_t stride = 1);
 };
 
 class SampleReader

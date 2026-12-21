@@ -70,6 +70,32 @@ double frequency (const std::vector<float>& x, double from, double to)
 const std::string kVsco = "D:/devel/aweussom/cplusplus/ext/vsco2ce/VSCO-2-CE-1.1.0";
 } // namespace
 
+TEST_CASE ("Samples are kept as 16 bit: a 16-bit file exactly, a quiet or a loud lossy one to its own peak")
+{
+    std::vector<float> file (1000), quiet (1000), loud (1000);
+    for (size_t i = 0; i < file.size(); ++i)
+    {
+        file[i] = float (int (i * 37 % 65536) - 32768) / 32768.0f; // every value a 16-bit file can hold, -1 included
+        quiet[i] = 0.001f * float (std::sin (0.05 * double (i)));   // -60 dB, off the 16-bit grid (a decoded Ogg)
+        loud[i] = 1.2f * float (std::sin (0.05 * double (i)));      // past full scale, as a lossy file can decode
+    }
+    for (const auto* x : { &file, &quiet, &loud })
+    {
+        ts::Sample s;
+        const float* c[1] { x->data() };
+        s.store (c, 1, int64_t (x->size()));
+        CHECK (s.data[0].size() == x->size() + ts::Sample::kPad);
+        CHECK (s.data[1].empty());
+        float worst = 0, peak = 0;
+        for (size_t i = 0; i < x->size(); ++i)
+            worst = std::max (worst, std::abs (s.at (0, int64_t (i)) - (*x)[i])), peak = std::max (peak, std::abs ((*x)[i]));
+        if (x == &file)
+            CHECK (worst == 0.0f);
+        else
+            CHECK (worst <= peak / 32767.0f); // half a step of its own scale, at most a whole one
+    }
+}
+
 TEST_CASE ("Note names and numbers")
 {
     CHECK (ts::noteNumber ("60") == 60);

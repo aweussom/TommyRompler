@@ -31,4 +31,7 @@
 - Chance comes from `std::minstd_rand` through the engine's own `unit()`, never a `std::*_distribution`: those differ between MSVC
   and libc++, and the same song must pick the same samples everywhere (an Android build of the engine rendered a song bit for bit
   as Windows does only after this, 2026-12-21).
+- Samples are kept as 16 bit (`Sample::store`): a 16-bit file exactly, anything else (Ogg, resampled, 24 bit) scaled to its own peak.
+  Half the memory of float: a song of 14 voices was 1335 MB as float, too much for a tablet's 2.7 GB free (2026-12-21); its render
+  differs from float's by at most 1 LSB of a 16-bit output.
 - Tests open no sound card: `common/build.ps1 sampler/TommyRompler -Test`.

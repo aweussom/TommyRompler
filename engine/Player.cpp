@@ -516,7 +516,8 @@ void Player::renderVoice (Voice& v, float* outL, float* outR, int n)
     const bool stereo = s.channels > 1;
     const float width = float (std::clamp (r.width, -100.0, 100.0) / 100.0);
     // the plain case, read straight from the sample: no loop, and the four points of the interpolation inside it
-    const float* data[2] { s.data[0].data(), s.data[stereo ? 1 : 0].data() };
+    const int16_t* data[2] { s.data[0].data(), s.data[stereo ? 1 : 0].data() }; // times s.scale
+    const float scale = s.scale;
     const int64_t lastPlain = looping ? -1 : std::min (l.end, int64_t (s.data[0].size()) - 1) - 2;
     const bool whole = step == 1.0 && v.position == std::floor (v.position); // at the output's rate, on a frame: a copy
 
@@ -529,7 +530,8 @@ void Player::renderVoice (Voice& v, float* outL, float* outR, int n)
             const int run = int (std::min<int64_t> (n - i, lastPlain - at + 1));
             if (run > 0)
             {
-                const float *a = data[0] + at, *b = data[1] + at;
+                const int16_t *a = data[0] + at, *b = data[1] + at;
+                const float runL = gainL * scale, runR = gainR * scale;
                 const bool dying = v.stage == Stage::Release;
                 double env = v.env;
                 for (int j = 0; j < run; ++j)
@@ -547,14 +549,14 @@ void Player::renderVoice (Voice& v, float* outL, float* outR, int n)
                     const float e = float (env);
                     if (stereo)
                     {
-                        const float mid = 0.5f * (a[j] + b[j]), side = 0.5f * (a[j] - b[j]) * width;
-                        outL[i + j] += (mid + side) * gainL * e;
-                        outR[i + j] += (mid - side) * gainR * e;
+                        const float mid = 0.5f * float (a[j] + b[j]), side = 0.5f * float (a[j] - b[j]) * width;
+                        outL[i + j] += (mid + side) * runL * e;
+                        outR[i + j] += (mid - side) * runR * e;
                     }
                     else
                     {
-                        outL[i + j] += a[j] * gainL * e;
-                        outR[i + j] += a[j] * gainR * e;
+                        outL[i + j] += float (a[j]) * runL * e;
+                        outR[i + j] += float (a[j]) * runR * e;
                     }
                 }
                 v.env = env;
@@ -610,12 +612,12 @@ void Player::renderVoice (Voice& v, float* outL, float* outR, int n)
         if (at >= 1 && at <= lastPlain)
         {
             if (whole)
-                x[0] = data[0][at], x[1] = data[1][at];
+                x[0] = float (data[0][at]) * scale, x[1] = float (data[1][at]) * scale;
             else
                 for (int c = 0; c < (stereo ? 2 : 1); ++c)
                 {
-                    const float* d = data[c] + at;
-                    x[c] = hermite (d[-1], d[0], d[1], d[2], t);
+                    const int16_t* d = data[c] + at;
+                    x[c] = hermite (float (d[-1]), float (d[0]), float (d[1]), float (d[2]), t) * scale;
                 }
         }
         else

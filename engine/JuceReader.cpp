@@ -28,11 +28,8 @@ public:
         s->frames = reader->lengthInSamples;
         juce::AudioBuffer<float> buffer (s->channels, int (s->frames));
         reader->read (&buffer, 0, int (s->frames), 0, true, s->channels > 1);
-        for (int c = 0; c < s->channels; ++c)
-        {
-            s->data[c].assign (size_t (s->frames + Sample::kPad), 0.0f);
-            std::copy (buffer.getReadPointer (c), buffer.getReadPointer (c) + s->frames, s->data[c].begin());
-        }
+        const float* x[2] { buffer.getReadPointer (0), buffer.getReadPointer (s->channels - 1) };
+        s->store (x, s->channels, s->frames);
         // a loop in the file (WAV "smpl"): JUCE gives it as metadata
         const auto& meta = reader->metadataValues;
         if (meta.getValue ("NumSampleLoops", "0").getIntValue() > 0)

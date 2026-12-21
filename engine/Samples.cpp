@@ -3,6 +3,7 @@
 
 #include "Sf2.h"
 
+#include <algorithm>
 #include <cmath>
 #include <filesystem>
 #include <random>
@@ -18,33 +19,62 @@ std::shared_ptr<const Sample> made (const std::string& name)
     if (name == "*sine")
     {
         // one cycle of 440 Hz is not a whole number of frames at 48 kHz: 480 frames of 100 Hz, looped, and keycenter 60 plays it at its pitch
+        std::vector<float> x (480 + Sample::kPad); // the pad goes on round the cycle
+        for (size_t i = 0; i < x.size(); ++i)
+            x[i] = float (std::sin (2 * 3.14159265358979 * double (i % 480) / 480.0));
+        const float* c[1] { x.data() };
+        s->store (c, 1, int64_t (x.size()));
         s->frames = 480;
-        s->data[0].resize (size_t (s->frames + Sample::kPad));
-        for (int64_t i = 0; i < s->frames + Sample::kPad; ++i)
-            s->data[0][size_t (i)] = float (std::sin (2 * 3.14159265358979 * double (i % s->frames) / double (s->frames)));
         s->loopStart = 0;
         s->loopEnd = s->frames - 1;
     }
     else if (name == "*noise")
     {
         std::minstd_rand random (1);
-        s->frames = 48000;
-        s->data[0].resize (size_t (s->frames + Sample::kPad));
-        for (int64_t i = 0; i < s->frames; ++i)
-            s->data[0][size_t (i)] = float (random()) / float (std::minstd_rand::max()) * 2 - 1;
+        std::vector<float> x (48000);
+        for (auto& v : x)
+            v = float (random()) / float (std::minstd_rand::max()) * 2 - 1;
+        const float* c[1] { x.data() };
+        s->store (c, 1, int64_t (x.size()));
         s->loopStart = 0;
         s->loopEnd = s->frames - 1;
     }
     else if (name == "*silence")
     {
         s->frames = 1;
-        s->data[0].assign (size_t (1 + Sample::kPad), 0.0f);
+        s->data[0].assign (size_t (1 + Sample::kPad), 0);
     }
     else
         return {};
     return s;
 }
 } // namespace
+
+void Sample::store (const float* const* x, int count, int64_t n, size_t stride)
+{
+    channels = count > 1 ? 2 : 1;
+    frames = n;
+    float peak = 0;
+    bool sixteen = true; // every value n / 32768: a 16-bit file, kept exactly
+    for (int c = 0; c < channels; ++c)
+        for (int64_t i = 0; i < n; ++i)
+        {
+            const float v = x[c][size_t (i) * stride];
+            peak = std::max (peak, std::abs (v));
+            sixteen = sixteen && v * 32768.0f == std::nearbyint (v * 32768.0f);
+        }
+    // else (a lossy file, a resampled one, 24 bit) the sample's own peak is full scale: a quiet one keeps its 16 bits of detail
+    scale = sixteen && peak <= 1.0f ? 1.0f / 32768.0f : std::max (peak, 1e-9f) / 32767.0f;
+    const float inverse = 1.0f / scale;
+    for (int c = 0; c < channels; ++c)
+    {
+        data[c].assign (size_t (n + kPad), 0);
+        for (int64_t i = 0; i < n; ++i)
+            data[c][size_t (i)] = int16_t (std::clamp (std::lround (x[c][size_t (i) * stride] * inverse), -32768L, 32767L));
+    }
+    if (channels == 1)
+        data[1].clear(); // a mono sample keeps no second channel
+}
 
 namespace
 {
@@ -124,10 +154,11 @@ std::shared_ptr<Sample> resample (const Sample& in, double rate)
     out->channels = in.channels;
     out->rate = rate;
     out->frames = int64_t (std::floor ((in.frames - 1) / step)) + 1;
+    std::vector<float> made[2];
     for (int c = 0; c < in.channels; ++c)
     {
-        auto& data = out->data[c];
-        data.assign (size_t (out->frames + Sample::kPad), 0.0f);
+        auto& data = made[c];
+        data.assign (size_t (out->frames), 0.0f);
         for (int64_t n = 0; n < out->frames; ++n)
         {
             const double t = double (n) * step;
@@ -145,6 +176,10 @@ std::shared_ptr<Sample> resample (const Sample& in, double rate)
             data[size_t (n)] = float (sum * fc);
         }
     }
+    const float* x[2] { made[0].data(), made[1].data() };
+    const double rateWas = out->rate;
+    out->store (x, in.channels, out->frames);
+    out->rate = rateWas;
     return out;
 }
 } // namespace
@@ -178,7 +213,7 @@ size_t SamplePool::bytes() const
     std::scoped_lock l (lock_);
     size_t n = 0;
     for (const auto& [path, s] : samples_)
-        n += (s->data[0].size() + s->data[1].size()) * sizeof (float);
+        n += (s->data[0].size() + s->data[1].size()) * sizeof (int16_t);
     return n;
 }
 } // namespace ts

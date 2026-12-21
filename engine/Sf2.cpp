@@ -419,9 +419,11 @@ std::shared_ptr<const Sample> readSf2Sample (const std::string& path, std::strin
     s->channels = 1;
     s->rate = h.rate > 0 ? h.rate : 44100;
     s->frames = frames;
-    s->data[0].assign (size_t (frames + Sample::kPad), 0.0f);
+    std::vector<float> x (static_cast<size_t> (frames));
     for (int64_t i = 0; i < frames; ++i)
-        s->data[0][size_t (i)] = low.empty() ? words[size_t (i)] / 32768.0f : float ((int32_t (words[size_t (i)]) * 256) | low[size_t (i)]) / 8388608.0f;
+        x[size_t (i)] = low.empty() ? words[size_t (i)] / 32768.0f : float ((int32_t (words[size_t (i)]) * 256) | low[size_t (i)]) / 8388608.0f;
+    const float* c[1] { x.data() };
+    s->store (c, 1, frames); // 24-bit (sm24) is kept to 16
     if (h.loopEnd > h.loopStart && h.loopStart >= h.start)
     {
         s->loopStart = int64_t (h.loopStart - h.start);

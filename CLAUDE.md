@@ -28,4 +28,7 @@
   played, 3.7 s at 48 kHz (the user, 2026-12-20: "Ikke laste piano uten at det spørres om").
 - A drum part's setup starts afresh at a program change to another kit (the keyboard does it at every program change); the same
   program again keeps it: JamKomp and hosts send bank and program again before Play, and the setup only at tick 0 (2026-12-20).
+- Chance comes from `std::minstd_rand` through the engine's own `unit()`, never a `std::*_distribution`: those differ between MSVC
+  and libc++, and the same song must pick the same samples everywhere (an Android build of the engine rendered a song bit for bit
+  as Windows does only after this, 2026-12-21).
 - Tests open no sound card: `common/build.ps1 sampler/TommyRompler -Test`.

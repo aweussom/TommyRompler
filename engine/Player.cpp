@@ -8,6 +8,13 @@ namespace ts
 {
 namespace
 {
+// A draw in [0, 1) from the generator, worked out here: std::minstd_rand is the same everywhere, but the standard's distributions
+// are not (MSVC's and libc++'s give other numbers), and the same song must pick the same samples on Windows and on a tablet.
+double unit (std::minstd_rand& r) { return double (r() - std::minstd_rand::min()) / (double (std::minstd_rand::max() - std::minstd_rand::min()) + 1.0); }
+} // namespace
+
+namespace
+{
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kShortestRelease = 0.005; // shorter, and a note-off clicks
 constexpr double kSilent = 1e-5;           // -100 dB: the voice is done
@@ -168,7 +175,7 @@ void Player::start (const Loaded& l, int key, int velocity, double gain)
     const double level = fromDb (r.volume) * r.amplitude / 100.0 * velocityGain (r, velocity) * keyGain_[size_t (key)] * gain;
     double keyPan = keyPan_[size_t (key)];
     if (keyPan > 1)
-        keyPan = std::uniform_real_distribution<double> (-1.0, 1.0) (random_);
+        keyPan = 2.0 * unit (random_) - 1.0;
     const double pan = keyPan >= -1 && l.sample->channels == 1 ? keyPan : std::clamp (r.pan, -100.0, 100.0) / 100.0;
     if (l.sample->channels == 1)
     {
@@ -292,7 +299,7 @@ void Player::noteOn (int key, int velocity)
         }
 
     // a note retriggered while the pedal holds it: the old one rings on, as on a piano, until the pedal goes up
-    const double chance = std::uniform_real_distribution<double> (0.0, 1.0) (random_);
+    const double chance = unit (random_);
     auto eligible = [&] (const Loaded& l) {
         const Region& r = l.r;
         if (key < r.lokey || key > r.hikey || velocity < r.lovel || velocity > r.hivel)
@@ -317,7 +324,7 @@ void Player::noteOn (int key, int velocity)
     {
         // the first stroke of a key takes the first recording, as the reference player does: a render starts the same every time
         const int last = lastRandomPosition_[size_t (key)];
-        randomPosition = last > 0 ? std::uniform_int_distribution<int> (1, randomLength - 1) (random_) : 1;
+        randomPosition = last > 0 ? 1 + std::min (randomLength - 2, int (unit (random_) * (randomLength - 1))) : 1;
         if (last > 0 && randomPosition >= last)
             ++randomPosition;
         lastRandomPosition_[size_t (key)] = randomPosition;

@@ -114,3 +114,11 @@ The engine stays here. HALion would only be an extra place to play the same voic
 - Holes: `savePreset` saves a layer or program, never a multi (Slot Rack); no documented way to set a slot's MIDI channel from a script;
   no command line, so no headless render for tests; Library Creator (VST Sound) has no script API; SFZ import and FLAC likely unsupported.
 - Bank/program select by MSB/LSB would have to be rewritten in Lua.
+
+## One file per voice instead of hundreds (not now, 2026-12-22)
+A voice of 200-900 small FLAC files costs per file on first read (opening; the virus scanner's look at each new file), not per MB.
+Reading a voice's files on several threads (Player::load) took a kit from 518 to 88 ms and five voices to about 0.5 s, with the files in
+the OS cache. If first reads are still slow, the next step needs no engine change: the packer writes one FLAC per voice and the SFZ
+gives each region its `offset=`/`end=` in it (SFZ has both opcodes; Kontakt's "monoliths" are the same idea). Cost: a voice is then one
+large file to decode whole, and a re-cut of one note rewrites the whole file. Streaming from disk (Kontakt's DFD: a preload of each
+sample's start in memory, the rest read as it plays) is the other known way; it is much more code and not needed while voices fit in memory.

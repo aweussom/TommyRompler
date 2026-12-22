@@ -11,12 +11,16 @@ namespace
 class JuceReader final : public SampleReader
 {
 public:
-    JuceReader() { formats_.registerBasicFormats(); }
-
     std::shared_ptr<const Sample> read (const std::string& path, std::string& error) override
     {
+        // one set of formats a thread: a voice's files are read on several at once (Player::load)
+        thread_local const auto formats = [] {
+            auto f = std::make_unique<juce::AudioFormatManager>();
+            f->registerBasicFormats();
+            return f;
+        }();
         const juce::File file (juce::String::fromUTF8 (path.c_str()));
-        std::unique_ptr<juce::AudioFormatReader> reader (formats_.createReaderFor (file));
+        std::unique_ptr<juce::AudioFormatReader> reader (formats->createReaderFor (file));
         if (reader == nullptr)
         {
             error = file.existsAsFile() ? "not a sound file: " + path : "no such file: " + path;
@@ -40,8 +44,6 @@ public:
         return s;
     }
 
-private:
-    juce::AudioFormatManager formats_;
 };
 } // namespace
 

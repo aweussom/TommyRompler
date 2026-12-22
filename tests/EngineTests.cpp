@@ -11,6 +11,10 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <Libraries.h>
+#include <Library.h>
+
+#include <chrono>
 #include <cmath>
 #include <set>
 
@@ -1165,4 +1169,37 @@ TEST_CASE ("An unlooped sample at another rate is made at the output's rate: a t
     (void) sc;
     CHECK (std::hypot (a, b) == Catch::Approx (0.5).margin (0.01)); // in the middle, each side at full level
     CHECK (worst < 0.0004);
+}
+
+// how long reading an instrument takes, step by step, twice in one process (the second time its samples are in the pool):
+// LOADTIME="msb/lsb/program[d] ..." (d: a kit), the library as the plug-in finds it
+TEST_CASE ("probe: load time", "[.loadtime]")
+{
+    ts::Library library;
+    rompler::addAll (library, rompler::libraryPaths());
+    auto& pool = rompler::sharedPool();
+    using clock = std::chrono::steady_clock;
+    auto ms = [] (clock::time_point a, clock::time_point b) { return std::chrono::duration<double, std::milli> (b - a).count(); };
+    for (int round = 1; round <= 2; ++round)
+        for (const auto& word : juce::StringArray::fromTokens (juce::SystemStats::getEnvironmentVariable ("LOADTIME", {}), " ", ""))
+        {
+            const bool drums = word.endsWithChar ('d');
+            const auto p = juce::StringArray::fromTokens (word.trimCharactersAtEnd ("d"), "/", "");
+            const ts::Address a { p[0].getIntValue(), p[1].getIntValue(), p[2].getIntValue() };
+            const auto t0 = clock::now();
+            auto path = library.find (a, drums);
+            if (ts::isSf2 (path))
+                path = ts::sf2Preset (path, a.msb, a.program, drums);
+            const auto t1 = clock::now();
+            const auto instrument = ts::isSf2 (path) ? ts::readSf2 (path) : ts::readSfz (path);
+            const auto t2 = clock::now();
+            ts::Player player;
+            player.load (instrument, pool);
+            const auto t3 = clock::now();
+            player.prepare (juce::SystemStats::getEnvironmentVariable ("LOADRATE", "48000").getDoubleValue(), 512);
+            const auto t4 = clock::now();
+            WARN ("round " << round << " " << word << " " << path << ": find " << ms (t0, t1) << " ms, parse " << ms (t1, t2) << " ms ("
+                           << instrument.regions.size() << " regions), samples " << ms (t2, t3) << " ms, prepare " << ms (t3, t4) << " ms; pool "
+                           << pool.bytes() / 1048576 << " MB");
+        }
 }

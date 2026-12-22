@@ -1203,3 +1203,18 @@ TEST_CASE ("probe: load time", "[.loadtime]")
                            << pool.bytes() / 1048576 << " MB");
         }
 }
+
+TEST_CASE ("The sample pool keeps what is in use, and lets the longest unused go first down to a size", "[sfz]")
+{
+    ts::SamplePool pool { ts::makeFileReader() };
+    std::string error;
+    auto sine = pool.get ("*sine", error), noise = pool.get ("*noise", error), silence = pool.get ("*silence", error);
+    const size_t noiseBytes = (noise->data[0].size() + noise->data[1].size()) * sizeof (float);
+    pool.get ("*sine", error); // asked for again: now the newest
+    sine.reset();
+    noise.reset();              // sine and noise unused; silence in use
+    pool.trim (noiseBytes + 1000); // room for about the noise: the one asked for longest ago goes (noise), sine stays
+    CHECK (pool.bytes() < noiseBytes);
+    pool.trim (0);               // all that is unused goes; silence is in use and stays
+    CHECK (pool.bytes() == (silence->data[0].size() + silence->data[1].size()) * sizeof (float));
+}

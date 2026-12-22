@@ -50,7 +50,10 @@ public:
     /** The sample at another rate, by a long windowed sinc, made once and kept like the others. Not on the audio thread. */
     std::shared_ptr<const Sample> atRate (const std::string& path, const std::shared_ptr<const Sample>& sample, double rate);
     /** Lets go of samples no region uses any more. */
-    void trim();
+    void trim() { trim (0); }
+    /** Lets go of samples no region uses, the longest unused first, until the pool holds at most keepBytes: what was used lately stays
+        for the next instrument that wants it. What is in use always stays, however much it is. */
+    void trim (size_t keepBytes);
     size_t bytes() const;
 
 private:
@@ -58,5 +61,7 @@ private:
     mutable std::mutex lock_;
     std::map<std::string, std::shared_ptr<const Sample>> samples_;
     std::map<std::string, std::pair<uintmax_t, int64_t>> stamps_; // a file's size and time when it was read: changed on disk, it is read again
+    std::map<std::string, uint64_t> used_;                          // when each was last asked for, in asks: the oldest goes first
+    uint64_t asks_ = 0;
 };
 } // namespace ts

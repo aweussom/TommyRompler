@@ -4,8 +4,28 @@
 #include "Libraries.h"
 #include "PluginEditor.h"
 
+#include <windows.h>
+
 namespace
 {
+/** Samples kept read beyond what is in use: a quarter of this PC's memory (8 GB of 32, 4 of 16). The longest unused go first. */
+size_t poolKeep()
+{
+    static const size_t keep = size_t (juce::jmax (1024, juce::SystemStats::getMemorySizeInMegabytes() / 4)) * 1048576;
+    return keep;
+}
+/** This DLL stays in the process when its last copy goes: a host that removes every track before it makes the next style's would
+    otherwise unload it, and the samples with it, and read them all again (JamKomp, 2026-12-22: 0.7 s a voice against 9 ms). Once. */
+void stayLoaded()
+{
+    static const bool pinned = [] {
+        HMODULE self = nullptr;
+        return GetModuleHandleExW (GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
+                                   reinterpret_cast<LPCWSTR> (&poolKeep), &self) != 0;
+    }();
+    juce::ignoreUnused (pinned);
+}
+
 const juce::StringArray kModes { "Auto", "Melodic", "Drums" }; // saved in projects: new ones at the end
 const juce::StringArray kParts { "1", "16" };
 
@@ -100,6 +120,7 @@ PluginProcessor::PluginProcessor()
     : AudioProcessor (buses()), Thread ("TommyRompler loader"), state (*this, nullptr, "TommyRompler", layout()),
       channel_ (library(), rompler::sharedPool()), multi_ (library(), rompler::sharedPool())
 {
+    stayLoaded();
     mode_ = state.getRawParameterValue ("mode");
     parts_ = state.getRawParameterValue ("parts");
     for (int c = 0; c < ts::Multi::kParts; ++c)
@@ -199,6 +220,7 @@ void PluginProcessor::loadNow()
         if (const auto problems = multi_.load(); !problems.empty())
             DBG ("TommyRompler: " << problems);
     named();
+    rompler::sharedPool().trim (poolKeep()); // what no copy uses any more goes, the oldest first, past a quarter of the memory
 }
 
 void PluginProcessor::run()

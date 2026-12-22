@@ -99,7 +99,10 @@ std::shared_ptr<const Sample> SamplePool::get (const std::string& path, std::str
         if (const auto found = samples_.find (path); found != samples_.end())
         {
             if (stamps_[path] == now)
+            {
+                used_[path] = ++asks_;
                 return found->second;
+            }
             // changed on disk since (a set cut again): what was made from it goes too; players that hold it keep it until they let go
             for (auto i = samples_.begin(); i != samples_.end();)
                 i = i->first == path || i->first.rfind (path + "@", 0) == 0 ? samples_.erase (i) : std::next (i);
@@ -114,6 +117,7 @@ std::shared_ptr<const Sample> SamplePool::get (const std::string& path, std::str
     }
     std::scoped_lock l (lock_);
     stamps_[path] = now;
+    used_[path] = ++asks_;
     return samples_.emplace (path, sample).first->second;
 }
 
@@ -192,18 +196,38 @@ std::shared_ptr<const Sample> SamplePool::atRate (const std::string& path, const
     {
         std::scoped_lock l (lock_);
         if (const auto found = samples_.find (key); found != samples_.end())
+        {
+            used_[key] = ++asks_;
             return found->second;
+        }
     }
     std::shared_ptr<const Sample> made = resample (*sample, rate);
     std::scoped_lock l (lock_);
+    used_[key] = ++asks_;
     return samples_.emplace (key, made).first->second;
 }
 
-void SamplePool::trim()
+void SamplePool::trim (size_t keepBytes)
 {
     std::scoped_lock l (lock_);
-    for (auto i = samples_.begin(); i != samples_.end();)
-        i = i->second.use_count() == 1 ? samples_.erase (i) : std::next (i);
+    auto size = [] (const Sample& s) { return (s.data[0].size() + s.data[1].size()) * sizeof (float); };
+    size_t total = 0;
+    std::vector<std::pair<uint64_t, std::string>> unused; // when last asked for, and its name
+    for (const auto& [path, s] : samples_)
+    {
+        total += size (*s);
+        if (s.use_count() == 1) // only the pool holds it
+            unused.emplace_back (used_[path], path);
+    }
+    std::sort (unused.begin(), unused.end());
+    for (const auto& [asked, path] : unused)
+    {
+        if (total <= keepBytes)
+            break;
+        total -= size (*samples_[path]);
+        samples_.erase (path);
+        used_.erase (path);
+    }
     for (auto i = stamps_.begin(); i != stamps_.end();)
         i = samples_.count (i->first) == 0 ? stamps_.erase (i) : std::next (i);
 }

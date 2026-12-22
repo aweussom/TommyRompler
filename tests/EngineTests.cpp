@@ -1209,12 +1209,14 @@ TEST_CASE ("The sample pool keeps what is in use, and lets the longest unused go
     ts::SamplePool pool { ts::makeFileReader() };
     std::string error;
     auto sine = pool.get ("*sine", error), noise = pool.get ("*noise", error), silence = pool.get ("*silence", error);
-    const size_t noiseBytes = (noise->data[0].size() + noise->data[1].size()) * sizeof (float);
+    const size_t noiseBytes = (noise->data[0].size() + noise->data[1].size()) * sizeof (int16_t);
     pool.get ("*sine", error); // asked for again: now the newest
     sine.reset();
     noise.reset();              // sine and noise unused; silence in use
-    pool.trim (noiseBytes + 1000); // room for about the noise: the one asked for longest ago goes (noise), sine stays
+    const size_t silenceBytes = (silence->data[0].size() + silence->data[1].size()) * sizeof (int16_t);
+    pool.trim (noiseBytes / 2);  // less room than the noise: the one asked for longest ago goes (noise), and then it fits: sine stays
     CHECK (pool.bytes() < noiseBytes);
+    CHECK (pool.bytes() > silenceBytes); // the sine is still there
     pool.trim (0);               // all that is unused goes; silence is in use and stays
-    CHECK (pool.bytes() == (silence->data[0].size() + silence->data[1].size()) * sizeof (float));
+    CHECK (pool.bytes() == silenceBytes);
 }

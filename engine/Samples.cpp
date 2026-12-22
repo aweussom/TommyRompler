@@ -210,7 +210,7 @@ std::shared_ptr<const Sample> SamplePool::atRate (const std::string& path, const
 void SamplePool::trim (size_t keepBytes)
 {
     std::scoped_lock l (lock_);
-    auto size = [] (const Sample& s) { return (s.data[0].size() + s.data[1].size()) * sizeof (float); };
+    auto size = [] (const Sample& s) { return (s.data[0].size() + s.data[1].size()) * sizeof (int16_t); };
     size_t total = 0;
     std::vector<std::pair<uint64_t, std::string>> unused; // when last asked for, and its name
     for (const auto& [path, s] : samples_)

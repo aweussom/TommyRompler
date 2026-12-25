@@ -1,11 +1,16 @@
 # Open
 
 - Stand-ins for GS and General MIDI 2 numbering (2026-12-25, the rule in `Library::entryFor`), what is left:
-  - A GS variation numbered 8 or 64 stays silent, because those two banks are kept out of the rule. How many parts of real styles
-    that is has not been counted. A song that says it is GS (a GS reset) could be given the rule for every bank.
+  - A GS variation numbered 8 or 64 stays silent, because those two banks are kept out of the rule. Counted over 1,208 GS-numbered
+    styles: 442 parts at MSB 8 (in 357 styles, 30 %) and 190 at MSB 64 (in 158), of 6,687 parts without a sample of their own. The
+    address alone cannot tell them from the arranger keyboard's bank 8, and an exact entry there would be that keyboard's voice,
+    possibly of another kind. So the one who knows the maker must say so: a host asks for 0/0/program itself for such a part
+    (preferred, nothing to build here), or the song carries a GS reset and the sampler takes every bank as a variation after it.
   - A General MIDI 2 kit (bank 120) gets a kit by the stand-in chain, not one of its kind: both kits of a test style became the
     same one. A map with `drums 120 * N` lines can name the kit per program; the kit names are the maker's, so such a map is a
-    user's own file, not this repository's.
+    user's own file, not this repository's. The second drum track of such a style is a percussion kit (the most used kit numbers
+    in 690 styles are percussion kits), and a drum kit under it plays the wrong instruments on its keys: that needs the keys
+    translated, as `docs/kit-keys.tsv` does for the keyboard's kits, not only a kit named.
   - Levels: the GM set's instruments are not matched to the sampled voices. One GS-numbered song peaked at +9.1 dBFS in the
     float file with every part playing, against -1.9 with drums and bass alone (not listened to).
 

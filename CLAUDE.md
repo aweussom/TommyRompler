@@ -15,6 +15,11 @@
 - `Contents/Resources/TommyRompler-kit-keys.tsv` (= `docs/kit-keys.tsv`) is read by the JJazzLab fork at run time to split a drum
   part (kit pieces with grade same/near to a GM-mapped drum plug-in, the rest here): its column names and order stay; new columns go at
   the end. The GM set has a stand-in kit at every kit address in it (`gm-kits.tsv`, made from the table).
+- A melodic address no library names plays what the same program plays in bank 0 (`Library::entryFor`): styles made for GS and
+  General MIDI 2 instruments number their sounds in banks no map has (GS the variation in the MSB, GM2 its melodic bank 121 with the
+  variation in the LSB), and every such part was silent (the user, 2026-12-25). Bank 120, GM2's rhythm bank, is drums on any channel
+  and gets a kit by the kits' own stand-in chain. An exact entry always wins, and so does a map's own line (a Mega Voice's stand-in
+  with its `keys`); a program bank 0 has nothing for stays silent.
 - An opcode the parser does not know is listed (`Instrument::unknown`), never silently dropped.
 - Audio thread: `Player::render` and the MIDI calls allocate nothing. `load` and `prepare` happen with the audio stopped.
 - CC120, CC121 and CC123 act at once; nothing is kept from one song to the next (a host seeking sends them, then the whole state).

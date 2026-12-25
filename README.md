@@ -9,8 +9,10 @@ click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
 Plays sample sets by bank and program, as a VST3 for Windows 11: one MIDI channel of a GM/XG synth, one copy per track. Made to play the
 arranger styles JJazzLab sends, in place of FluidSynth. It records nothing; the sampling robot is a project of its own.
 
-- Bank select (CC0, CC32) and program choose the instrument; drums on channels 9 and 10, and for bank 126 or 127 (the parameter Mode
-  can force melodic or drums).
+- Bank select (CC0, CC32) and program choose the instrument; drums on channels 9 and 10, and for bank 120 (General MIDI 2's rhythm
+  bank), 126 or 127 (the parameter Mode can force melodic or drums).
+- A bank no library names plays what the same program plays in bank 0, as a GS or XG module does for a variation it lacks: a song or
+  style numbered for a GS or General MIDI 2 instrument gets each part's GM sound rather than silence.
 - GM and XG System On start afresh; CC7, 10, 11, 64, 120, 121, 123 and the pitch bend; the XG drum-setup SysEx
   (`F0 43 1n 4C 3s kk pp vv F7`; setup 0 is channel 10's, 1 channel 9's, or as the XG part mode says) sets each key's level (pp 02,
   (vv/127)²), pitch (00 semitones, 01 cents, 40 none) and pan (04: 01 left, 40 centre, 7F right, 00 random per note). The pan replaces the

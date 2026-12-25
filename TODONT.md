@@ -11,6 +11,15 @@ kept at `../../ext/sfizz-src` to learn from.
 **Verdict: no** (2026-12-18). Its licence reads differently in each source (CC BY-SA, personal use only, non-commercial), and its author says
 it is compiled from other people's banks. Nothing from it may ship.
 
+## `melodic * * N` lines in the shipped GM maps, for banks no map names
+
+**Verdict: no** (2026-12-25; not built, decided from the lookup). It would give every unknown bank a sound without touching the engine:
+the map format already takes a star for the MSB. Why not: a star line names a file, so an unknown bank would always play the shipped GM
+set, also where the user's own library has the sound at bank 0. With the rule in `Library::entryFor` (an unnamed bank plays what bank 0
+plays for the program) three of the eleven stand-in parts of two test files, one numbered as GS and one as GM2, came from the user's own
+sampled voices (0/0/12, 0/0/4, 0/0/89) and the rest from the GM set. It would also be three generated maps to keep in step (`make_gm_map.py`, `make_fluid_map.py`, the VSCO
+map) instead of one rule with a test.
+
 ## Swirly Drums (Karoryfer, CC0) for the brush kits
 
 **Verdict: no** (2026-12-19, the user, by ear). The only freely licensed brush kit we found (CC0, SFZ, 2.6 GB with several mics;

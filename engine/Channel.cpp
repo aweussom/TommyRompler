@@ -77,7 +77,7 @@ bool Channel::drums() const
         return mode_ == Mode::Drums;
     if (const int part = channel_ >= 1 ? partMode_[size_t (channel_ - 1)] : -1; part >= 0)
         return part != 0;
-    if (msb_ == 126 || msb_ == 127)
+    if (msb_ == 120 || msb_ == 126 || msb_ == 127) // 120: General MIDI 2's rhythm bank, on any channel
         return true;
     return (channel_ == 9 || channel_ == 10) && msb_ == 0;
 }

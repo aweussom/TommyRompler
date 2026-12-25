@@ -588,6 +588,64 @@ TEST_CASE ("The library: the most exact entry wins, and kits come from their fol
     CHECK (library.find ({ 126, 0, 0 }, true).empty()); // percussion is never a stand-in
 }
 
+// Styles of GS and General MIDI 2 instruments name their sounds in banks no map has: every such part was silent ("no instrument for 69/4/25").
+TEST_CASE ("The library: a bank it has nothing for plays the same program of bank 0", "[library]")
+{
+    Shelf shelf ("melodic 0 * 33 bass.sfz\nmelodic 0 * 25 guitar.sfz\nmelodic 8 2 25 own.sfz\nmelodic 0 0 17 organ.sfz\nmelodic 0 37 17 perc.sfz\n"
+                 "melodic 0 * 27\tjazz.sfz\tkeys 0-95\n",
+                 { { "bass.sfz", 0 }, { "guitar.sfz", 0 }, { "own.sfz", 0 }, { "organ.sfz", 0 }, { "perc.sfz", 0 }, { "jazz.sfz", 0 } });
+    ts::Library library;
+    library.add (shelf.path ("map.tsv").toStdString());
+    REQUIRE (library.problems().empty());
+    auto is = [&] (ts::Address a, const juce::String& end) {
+        INFO (a.text());
+        CHECK (juce::String (library.find (a, false)).endsWith (end));
+    };
+    is ({ 121, 28, 33 }, "bass.sfz");  // General MIDI 2: the melodic bank, the variation in the LSB
+    is ({ 69, 4, 25 }, "guitar.sfz");  // GS: the variation in the MSB
+    is ({ 8, 2, 25 }, "own.sfz");      // what the library has for the address still wins
+    is ({ 8, 3, 25 }, "guitar.sfz");
+    is ({ 0, 37, 17 }, "perc.sfz");
+    is ({ 0, 12, 17 }, "organ.sfz");   // XG: a variation of bank 0 it lacks
+    is ({ 44, 4, 17 }, "organ.sfz");
+    CHECK (library.keys ({ 58, 4, 27 }, false) == std::pair { 0, 95 }); // with the keys of the one that plays
+    CHECK (library.find ({ 121, 0, 99 }, false).empty());               // nothing for the program in bank 0 either: still nothing
+    CHECK (library.find ({ 0, 0, 99 }, false).empty());
+}
+
+TEST_CASE ("General MIDI 2's rhythm bank (120) is a kit on any channel: its program's kit, else a kit rather than silence", "[channel]")
+{
+    Shelf shelf ("melodic * * * piano.sfz\n", { { "piano.sfz", 0 } });
+    const auto kits = shelf.folder.getFile().getChildFile ("kits");
+    for (const auto& [kit, volume] : { std::pair { "127-000-000-Standard", -12 }, std::pair { "127-000-040-Brush", -24 } })
+        kits.getChildFile (kit).createDirectory(),
+            kits.getChildFile (kit).getChildFile (juce::String (kit) + ".sfz").replaceWithText ("<region> sample=*sine pitch_keycenter=60 volume=" + juce::String (volume));
+    ts::Library library;
+    library.add (shelf.folder.getFile().getFullPathName().toStdString());
+    CHECK (juce::String (library.find ({ 120, 0, 40 }, true)).endsWith ("Brush.sfz"));
+    CHECK (juce::String (library.find ({ 120, 0, 99 }, true)).contains ("kits")); // no kit 99: one of the bank's
+    ts::SamplePool pool { ts::makeFileReader() };
+    ts::Channel c (library, pool);
+    c.prepare (kRate, 512);
+    send (c, { 0xB3, 7, 127 }); // channel 4: not a drum channel by its number
+    send (c, { 0x93, 60, 127 });
+    const double piano = level (c);
+    CHECK (!c.drums());
+    send (c, { 0xB3, 120, 0 });
+    send (c, { 0xB3, 0, 120 });
+    send (c, { 0xB3, 32, 0 });
+    send (c, { 0xC3, 40 });
+    CHECK (c.drums());
+    send (c, { 0x93, 60, 127 });
+    CHECK (level (c) - piano == Catch::Approx (-24).margin (0.5)); // the brush kit, not the piano
+    send (c, { 0xB3, 120, 0 });
+    send (c, { 0xB3, 0, 121 }); // the melodic bank again
+    send (c, { 0xC3, 0 });
+    CHECK (!c.drums());
+    send (c, { 0x93, 60, 127 });
+    CHECK (level (c) - piano == Catch::Approx (0).margin (0.5));
+}
+
 TEST_CASE ("A map line's keys: a GM stand-in for a Mega Voice leaves out the noises above key 95", "[library]")
 {
     Shelf shelf ("melodic 8 2 3\tg.sfz\tkeys 0-95\t# a Mega Voice's stand-in\nmelodic 0 * 27\tg.sfz\nmelodic 8 2 4\tg.sfz\tkeys 9\n",

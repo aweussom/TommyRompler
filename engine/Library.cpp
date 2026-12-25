@@ -251,8 +251,12 @@ const Library::Entry* Library::entryFor (Address a, bool drums) const
     {
         // an instrument rather than silence: a bank nothing here names holds a variation of the sound the same program has in bank 0
         // (GS numbers the variation in the MSB, General MIDI 2 in the LSB of its melodic bank 121, XG in the LSB of bank 0), so that
-        // sound plays, as a GS or XG module does for a variation it lacks
-        return a.msb != 0 || a.lsb != 0 ? search ({ 0, 0, a.program }) : nullptr;
+        // sound plays, as a GS or XG module does for a variation it lacks. Never for bank 8 or 64: there the program is not General
+        // MIDI's (the arranger keyboard's own bank, where 8/5/18 is a bass and 0/0/18 an organ; XG's effects), so it would be another
+        // kind of instrument
+        if (a.msb == 8 || a.msb == 64 || (a.msb == 0 && a.lsb == 0))
+            return nullptr;
+        return search ({ 0, 0, a.program });
     }
     if (a.msb != 126 && a.msb != 127) // GM sends no bank for drums: a map can name its kit as drums 0 * *; else Yamaha's numbers
         if (const auto* e = search ({ 127, a.lsb, a.program }))

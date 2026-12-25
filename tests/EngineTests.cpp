@@ -604,7 +604,8 @@ TEST_CASE ("The library: a bank it has nothing for plays the same program of ban
     is ({ 121, 28, 33 }, "bass.sfz");  // General MIDI 2: the melodic bank, the variation in the LSB
     is ({ 69, 4, 25 }, "guitar.sfz");  // GS: the variation in the MSB
     is ({ 8, 2, 25 }, "own.sfz");      // what the library has for the address still wins
-    is ({ 8, 3, 25 }, "guitar.sfz");
+    CHECK (library.find ({ 8, 3, 25 }, false).empty());  // bank 8 and 64 number their sounds their own way: no guess there
+    CHECK (library.find ({ 64, 0, 25 }, false).empty());
     is ({ 0, 37, 17 }, "perc.sfz");
     is ({ 0, 12, 17 }, "organ.sfz");   // XG: a variation of bank 0 it lacks
     is ({ 44, 4, 17 }, "organ.sfz");

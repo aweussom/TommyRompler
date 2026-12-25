@@ -1,5 +1,14 @@
 # Open
 
+- Stand-ins for GS and General MIDI 2 numbering (2026-12-25, the rule in `Library::entryFor`), what is left:
+  - A GS variation numbered 8 or 64 stays silent, because those two banks are kept out of the rule. How many parts of real styles
+    that is has not been counted. A song that says it is GS (a GS reset) could be given the rule for every bank.
+  - A General MIDI 2 kit (bank 120) gets a kit by the stand-in chain, not one of its kind: both kits of a test style became the
+    same one. A map with `drums 120 * N` lines can name the kit per program; the kit names are the maker's, so such a map is a
+    user's own file, not this repository's.
+  - Levels: the GM set's instruments are not matched to the sampled voices. One GS-numbered song peaked at +9.1 dBFS in the
+    float file with every part playing, against -1.9 with drums and bass alone (not listened to).
+
 - GM program 2 (Electric Grand) in the GM set: Greg Sullivan's CP80 (SFZ, CC BY 3.0, about 15 MB of the 40 MB E-Pianos set, the one
   TommyPiano's "CP80" uses) instead of the Discord bank's. Less urgent since TommyPiano stays in the laptop package (the user,
   2026-12-20); the address stays, only the sound improves. make_gm_pack.py must fetch it in CI like the others; CREDITS.md.

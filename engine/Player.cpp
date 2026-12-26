@@ -276,11 +276,18 @@ void Player::enter (Voice& v, Stage stage)
     }
 }
 
+void Player::holdBend (Voice& v)
+{
+    if (!v.bendHeld)
+        v.bend = bend_, v.bendHeld = true;
+}
+
 void Player::release (Voice& v)
 {
     if (v.stage == Stage::Done || v.stage == Stage::Release)
         return;
     v.released = true;
+    holdBend (v);
     if (v.stage == Stage::Delay)
     {
         v.stage = Stage::Done;
@@ -297,6 +304,7 @@ void Player::shutOff (Voice& v)
     else
     {
         v.released = true;
+        holdBend (v);
         v.stage = Stage::Release;
         v.envMul = std::pow (0.001, 1.0 / std::max (1.0, v.region->r.offTime * rate_));
     }
@@ -412,6 +420,10 @@ void Player::releaseKey (int key)
         if (v.stage != Stage::Done && v.key == key && !v.released && v.region->r.trigger != Trigger::Release
             && v.region->mode != LoopMode::OneShot)
             release (v);
+    // a one-shot plays on, but its key is up: it keeps its bend as well
+    for (auto& v : voices_)
+        if (v.stage != Stage::Done && v.key == key && v.region != nullptr && v.region->mode == LoopMode::OneShot)
+            holdBend (v);
     if (takenOver_[size_t (key)]) // its end was in the transition that took over
     {
         takenOver_[size_t (key)] = false;
@@ -434,7 +446,10 @@ void Player::releaseKey (int key)
             // a release sample is never held by its key: it plays its envelope out
             for (auto& v : voices_)
                 if (v.region == &l && v.started == clock_)
+                {
                     v.keyDown = false;
+                    holdBend (v);
+                }
         }
     }
 }
@@ -555,7 +570,8 @@ void Player::renderVoice (Voice& v, float* outL, float* outR, int n)
     const Loaded& l = *v.region;
     const Region& r = l.r;
     const Sample& s = *l.sample;
-    const double bendCents = bend_ >= 0 ? bend_ * r.bendUp : -bend_ * r.bendDown;
+    const double bend = v.bendHeld ? v.bend : bend_;
+    const double bendCents = bend >= 0 ? bend * r.bendUp : -bend * r.bendDown;
     double vibrato = 0;
     if (r.pitchLfoFreq > 0 && r.pitchLfoDepth != 0 && v.lfoAge >= r.pitchLfoDelay)
         vibrato = r.pitchLfoDepth * std::sin (2 * kPi * v.lfoPhase);

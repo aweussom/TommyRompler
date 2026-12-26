@@ -69,6 +69,8 @@ private:
         bool keyDown = false, pedalHeld = false, released = false;
         uint64_t started = 0; // the player's clock when it began
         double position = 0, ratio = 1;
+        double bend = 0;       // the wheel as it stood when the note was let go, once bendHeld
+        bool bendHeld = false; // a note let go keeps its bend: what the wheel does next is for the notes after it
         double env = 0, envStep = 0, envMul = 1, sustain = 1, stageLeft = 0;
         Stage stage = Stage::Done;
         float gainL = 1, gainR = 1;
@@ -79,6 +81,7 @@ private:
 
     void start (const Loaded& region, int key, int velocity, double gain);
     void release (Voice& v);
+    void holdBend (Voice& v);
     void shutOff (Voice& v);    // ended by another note: its own release, or its off_time
     void takeOver (int key);    // a transition into another key ends this one's sound
     void releaseKey (int key);

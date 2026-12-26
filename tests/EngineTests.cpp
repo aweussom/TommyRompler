@@ -1370,3 +1370,60 @@ TEST_CASE ("Without an interval nothing changes: a legato region plays over the 
     rig.run (0.1);
     CHECK (rig.player.voicesSounding() == 2);
 }
+
+TEST_CASE ("A note let go keeps its bend; one the pedal holds follows the wheel until the pedal is up")
+{
+    const double down = 100 * std::pow (2.0, -2 / 12.0); // two semitones under the sine's 100 Hz
+    Rig rig ("<region> sample=*sine pitch_keycenter=60 ampeg_release=4");
+    rig.player.noteOn (60, 127);
+    rig.player.pitchBend (0);
+    rig.run (0.2);
+    rig.player.noteOff (60);
+    rig.player.pitchBend (8192);
+    auto o = rig.run (0.5);
+    CHECK (std::abs (frequency (o.l, 0.05, 0.45) - down) < 1.5); // the tail stays where it was let go
+    rig.player.controller (120, 0);
+    rig.player.noteOn (60, 127);
+    o = rig.run (0.5);
+    CHECK (std::abs (frequency (o.l, 0.05, 0.45) - 100) < 1.5); // a new note is at its own pitch
+
+    rig.player.controller (64, 127);
+    rig.player.noteOff (60);
+    rig.player.pitchBend (0);
+    o = rig.run (0.5);
+    CHECK (std::abs (frequency (o.l, 0.05, 0.45) - down) < 1.5); // held by the pedal: it follows
+    rig.player.controller (64, 0);
+    rig.player.pitchBend (8192);
+    o = rig.run (0.5);
+    CHECK (std::abs (frequency (o.l, 0.05, 0.45) - down) < 1.5); // the pedal is up: it stays
+}
+
+TEST_CASE ("A release sample and a one-shot keep the bend of the moment their key went up")
+{
+    // a second of 100 Hz in a file: the made sine is one period, over at once when it is not looped
+    juce::TemporaryFile wav (".wav");
+    {
+        juce::AudioBuffer<float> b (1, 48000);
+        for (int i = 0; i < 48000; ++i)
+            b.setSample (0, i, 0.5f * float (std::sin (2 * 3.14159265358979 * 100.0 * i / 48000.0)));
+        std::unique_ptr<juce::OutputStream> out = std::make_unique<juce::FileOutputStream> (wav.getFile());
+        juce::WavAudioFormat f;
+        auto w = f.createWriterFor (out, juce::AudioFormatWriterOptions().withSampleRate (48000).withNumChannels (1).withBitsPerSample (24));
+        REQUIRE (w != nullptr);
+        w->writeFromAudioSampleBuffer (b, 0, 48000);
+    }
+    const auto region = "<region> sample=" + wav.getFile().getFullPathName().replaceCharacter ('\\', '/').toStdString() + " pitch_keycenter=60";
+    const double down = 100 * std::pow (2.0, -2 / 12.0);
+    for (const std::string how : { " trigger=release", " loop_mode=one_shot" })
+    {
+        Rig rig (region + how);
+        REQUIRE (rig.errors.empty());
+        rig.player.noteOn (60, 127);
+        rig.player.pitchBend (0);
+        rig.run (0.1);
+        rig.player.noteOff (60);
+        rig.player.pitchBend (8192);
+        auto o = rig.run (0.5);
+        CHECK (std::abs (frequency (o.l, 0.05, 0.45) - down) < 1.5);
+    }
+}

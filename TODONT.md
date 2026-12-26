@@ -42,3 +42,16 @@ again for each strength. An interval with a range says it in one region per key 
 recording can serve a zone of keys. What it costs: another SFZ player ignores `x_` opcodes and would play every transition of a
 key at once. Our sets are played by this engine only; reading `sw_previous` as well would be one comparison, should a set from
 elsewhere need it.
+
+## Several instruments kept ready on one channel, for a part that changes voice between a style's sections
+
+**Verdict: not built** (2026-12-26, the user). An arranger style's sections may select voices of their own on a channel: in more
+than half of the keyboard's factory styles some channel plays several voices over its sections. The engine holds one instrument
+a channel. A program change in the middle of a song works, but with a hole: the new instrument is read on the loader thread (about
+9 ms when its samples are still in the pool, about 0.7 s when not), notes that come before it is taken up are not played, and the
+notes still sounding are cut when it is. The idea was a channel that keeps several instruments ready, changes at once, and lets
+the old voice ring out. Why not: the sampler cannot know which voices a song is going to ask for, so the host would have to name
+them ahead, and a host that knows them can as well give each voice a track of its own. That is what the user's closed program
+does: one track, with its own copy of the plug-in, for each voice. Copies are cheap here (the sample pool is shared within the
+process, and a copy reads nothing until it is asked for a sound). The JJazzLab fork has one plug-in for each of sixteen MIDI
+channels and no room for that; the user's leaning the same day is that it ignores the changes for now and plays one voice a part.

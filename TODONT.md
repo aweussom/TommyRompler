@@ -30,3 +30,15 @@ skarptromme-slaget"; foxtrot "helt ubrukelig", bossa "useless". Why: it is a pun
 shaped by CC-driven envelopes (`ampeg_*_oncc`, `ampeg_*cc`), which our engine does not play, so the stir rings after every snare hit;
 and a 2-minute load for one kit. What we do instead: the GM stand-in leaves sweeps and swirls out and plays a brush stroke as the snare
 10 dB down (`make_gm_pack.py`). Real brushes: MODO DRUM (the JJazzLab fork) or a recording of the user's friend.
+
+## `sw_previous` for recorded transitions (a slide or a run from one note into the next)
+
+**Verdict: no** (2026-12-26, agreed with the sampling project before anything was recorded). `sw_previous` is the standard opcode
+for "the last key was this one", so it will be proposed again. Why not: the ordinary note must not sound together with its
+transition, so the ordinary regions become `trigger=first`, and then every bound note needs a `trigger=legato` region of its own,
+also where no transition is recorded (the same key again, more than an octave away, intervals left out). `sw_previous` names one
+key, so that is a region for each previous key: about a hundred lines for every key just to say "play the ordinary note", and
+again for each strength. An interval with a range says it in one region per key zone (`x_lointerval=13 x_hiinterval=127`), and one
+recording can serve a zone of keys. What it costs: another SFZ player ignores `x_` opcodes and would play every transition of a
+key at once. Our sets are played by this engine only; reading `sw_previous` as well would be one comparison, should a set from
+elsewhere need it.

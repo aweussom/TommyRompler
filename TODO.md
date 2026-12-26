@@ -85,6 +85,26 @@ shows what playing them back takes. Done marks what the engine has today.
    articulation for the next key-on or key-off: bend in fast, medium or slow, gliss, grace, shake, growl, pizzicato, staccato, trill. That
    takes legato triggers (**done**: trigger=legato) and recorded transitions chosen by a CC (missing: an SFZ locc80/hicc80 on a region,
    and a release-side articulation). A note-on while the last still sounds: 30 % of S.Art2 notes.
+   **Recorded transitions, agreed with the sampling project 2026-12-26.** Built so far: the interval and the take-over (tests
+   in `tests/EngineTests.cpp`); no set uses them yet, and nothing was heard. The keyboard plays a recorded
+   transition when a note starts while the last key is still down: one per interval up to 12 semitones (wider, the pitch jumps at
+   once), two layers by the new note's strength, and it ends the first note itself. The sets will say it like this, and the engine
+   has to read it:
+   - **done**: `x_lointerval` / `x_hiinterval`, semitones with a sign, this key minus the previous key; `x_interval=N` sets both. The previous
+     key is the one pressed last before this one that is still down. A region with an interval never plays on a first note.
+   - a key's regions: `trigger=first` for the ordinary note, and `trigger=legato` ones that together cover -127..127 (a transition
+     where one is recorded, the ordinary sample again elsewhere). Not `sw_previous`: it would take a region per previous key just
+     to say "the ordinary note".
+   - **done**: a region chosen by an interval ends the voices of the previous key with a short fade (that voice's `off_time`),
+     as the keyboard does, and that key plays no release sample when it goes up. The file is the whole new note with its own
+     loop, so no crossfade between recordings.
+   - **missing**: `loccN` / `hiccN` for any controller (today 64 only), at the note-on and, for `trigger=release`, at the note-off: the ART
+     buttons. **Wait**: whether a press let go before the note still arms it is not measured yet.
+   - not measured yet, so not to be built on: chords (keys 0-40 ms apart, a key over two held), the pedal, and whether a note
+     10-80 ms after the last key went up starts as after a long rest (it has no slide; today's "first" fits that). As built, a
+     bound note takes over from the key pressed last, whatever else is held, and a key that was taken over but is still down
+     counts as the previous key for the next note.
+   - size: about 490 recordings a voice (47 MB as 16-bit stereo for the beginnings alone), 52 voices; the ART ones about as much again.
 5. Pitch bend smooth, over the range the part sets by RPN 0. **Missing**: the range comes only from the region (bend_up/bend_down);
    RPN 101/100 + CC6/38 must set it. Pedal steel slides only by bend: about 10 bend messages per note, 48 % of its notes bound.
 6. Controllers. CC11 everywhere (5 M messages): **done**. CC74 cutoff and CC71 resonance on pads and synths (0.5 M): **missing**.

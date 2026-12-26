@@ -1279,3 +1279,94 @@ TEST_CASE ("The sample pool keeps what is in use, and lets the longest unused go
     pool.trim (0);               // all that is unused goes; silence is in use and stays
     CHECK (pool.bytes() == silenceBytes);
 }
+
+TEST_CASE ("SFZ: x_interval, x_lointerval and x_hiinterval say which interval from the previous key a region is for", "[sfz]")
+{
+    const auto i = ts::parseSfz ("<region> sample=*sine key=60 "
+                                 "<region> sample=*sine key=60 trigger=legato x_interval=-3 "
+                                 "<group> trigger=legato x_lointerval=1 <region> sample=*sine key=60 x_hiinterval=12 "
+                                 "<group> <region> sample=*sine key=61", {});
+    REQUIRE (i.regions.size() == 4);
+    CHECK (!i.regions[0].byInterval);
+    CHECK (i.regions[1].byInterval);
+    CHECK (i.regions[1].loInterval == -3);
+    CHECK (i.regions[1].hiInterval == -3);
+    CHECK (i.regions[2].byInterval);
+    CHECK (i.regions[2].loInterval == 1);
+    CHECK (i.regions[2].hiInterval == 12);
+    CHECK (!i.regions[3].byInterval); // a new <group> starts over
+    CHECK (i.unknown.empty());
+}
+
+namespace
+{
+// the ordinary note is 20 dB down; the transition a fourth up is at full level; every other bound note is the ordinary one again
+const std::string kTransitions = "<global> ampeg_release=0.01 "
+                                 "<region> sample=*sine trigger=first volume=-20 "
+                                 "<region> sample=*sine trigger=legato x_interval=5 "
+                                 "<region> sample=*sine trigger=legato x_lointerval=-127 x_hiinterval=4 volume=-20 "
+                                 "<region> sample=*sine trigger=legato x_lointerval=6 x_hiinterval=127 volume=-20 ";
+} // namespace
+
+TEST_CASE ("A recorded transition is chosen by the interval from the key still down, and takes that key's sound over")
+{
+    Rig rig (kTransitions + "<region> sample=*noise trigger=release volume=-20 ampeg_release=0.05");
+    REQUIRE (rig.errors.empty());
+    rig.player.noteOn (60, 127);
+    const double plain = db (rms (rig.run (0.3).l, 0.1));
+    CHECK (rig.player.voicesSounding() == 1);
+
+    rig.player.noteOn (65, 127); // a fourth up while 60 is down: the transition
+    auto o = rig.run (0.3);
+    CHECK (rig.player.voicesSounding() == 1);                                            // 60 has ended, though its key is still down
+    CHECK (std::abs (db (rms (o.l, 0.1)) - (plain + 20)) < 0.5);                         // the loud region
+    CHECK (std::abs (frequency (o.l, 0.1, 0.3) - 100 * std::pow (2.0, 5 / 12.0)) < 3.0); // and only the new pitch
+    rig.player.noteOff (60); // the key that was taken over: its end was in the transition, so no release sample
+    CHECK (rig.player.voicesSounding() == 1);
+
+    rig.player.noteOn (67, 127); // two semitones up from 65: no transition for that, the ordinary note, and 65 ends too
+    o = rig.run (0.3);
+    CHECK (rig.player.voicesSounding() == 1);
+    CHECK (std::abs (db (rms (o.l, 0.1)) - plain) < 0.5);
+    CHECK (std::abs (frequency (o.l, 0.1, 0.3) - 100 * std::pow (2.0, 7 / 12.0)) < 3.0);
+    rig.player.noteOff (65);
+    CHECK (rig.player.voicesSounding() == 1);
+    rig.player.noteOff (67); // the note that sounds: its release sample plays
+    CHECK (rig.player.voicesSounding() == 2);
+    rig.player.controller (120, 0); // the made noise has no end of its own, as a recorded release sample has
+    rig.run (0.1);
+    CHECK (rig.player.voicesSounding() == 0);
+
+    rig.player.noteOn (65, 127); // after a rest: a first note, never a transition
+    CHECK (std::abs (db (rms (rig.run (0.3).l, 0.1)) - plain) < 0.5);
+}
+
+TEST_CASE ("The previous key is the one pressed last, also among keys of the same moment; the same key again is interval 0")
+{
+    Rig rig (kTransitions);
+    rig.player.noteOn (60, 127);
+    const double plain = db (rms (rig.run (0.3).l, 0.1));
+    rig.player.noteOn (62, 127); // +2: the ordinary note again
+    rig.player.noteOn (67, 127); // at the same moment: +5 from 62 (the transition), not +7 from 60
+    auto o = rig.run (0.3);
+    CHECK (rig.player.voicesSounding() == 1);
+    CHECK (std::abs (db (rms (o.l, 0.1)) - (plain + 20)) < 0.5);
+
+    rig.player.noteOn (67, 127); // struck again while it is down: interval 0, the ordinary note, and the old one ends
+    o = rig.run (0.3);
+    CHECK (rig.player.voicesSounding() == 1);
+    CHECK (std::abs (db (rms (o.l, 0.1)) - plain) < 0.5);
+    rig.player.noteOff (67);
+    rig.run (0.2);
+    CHECK (rig.player.voicesSounding() == 0); // its note-off ends it: the key is not marked as taken over by itself
+}
+
+TEST_CASE ("Without an interval nothing changes: a legato region plays over the note before it")
+{
+    Rig rig ("<global> ampeg_release=0.01 <region> sample=*sine trigger=first <region> sample=*sine trigger=legato");
+    rig.player.noteOn (60, 127);
+    rig.run (0.1);
+    rig.player.noteOn (64, 127);
+    rig.run (0.1);
+    CHECK (rig.player.voicesSounding() == 2);
+}

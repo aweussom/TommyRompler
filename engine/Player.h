@@ -79,6 +79,8 @@ private:
 
     void start (const Loaded& region, int key, int velocity, double gain);
     void release (Voice& v);
+    void shutOff (Voice& v);    // ended by another note: its own release, or its off_time
+    void takeOver (int key);    // a transition into another key ends this one's sound
     void releaseKey (int key);
     void enter (Voice& v, Stage stage);
     void renderVoice (Voice& v, float* l, float* r, int n);
@@ -91,6 +93,9 @@ private:
     std::array<Voice, kVoices> voices_ {};
     std::array<bool, 128> keyDown_ {};
     std::array<uint64_t, 128> keyTime_ {};  // when each key went down
+    std::array<uint64_t, 128> keyOrder_ {}; // and in which order: two keys of the same moment still have a first and a second
+    uint64_t order_ = 0;
+    std::array<bool, 128> takenOver_ {};    // a transition took this key's sound over: its note-off plays no release sample
     std::array<int, 128> keyVelocity_ {};
     std::array<int, 128> lastRandomPosition_ {}; // x_seq_random: the position each key played last
     std::array<float, 128> keyGain_ = [] { std::array<float, 128> g {}; g.fill (1.0f); return g; }();

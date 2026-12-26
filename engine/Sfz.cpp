@@ -363,6 +363,12 @@ struct Builder
             r.seqPosition = std::max (1, whole (name, v));
         else if (is ({ "x_seq_random" }))
             r.seqRandom = v != "0" && v != "off" && v != "false";
+        else if (is ({ "x_lointerval" }))
+            r.loInterval = whole (name, v), r.byInterval = true;
+        else if (is ({ "x_hiinterval" }))
+            r.hiInterval = whole (name, v), r.byInterval = true;
+        else if (is ({ "x_interval" }))
+            r.loInterval = r.hiInterval = whole (name, v), r.byInterval = true;
         else if (is ({ "lorand" }))
             r.lorand = real (name, v);
         else if (is ({ "hirand" }))

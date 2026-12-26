@@ -21,6 +21,11 @@ struct Region
     int swLokey = -1, swHikey = -1, swLast = -1, swDown = -1, swUp = -1; // keyswitches; -1 is none
     int seqLength = 1, seqPosition = 1;
     bool seqRandom = false; // x_seq_random: the positions in chance order, never the same twice running
+    // x_lointerval, x_hiinterval, x_interval: semitones from the previous key to this one, the previous key being the one pressed last
+    // before this that is still down. A recorded transition (a slide or a run from one note into the next). A region with an interval
+    // never plays on a first note, and it takes over from the previous key: that key's sound ends, as on the arranger keyboard.
+    bool byInterval = false;
+    int loInterval = -127, hiInterval = 127;
     double lorand = 0, hirand = 1;
     Trigger trigger = Trigger::Attack;
     int group = 0, offBy = 0;

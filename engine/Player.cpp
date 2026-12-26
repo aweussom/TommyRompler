@@ -176,17 +176,7 @@ void Player::start (const Loaded& l, int key, int velocity, double gain)
     if (r.group != 0) // what this one shuts off: other keys only; a key struck again rings on under itself, as on the arranger keyboard
         for (auto& v : voices_)
             if (v.stage != Stage::Done && v.region != nullptr && v.region->r.offBy == r.group && !v.released && v.key != key)
-            {
-                // the voice shut off says how: its own release, or its off_time
-                if (v.region->r.offMode == OffMode::Normal)
-                    release (v);
-                else
-                {
-                    v.released = true;
-                    v.stage = Stage::Release;
-                    v.envMul = std::pow (0.001, 1.0 / std::max (1.0, v.region->r.offTime * rate_));
-                }
-            }
+                shutOff (v);
 
     Voice& v = freeVoice();
     v = Voice {};
@@ -299,6 +289,27 @@ void Player::release (Voice& v)
     enter (v, Stage::Release);
 }
 
+void Player::shutOff (Voice& v)
+{
+    // the voice shut off says how: its own release, or its off_time
+    if (v.region->r.offMode == OffMode::Normal)
+        release (v);
+    else
+    {
+        v.released = true;
+        v.stage = Stage::Release;
+        v.envMul = std::pow (0.001, 1.0 / std::max (1.0, v.region->r.offTime * rate_));
+    }
+}
+
+void Player::takeOver (int key)
+{
+    for (auto& v : voices_)
+        if (v.stage != Stage::Done && v.region != nullptr && v.key == key && !v.released)
+            shutOff (v);
+    takenOver_[size_t (key)] = true;
+}
+
 void Player::noteOn (int key, int velocity)
 {
     key &= 127;
@@ -313,9 +324,17 @@ void Player::noteOn (int key, int velocity)
     }
     velocity = std::min (velocity, 127);
     bool first = true;
+    int previous = -1; // the key pressed last that is still down: a transition is recorded for the interval from it
     for (int k = 0; k < 128; ++k)
-        first = first && !keyDown_[size_t (k)];
+        if (keyDown_[size_t (k)])
+        {
+            first = false;
+            if (previous < 0 || keyOrder_[size_t (k)] > keyOrder_[size_t (previous)])
+                previous = k;
+        }
     keyDown_[size_t (key)] = true;
+    keyOrder_[size_t (key)] = ++order_;
+    takenOver_[size_t (key)] = false;
     keyTime_[size_t (key)] = clock_;
     keyVelocity_[size_t (key)] = velocity;
     for (const auto& l : regions_)
@@ -332,6 +351,8 @@ void Player::noteOn (int key, int velocity)
         if (key < r.lokey || key > r.hikey || velocity < r.lovel || velocity > r.hivel)
             return false;
         if (r.trigger == Trigger::Release || (r.trigger == Trigger::First && !first) || (r.trigger == Trigger::Legato && first))
+            return false;
+        if (r.byInterval && (first || key - previous < r.loInterval || key - previous > r.hiInterval))
             return false;
         if (r.swLast >= 0 && lastSwitch_ != r.swLast)
             return false;
@@ -356,6 +377,7 @@ void Player::noteOn (int key, int velocity)
             ++randomPosition;
         lastRandomPosition_[size_t (key)] = randomPosition;
     }
+    bool taken = false;
     for (auto& l : regions_)
     {
         if (!eligible (l))
@@ -370,7 +392,17 @@ void Player::noteOn (int key, int velocity)
             play = ((l.sequence - 1) % r.seqLength) + 1 == r.seqPosition;
         }
         if (play && chance >= r.lorand && (chance < r.hirand || r.hirand >= 1))
+        {
+            // a transition holds the end of the note it comes from: that note's own sound ends here, and its key plays no release
+            // sample when it goes up (measured on the arranger keyboard, 2026-12-26: it ends the first note itself)
+            if (r.byInterval && !taken)
+            {
+                takeOver (previous);
+                takenOver_[size_t (key)] = false; // the same key again: it is the new note's key too
+                taken = true;
+            }
             start (l, key, velocity, 1.0);
+        }
     }
 }
 
@@ -380,6 +412,11 @@ void Player::releaseKey (int key)
         if (v.stage != Stage::Done && v.key == key && !v.released && v.region->r.trigger != Trigger::Release
             && v.region->mode != LoopMode::OneShot)
             release (v);
+    if (takenOver_[size_t (key)]) // its end was in the transition that took over
+    {
+        takenOver_[size_t (key)] = false;
+        return;
+    }
     // its release samples, at the velocity it was struck with, softer the longer it was held
     const double held = double (clock_ - keyTime_[size_t (key)]) / rate_;
     const int velocity = std::max (1, keyVelocity_[size_t (key)]);
@@ -474,6 +511,7 @@ void Player::allSoundOff()
         v.stage = Stage::Done, v.region = nullptr;
     keyDown_.fill (false);
     pedalKeys_.fill (false);
+    takenOver_.fill (false);
     lastRandomPosition_.fill (0);
     for (auto& l : regions_)
         l.sequence = 0;

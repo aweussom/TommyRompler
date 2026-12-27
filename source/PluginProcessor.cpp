@@ -121,6 +121,9 @@ PluginProcessor::PluginProcessor()
       channel_ (library(), rompler::sharedPool()), multi_ (library(), rompler::sharedPool())
 {
     stayLoaded();
+    addParameter (ready_ = new juce::AudioParameterBool (juce::ParameterID { "ready", 3 }, "Ready", false,
+                      juce::AudioParameterBoolAttributes().withAutomatable (false).withCategory (juce::AudioProcessorParameter::outputMeter)));
+    startTimer (10);
     mode_ = state.getRawParameterValue ("mode");
     parts_ = state.getRawParameterValue ("parts");
     for (int c = 0; c < ts::Multi::kParts; ++c)
@@ -136,7 +139,11 @@ PluginProcessor::PluginProcessor()
     startThread (juce::Thread::Priority::low);
 }
 
-PluginProcessor::~PluginProcessor() { stopThread (2000); }
+PluginProcessor::~PluginProcessor()
+{
+    stopTimer();
+    stopThread (2000);
+}
 
 bool PluginProcessor::isBusesLayoutSupported (const BusesLayout& l) const
 {
@@ -201,6 +208,19 @@ void PluginProcessor::named()
     const juce::SpinLock::ScopedLockType lock (names_);
     name_ = one;
     partNames_ = parts;
+}
+
+bool PluginProcessor::allLoaded() const
+{
+    if (!sixteen())
+        return !channel_.pending();
+    return multiReady_.load() && !multi_.pending();
+}
+
+void PluginProcessor::updateReady()
+{
+    if (const bool ready = allLoaded(); ready != ready_->get())
+        ready_->setValueNotifyingHost (ready ? 1.0f : 0.0f);
 }
 
 void PluginProcessor::loadNow()
@@ -377,6 +397,8 @@ void PluginProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Midi
         load();
     if (buffer.getNumSamples() > at)
         render (at, buffer.getNumSamples() - at);
+    if (ready_->get() && !allLoaded())
+        updateReady();
 }
 
 void PluginProcessor::getStateInformation (juce::MemoryBlock& dest)

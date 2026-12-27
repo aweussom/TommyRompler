@@ -1341,13 +1341,14 @@ TEST_CASE ("A recorded transition is chosen by the interval from the key still d
     CHECK (std::abs (db (rms (rig.run (0.3).l, 0.1)) - plain) < 0.5);
 }
 
-TEST_CASE ("The previous key is the one pressed last, also among keys of the same moment; the same key again is interval 0")
+TEST_CASE ("The previous key is the one pressed last; keys together are a chord; the same key again is interval 0")
 {
     Rig rig (kTransitions);
     rig.player.noteOn (60, 127);
     const double plain = db (rms (rig.run (0.3).l, 0.1));
     rig.player.noteOn (62, 127); // +2: the ordinary note again
-    rig.player.noteOn (67, 127); // at the same moment: +5 from 62 (the transition), not +7 from 60
+    rig.run (0.1);
+    rig.player.noteOn (67, 127); // +5 from 62 (the transition), not +7 from 60
     auto o = rig.run (0.3);
     CHECK (rig.player.voicesSounding() == 1);
     CHECK (std::abs (db (rms (o.l, 0.1)) - (plain + 20)) < 0.5);
@@ -1359,6 +1360,18 @@ TEST_CASE ("The previous key is the one pressed last, also among keys of the sam
     rig.player.noteOff (67);
     rig.run (0.2);
     CHECK (rig.player.voicesSounding() == 0); // its note-off ends it: the key is not marked as taken over by itself
+}
+
+TEST_CASE ("Keys struck together are a chord: all sound, none is a transition from another")
+{
+    Rig rig (kTransitions);
+    rig.player.noteOn (60, 127);
+    rig.run (0.01);
+    rig.player.noteOn (65, 127); // a fourth up, 10 ms later
+    rig.run (0.01);
+    rig.player.noteOn (70, 127);
+    rig.run (0.1);
+    CHECK (rig.player.voicesSounding() == 3);
 }
 
 TEST_CASE ("Without an interval nothing changes: a legato region plays over the note before it")

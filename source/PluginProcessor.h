@@ -9,7 +9,7 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
-class PluginProcessor final : public juce::AudioProcessor, private juce::Thread
+class PluginProcessor final : public juce::AudioProcessor, private juce::Thread, private juce::Timer
 {
 public:
     PluginProcessor();
@@ -54,6 +54,12 @@ private:
     static BusesProperties buses();
     void run() override; // the loader
     void loadNow();
+    // "Ready": a read-only parameter, last, not in the state; on when everything asked for can sound. processBlock takes it off with
+    // the block that first sees something missing; the message thread's timer puts it on, also while no block is processed.
+    bool allLoaded() const;
+    void updateReady();
+    void timerCallback() override { updateReady(); }
+    juce::AudioParameterBool* ready_ = nullptr;
     bool sixteen() const { return parts_->load() > 0.5f; }
     void makeMulti(); // the loader's (or offline the audio thread's): prepares the sixteen parts, then gives them what a project had
     void deliver (const uint8_t* data, size_t size);

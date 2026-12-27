@@ -340,6 +340,11 @@ void Player::noteOn (int key, int velocity)
             if (previous < 0 || keyOrder_[size_t (k)] > keyOrder_[size_t (previous)])
                 previous = k;
         }
+    // keys struck together are a chord, not a transition (the arranger keyboard: 0 to 40 ms apart all sound; 500 ms is a
+    // transition; the limit between is not measured)
+    if (previous >= 0 && clock_ - keyTime_[size_t (previous)] < uint64_t (0.05 * rate_)
+        && std::any_of (regions_.begin(), regions_.end(), [] (const Loaded& l) { return l.r.byInterval; }))
+        first = true;
     keyDown_[size_t (key)] = true;
     keyOrder_[size_t (key)] = ++order_;
     takenOver_[size_t (key)] = false;

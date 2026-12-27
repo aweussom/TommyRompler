@@ -161,3 +161,4 @@ sample's start in memory, the rest read as it plays) is the other known way; it 
 - [x] Keys less than 60 ms apart are a chord and all sound (2026-12-27, measured by SoundFreeze: tenor sax chord at 60, transition from 70; trumpet and violin chord at 50, transition from 60; one take each).
 - As built: the key pressed last is the previous one; a pedal-held note is not (the key must be down). No rule yet for a key let go over a
   held one (the held one sounds again, not with its attack), for short gaps, or for ART1/ART2 (pressed before the note: latched for it).
+- [ ] Before voices with transitions go into an installer: tell the JJazzLab fork which they are, and let it test. Its styles play chords on some of these parts, and a slow strum (over 60 ms) on held notes could be taken for a transition.

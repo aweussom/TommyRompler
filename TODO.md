@@ -100,7 +100,7 @@ shows what playing them back takes. Done marks what the engine has today.
      loop, so no crossfade between recordings.
    - **missing**: `loccN` / `hiccN` for any controller (today 64 only), at the note-on and, for `trigger=release`, at the note-off: the ART
      buttons. **Wait**: whether a press let go before the note still arms it is not measured yet.
-   - not measured yet, so not to be built on: chords (keys 0-40 ms apart, a key over two held), the pedal, and whether a note
+   - not measured yet, so not to be built on: a key over two held, the pedal, and whether a note
      10-80 ms after the last key went up starts as after a long rest (it has no slide; today's "first" fits that). As built, a
      bound note takes over from the key pressed last, whatever else is held, and a key that was taken over but is still down
      counts as the previous key for the next note.
@@ -158,6 +158,6 @@ large file to decode whole, and a re-cut of one note rewrites the whole file. St
 sample's start in memory, the rest read as it plays) is the other known way; it is much more code and not needed while voices fit in memory.
 
 ## Transitions: what the second probe showed (SoundFreeze, 2026-12-27; details in its TODO.md)
-- [x] Keys less than 50 ms apart are a chord and all sound (2026-12-27; the limit is not measured: 40 ms is plain, 500 ms a transition).
+- [x] Keys less than 60 ms apart are a chord and all sound (2026-12-27, measured by SoundFreeze: tenor sax chord at 60, transition from 70; trumpet and violin chord at 50, transition from 60; one take each).
 - As built: the key pressed last is the previous one; a pedal-held note is not (the key must be down). No rule yet for a key let go over a
   held one (the held one sounds again, not with its attack), for short gaps, or for ART1/ART2 (pressed before the note: latched for it).

@@ -156,3 +156,9 @@ the OS cache. If first reads are still slow, the next step needs no engine chang
 gives each region its `offset=`/`end=` in it (SFZ has both opcodes; Kontakt's "monoliths" are the same idea). Cost: a voice is then one
 large file to decode whole, and a re-cut of one note rewrites the whole file. Streaming from disk (Kontakt's DFD: a preload of each
 sample's start in memory, the rest read as it plays) is the other known way; it is much more code and not needed while voices fit in memory.
+
+## Transitions: what the second probe showed (SoundFreeze, 2026-12-27; details in its TODO.md)
+- [ ] A minimum time since the previous note-on before a transition: keys 0-40 ms apart are a chord and must all sound (the reader takes the
+  previous key even within the same moment). 40 ms is plain, 500 ms a transition; 50 ms suggested, the limit not measured.
+- As built: the key pressed last is the previous one; a pedal-held note is not (the key must be down). No rule yet for a key let go over a
+  held one (the held one sounds again, not with its attack), for short gaps, or for ART1/ART2 (pressed before the note: latched for it).

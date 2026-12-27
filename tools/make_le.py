@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Makes a smaller copy of a sample library for TommyRompler LE: every sample as Ogg Vorbis, mono where it is mono.
 
-    python tools/make_le.py <library folder> <LE folder> [--kits-q 6] [--voices-q 4] [--mono-below -40] [--jobs n]
+    python tools/make_le.py <library folder> <LE folder> [--kits-q 6] [--voices-q 4] [--mono-below -40] [--jobs n] [--keep <folder name>]
 
 The LE folder mirrors the library: each .flac or .wav becomes an .ogg beside where it was, each .sfz is copied with its sample= paths
 pointing at them, other files are copied. Run it again after the library grows: only what is new or changed is made. Files in the LE
@@ -9,6 +9,7 @@ folder that the library no longer has are removed.
 
 Mono: a sample whose side (L-R)/2 is more than --mono-below dB under its mid (L+R)/2 is made mono, as the mid (TommyRompler plays a
 mono sample on both sides). Kits (a folder under genos-sett) get --kits-q: cymbals and hi-hats show lossy coding first (pre-echo).
+--keep: what lies under a folder of this name is copied as it is, and so is an SFZ that plays from it (percussion, say).
 Vorbis keeps the length to the sample (the file's last granule position), so loop points stay right; the tool checks it for every file.
 """
 import argparse, concurrent.futures, os, re, shutil, subprocess, sys
@@ -71,6 +72,7 @@ def main():
     a.add_argument("--voices-q", type=float, default=4)
     a.add_argument("--mono-below", type=float, default=-40)
     a.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) // 2))
+    a.add_argument("--keep", action="append", default=[])
     o = a.parse_args()
 
     wanted, work = set(), []
@@ -78,7 +80,8 @@ def main():
         if not f.is_file():
             continue
         rel = f.relative_to(o.library)
-        if f.suffix.lower() in AUDIO:
+        kept = any(k in rel.parts for k in o.keep)
+        if f.suffix.lower() in AUDIO and not kept:
             dst = o.le / rel.with_suffix(".ogg")
             wanted.add(dst)
             if not dst.exists() or dst.stat().st_mtime < f.stat().st_mtime:
@@ -89,7 +92,9 @@ def main():
             wanted.add(dst)
             if not dst.exists() or dst.stat().st_mtime < f.stat().st_mtime:
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                if f.suffix.lower() == ".sfz":
+                plays_kept = f.suffix.lower() == ".sfz" and any(
+                    re.search(rf"\b(default_path|sample)={re.escape(k)}[\\/]", f.read_text(encoding="utf-8")) for k in o.keep)
+                if f.suffix.lower() == ".sfz" and not kept and not plays_kept:
                     dst.write_text(SAMPLE.sub(r"\1.ogg", f.read_text(encoding="utf-8")), encoding="utf-8")
                 else:
                     shutil.copy2(f, dst)

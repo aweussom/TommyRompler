@@ -55,3 +55,11 @@ them ahead, and a host that knows them can as well give each voice a track of it
 does: one track, with its own copy of the plug-in, for each voice. Copies are cheap here (the sample pool is shared within the
 process, and a copy reads nothing until it is asked for a sound). The JJazzLab fork has one plug-in for each of sixteen MIDI
 channels and no room for that; the user's leaning the same day is that it ignores the changes for now and plays one voice a part.
+
+## Resampling the shipped GM library while it loads
+
+**Verdict: replaced** (2026-12-28). The GM pack's sources are mostly 44.1 kHz and the hosts run at 48 kHz, so every load resampled
+every loopless file, on one thread: 3.6–5 s for a VSCO instrument, 6–8 s for a GM drum kit, against under 0.25 s with no resampling.
+The files were in the disk cache; reading was not the cost. Spreading the resampling over the cores was proposed instead and not built:
+`tools/make_gm_pack.py` now makes the loopless files 48 kHz once and moves `offset` and `end` with them. Looped files and the
+SoundFont are left alone. A 44.1 kHz host still resamples at load.

@@ -9,6 +9,9 @@ Usage: python tools/make_gm_pack.py <out folder>
   which the map uses all of), and the map is written to out/ with $NAME = <NAME>.
 - WAV and AIFF become FLAC (lossless; about half the size), except a file with a loop in it (WAV "smpl", AIFF "MARK"): FLAC keeps
   no loop, so that file stays as it is. Float WAV stays too (FLAC has no float). The .sfz files are rewritten to the new names.
+- A converted file at another rate is made 48 kHz here, once: the engine would otherwise do it at every load (seconds for a
+  VSCO instrument, 2026-12-28). The offset= and end= of the regions that play it move with it. A file with a loop keeps its rate
+  (a looped one is not resampled at load either). A 44.1 kHz host resamples back at load.
 - Readmes and licence texts go along. Needs ffmpeg on the PATH.
 - A map line whose SFZ is a placeholder (the Discord bank's unfinished instruments: only built-in sounds, a sine) is left out: the
   user heard sine blips for a guitar (2026-12-19). FluidR3_GM, read before, plays those addresses.
@@ -45,35 +48,89 @@ SAMPLE = re.compile(r"sample\s*=\s*(.+?)(?=\s+[A-Za-z_][A-Za-z0-9_]*\s*=|\s*<|\s
 INCLUDE = re.compile(r'#include\s+"([^"]+)"')
 
 
-def chunks(path: Path):
-    """The chunk ids of a RIFF/WAV or FORM/AIFF file, and whether its WAV data is float."""
+def looped(path: Path):
+    """Whether a WAV or AIFF holds a loop (a WAV's "smpl" with loops, an AIFF's "INST" with a sustain loop), and whether its WAV data is
+    float. Markers and an "INST" or "smpl" that loop nothing do not count."""
     data = path.read_bytes()
     big = data[:4] == b"FORM"
-    ids, floating, at = [], False, 12
+    loop, floating, at = False, False, 12
     while at + 8 <= len(data):
         cid = data[at:at + 4]
         size = struct.unpack(">I" if big else "<I", data[at + 4:at + 8])[0]
-        ids.append(cid)
         if cid == b"fmt " and not big:
             tag = struct.unpack("<H", data[at + 8:at + 10])[0]
             if tag == 0xFFFE and size >= 40:  # extensible: the sub-format's first two bytes
                 tag = struct.unpack("<H", data[at + 32:at + 34])[0]
             floating = tag == 3
+        elif cid == b"smpl" and not big:
+            loop = loop or struct.unpack("<I", data[at + 36:at + 40])[0] > 0
+        elif cid == b"INST" and big:
+            loop = loop or struct.unpack(">H", data[at + 16:at + 18])[0] != 0  # the sustain loop's play mode
         at += 8 + size + (size & 1)
-    return ids, floating
+    return loop, floating
 
 
 def convertible(path: Path) -> bool:
-    ids, floating = chunks(path)
-    return not floating and b"smpl" not in ids and b"MARK" not in ids and b"INST" not in ids
+    if path.suffix.lower() == ".flac":  # keeps no loop
+        return True
+    loop, floating = looped(path)
+    return not floating and not loop
 
 
-def to_flac(src: Path, dst: Path):
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-map_metadata", "-1", "-c:a", "flac", "-compression_level", "8", str(dst)],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+RATE = 48000  # the rate the hosts run at
+
+
+def ffmpeg(args, src):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode:
         raise RuntimeError(f"ffmpeg: {src}: {r.stderr.strip()}")
+
+
+def to_flac(src: Path, dst: Path) -> float:
+    """Makes dst, at RATE; returns how many frames of it one frame of src became."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(src)],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+    rate = int(probe.stdout.strip() or RATE)
+    out = ["-map_metadata", "-1", "-c:a", "flac", "-compression_level", "8", str(dst)]
+    if rate == RATE:
+        ffmpeg(["-i", str(src), *out], src)
+        return 1.0
+    try:  # soxr where ffmpeg has it, else its own resampler with a long filter
+        ffmpeg(["-i", str(src), "-af", f"aresample={RATE}:resampler=soxr:precision=28", *out], src)
+    except RuntimeError:
+        ffmpeg(["-i", str(src), "-af", f"aresample={RATE}:filter_size=64:cutoff=0.97", *out], src)
+    return RATE / rate
+
+
+HEADER = re.compile(r"(<\w+>)")
+FRAMES = re.compile(r"(?<![A-Za-z0-9_])(offset|end)(\s*=\s*)(\d+)")
+NAMED = re.compile(r"(?<![A-Za-z0-9_])default_path\s*=\s*(.*?)(?=\s+[A-Za-z_][A-Za-z0-9_]*\s*=|\s*<|\s*$)", re.M)
+
+
+def move_frames(text: str, folder: Path, ratios: dict) -> str:
+    """offset= and end= are counted in the file's frames: moved with a resampled sample. A region's own, or its group's."""
+    parts = HEADER.split(text)  # [before, header, body, header, body, ...]
+    default, group, of_group = "", None, {}
+    ratio_of = {}
+    for i in range(1, len(parts), 2):
+        header, body = parts[i], re.sub(r"//.*", "", parts[i + 1])
+        if m := NAMED.search(body):
+            default = m.group(1).strip().replace("\\", "/")
+        sample = SAMPLE.search(body)
+        ratio = ratios.get(str((folder / default / sample.group(1).strip().replace("\\", "/")).resolve()).lower(), 1.0) if sample else None
+        if header == "<group>":
+            group, of_group = i, {"sample": ratio}
+        elif header == "<region>":
+            r = ratio if ratio is not None else of_group.get("sample") or 1.0
+            ratio_of[i] = r
+            if group is not None and FRAMES.search(parts[group + 1]):
+                if ratio_of.setdefault(group, r) != r:
+                    sys.exit(f"{folder}: a group's offset or end over samples of different rates")
+    for i, r in ratio_of.items():
+        if r != 1.0:
+            parts[i + 1] = FRAMES.sub(lambda m: m[1] + m[2] + str(round((int(m[3]) + (m[1] == "end")) * r) - (m[1] == "end")), parts[i + 1])
+    return "".join(parts)
 
 
 def used_files(sfz: Path, base: Path, seen: set):
@@ -257,7 +314,7 @@ def main():
                 sys.exit(f"{tsv.name}: {len(missing)} files named but not there, e.g. {missing[0]}")
             for f in sorted(files):
                 rel = f.relative_to(folder)
-                if f.suffix.lower() in AUDIO and convertible(f):
+                if f.suffix.lower() in AUDIO | {".flac"} and convertible(f):
                     dst = (target / rel).with_suffix(".flac")
                     jobs.append((f, dst))
                     converted[f.name.lower()] = dst.name
@@ -268,7 +325,7 @@ def main():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, dst)
     with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
-        list(pool.map(lambda j: to_flac(*j), jobs))
+        ratios = {str(j[1].resolve()).lower(): r for j, r in zip(jobs, pool.map(lambda j: to_flac(*j), jobs))}
     # the instruments name the new files: each converted file's name, matched without regard to case, as Windows finds files
     names = sorted(converted, key=len, reverse=True)
     pattern = re.compile("|".join(re.escape(n) for n in names), re.I) if names else None
@@ -276,10 +333,11 @@ def main():
         text = sfz.read_text(encoding="utf-8", errors="replace")
         if pattern:
             text = pattern.sub(lambda m: converted[m.group(0).lower()], text)
+        text = move_frames(text, sfz.parent, ratios)
         sfz.write_text(text, encoding="utf-8", newline="")
     kits = gm_kits(out)
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
-    print(f"{out}: {len(jobs)} to FLAC, {len(copies)} copied, {kits} keyboard kits from the GM kit, "
+    print(f"{out}: {sum(r != 1.0 for r in ratios.values())} made {RATE} Hz, {len(jobs)} to FLAC, {len(copies)} copied, {kits} keyboard kits from the GM kit, "
           f"{dropped} placeholder lines left out, {size / 2**20:.0f} MB")
 
 

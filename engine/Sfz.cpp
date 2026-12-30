@@ -502,6 +502,10 @@ Instrument parseSfz (const std::string& text, const std::string& folderIn)
                 case Control:
                     if (name == "default_path")
                         builder.defaultPath = slashes (value);
+                    else if (name == "x_width")
+                        result.width = std::strtof (value.c_str(), nullptr);
+                    else if (name == "x_dimension")
+                        result.dimension = std::strtof (value.c_str(), nullptr);
                     else if (name == "note_offset")
                         builder.noteOffset = builder.whole (name, value);
                     else if (name == "octave_offset")

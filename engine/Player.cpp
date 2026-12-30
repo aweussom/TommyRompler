@@ -38,6 +38,7 @@ std::vector<std::string> Player::load (const Instrument& instrument, SamplePool&
     std::vector<std::string> errors (instrument.errors.begin(), instrument.errors.end());
     allSoundOff();
     pool_ = &pool;
+    width_.set (instrument.width, instrument.dimension);
     regions_.clear();
     regions_.reserve (instrument.regions.size());
     // the files first, on several threads: on an SSD a voice's hundreds of small files cost per file (opening, the virus scanner), not
@@ -121,6 +122,7 @@ void Player::prepare (double rate, int maxBlock)
         }
     for (auto& s : scratch_)
         s.assign (size_t (std::max (maxBlock, kChunk)), 0.0f);
+    width_.prepare (rate);
     allSoundOff();
     resetControllers();
     volumeNow_ = volume_ * expression_;
@@ -536,6 +538,7 @@ void Player::allSoundOff()
     for (auto& l : regions_)
         l.sequence = 0;
     lastSwitch_ = defaultSwitch_;
+    width_.clear();
 }
 
 void Player::resetControllers()
@@ -764,6 +767,7 @@ void Player::render (float* l, float* r, int n)
                 if (v.stage == Stage::Done)
                     v.region = nullptr;
             }
+        width_.process (scratch_[0].data(), scratch_[1].data(), m);
         // the channel's volume and pan, ramped over the chunk so a change does not click
         const double target = volume_ * expression_;
         const double gainStep = (target - volumeNow_) / m, panStep = (pan_ - panNow_) / m;

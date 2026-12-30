@@ -7,6 +7,7 @@
 
 #include "Samples.h"
 #include "Sfz.h"
+#include "Width.h"
 
 #include <array>
 #include <cstdint>
@@ -116,5 +117,6 @@ private:
     double volume_ = 1, expression_ = 1, pan_ = 0; // targets
     double volumeNow_ = 1, panNow_ = 0;            // where the ramp is
     std::vector<float> scratch_[2];
+    Width width_; // of the instrument's own sound, before the channel's volume and pan
 };
 } // namespace ts

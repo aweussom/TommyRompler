@@ -13,6 +13,7 @@ namespace ts
 struct Instrument
 {
     std::vector<Region> regions;
+    float width = 0, dimension = 0; // x_width, x_dimension in <control>: Width.h
     int swDefault = -1;              // the keyswitch held when it is loaded
     std::set<std::string> unknown;   // opcodes read but not understood
     std::vector<std::string> errors; // a file that could not be read, a bad value

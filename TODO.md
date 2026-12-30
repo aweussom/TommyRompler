@@ -162,3 +162,22 @@ sample's start in memory, the rest read as it plays) is the other known way; it 
 - As built: the key pressed last is the previous one; a pedal-held note is not (the key must be down). No rule yet for a key let go over a
   held one (the held one sounds again, not with its attack), for short gaps, or for ART1/ART2 (pressed before the note: latched for it).
 - [ ] Before voices with transitions go into an installer: tell the JJazzLab fork which they are, and let it test. Its styles play chords on some of these parts, and a slow strum (over 60 ms) on held notes could be taken for a transition.
+
+## LE in mono, the width put back at playing (heard, built and installed 2026-12-30)
+
+The user compared original stereo with the mono sum through a widener on two pads, a piano, two string and two brass sounds: the
+difference is audible but has no musical meaning, so LE can be mono for most sounds. What was liked: a side made of the mid above
+200 Hz through three all-passes (4.7, 7.9, 12.3 ms; gains 0.6, 0.55, 0.5), added and subtracted, so the mono sum is unchanged. The
+amount 0.45 was too narrow (-7 dB side against mid; the brass samples have about -1 dB), 0.9 was "much better". TommyFX's Dimension
+suits strings, pads and piano, not brass. Drum kits were not tried.
+The user's rule the same day: Dimension is tolerated on everything except piano, bass and solo instruments (and, heard earlier,
+brass: ask). Drum kits MUST stay stereo.
+Answer (2026-12-30): brass gets the weak one tested last, Dimension at 15 % (with the wide widener, 0.9). Build after the
+MIDI recording is over, without installing.
+SmoothBrass confirmed by ear: wide widener + Dimension 15 % (version H).
+Then the same day: bass gets no widener either (nothing at all). Built into engine/Width.h and tools/make_le.py recipe().
+
+The laptop's GM banks (GM, VSCO) get the same, with `make_le.py --bank` (the user, 2026-12-30); FluidR3 is an .sf2 and stays stereo.
+Each stereo voice is fitted after it is made (rompler renders it and the original): the recipe's width is the most it gets, less where
+the original was narrower, and amplitude= in <global> gives it the original's level (strings were 2.9 dB too soft, measured).
+Six GM instruments keep their loops in the WAVs, which Ogg drops: the LE .sfz says them (held notes checked, same as the originals).

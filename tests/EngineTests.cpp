@@ -1440,3 +1440,27 @@ TEST_CASE ("A release sample and a one-shot keep the bend of the moment their ke
         CHECK (std::abs (frequency (o.l, 0.05, 0.45) - down) < 1.5);
     }
 }
+
+TEST_CASE ("Width: the two sides differ and the mono sum stays")
+{
+    ts::Width w;
+    w.set (0.9f, 0.0f);
+    w.prepare (48000);
+    std::vector<float> l (4800);
+    for (size_t i = 0; i < l.size(); ++i)
+        l[i] = std::sin (0.13f * float (i));
+    std::vector<float> r = l;
+    const auto in = l;
+    w.process (l.data(), r.data(), int (l.size()));
+    double side = 0, off = 0;
+    for (size_t i = 0; i < l.size(); ++i)
+    {
+        side += (l[i] - r[i]) * (l[i] - r[i]);
+        off = std::max (off, std::abs (double (l[i] + r[i]) / 2 - in[i]));
+    }
+    CHECK (side > 1.0);
+    CHECK (off < 1e-5);
+    const auto sfz = ts::parseSfz ("<control> x_width=0.45 x_dimension=1\n<control> default_path=a/\n<region> sample=b.wav", ".");
+    CHECK (sfz.width == 0.45f);
+    CHECK (sfz.dimension == 1.0f);
+}

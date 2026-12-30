@@ -2,7 +2,7 @@
 // Libraries.h - where TommyRompler finds its instruments, the same for the plug-in and the command line, in this order:
 //   - the folder "library" in the plug-in's Resources (what ships with it), when there is one;
 //   - every line of %APPDATA%\TommyRompler\libraries.txt (a folder or a map file; # starts a comment);
-//   - every path in the environment variable TOMMYROMPLER_LIBRARIES, apart by ';'.
+//   - every path in the environment variable WROMPLER_LIBRARIES, apart by ';'.
 // A later library's entry wins over an earlier one's as exact.
 #pragma once
 
@@ -15,7 +15,7 @@ namespace rompler
 {
 inline juce::File configFile()
 {
-    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory).getChildFile ("TommyRompler").getChildFile ("libraries.txt");
+    return juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory).getChildFile ("Wrompler").getChildFile ("libraries.txt");
 }
 
 inline juce::StringArray libraryPaths (const juce::File& shipped = {})
@@ -26,7 +26,7 @@ inline juce::StringArray libraryPaths (const juce::File& shipped = {})
     for (auto line : juce::StringArray::fromLines (configFile().loadFileAsString()))
         if (line = line.upToFirstOccurrenceOf ("#", false, false).trim(); line.isNotEmpty())
             paths.add (line);
-    for (const auto& p : juce::StringArray::fromTokens (juce::SystemStats::getEnvironmentVariable ("TOMMYROMPLER_LIBRARIES", {}), ";", ""))
+    for (const auto& p : juce::StringArray::fromTokens (juce::SystemStats::getEnvironmentVariable ("WROMPLER_LIBRARIES", {}), ";", ""))
         if (p.trim().isNotEmpty())
             paths.add (p.trim());
     return paths;

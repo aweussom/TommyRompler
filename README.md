@@ -1,7 +1,7 @@
-# TommyRompler
+# Wrompler
 
-**[Download TommyRompler for Windows (TommyRompler-Setup.exe)](https://github.com/aweussom/TommyRompler/releases/latest/download/TommyRompler-Setup.exe)**,
-or [all the Tommy instruments at once](https://github.com/aweussom/TommyCommon/releases/latest/download/TommyInstruments-Setup.exe) (a small installer that lets you tick the ones you want and fetches them).
+**[Download Wrompler for Windows (TommyRompler-Setup.exe)](https://github.com/aweussom/Wrompler/releases/latest/download/TommyRompler-Setup.exe)**,
+or [all the W instruments at once](https://github.com/aweussom/Wcommon/releases/latest/download/TommyInstruments-Setup.exe) (a small installer that lets you tick the ones you want and fetches them).
 Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it, with a complete General MIDI set inside (about
 600 MB of free samples), so it plays out of the box. Windows may say the installer is from an unknown publisher (it is not code-signed):
 click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
@@ -79,7 +79,7 @@ play it that way.
 ## A log, for finding a delay
 
 Set the environment variable `TOMMYROMPLER_LOG` to a file (for example `C:\Temp\rompler.log`) before starting the host. Every
-TommyRompler then appends to it, with the time to the millisecond:
+Wrompler then appends to it, with the time to the millisecond:
 - when it is made and given a project's state;
 - the host's sample rate;
 - each instrument it reads, with how long reading took;

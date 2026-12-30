@@ -3,7 +3,7 @@
 //   rompler render <x.sfz> <in.mid> <out.wav> [--rate hz]        every channel through one SFZ instrument, at volume 127 (0 dB) until
 //                                                                  the file sets it (the sampling tool's tests use it)
 //   rompler play <in.mid> <out.wav> [options]                    a GM/XG synth: each channel its instrument by bank and program
-//     --library <folder or map>   more instruments (after those of libraries.txt and TOMMYROMPLER_LIBRARIES; may come again)
+//     --library <folder or map>   more instruments (after those of libraries.txt and WROMPLER_LIBRARIES; may come again)
 //     --stems <folder>            also each channel by itself, ch01.wav ... ch16.wav
 //     --drums <n>                 channel n is drums whatever its bank (again for more); --melodic <n> the other way
 //     --rate <hz> (48000)  --tail <seconds> (3)

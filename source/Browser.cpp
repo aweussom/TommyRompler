@@ -189,7 +189,7 @@ void Browser::paint (juce::Graphics& g)
     {
         g.setColour (tw::colours::dim);
         g.setFont (juce::FontOptions (tw::readable (13.0f)));
-        g.drawText ("No instruments: name your library folders in %APPDATA%\\TommyRompler\\libraries.txt", getLocalBounds(), juce::Justification::centred);
+        g.drawText ("No instruments: name your library folders in %APPDATA%\\Wrompler\\libraries.txt", getLocalBounds(), juce::Justification::centred);
     }
 }
 

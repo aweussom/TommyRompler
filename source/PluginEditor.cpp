@@ -174,7 +174,7 @@ void PluginEditor::paint (juce::Graphics& g)
     g.fillRect (0, 0, getWidth(), kHeader - 8);
     g.setColour (tw::colours::text);
     g.setFont (juce::FontOptions (22.0f, juce::Font::bold));
-    g.drawText ("TommyRompler", kMargin, 12, 300, 30, juce::Justification::centredLeft);
+    g.drawText ("Wrompler", kMargin, 12, 300, 30, juce::Justification::centredLeft);
     g.setColour (tw::colours::dim);
     g.setFont (juce::FontOptions (tw::readable (12.0f)));
     g.drawText ("Parts", parts_.getX() - 48, 16, 44, 26, juce::Justification::centredRight);

@@ -13,7 +13,7 @@ target_compile_options(SamplerEngine PRIVATE /utf-8 /W4 /arch:AVX2 /fp:precise)
 target_compile_definitions(SamplerEngine PRIVATE _USE_MATH_DEFINES NOMINMAX JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
 target_link_libraries(SamplerEngine PRIVATE juce::juce_audio_formats juce::juce_recommended_config_flags)
 
-juce_add_plugin(TommyRompler PRODUCT_NAME "TommyRompler" COMPANY_NAME "Aweussom" BUNDLE_ID "com.aweussom.TommyRompler"
+juce_add_plugin(TommyRompler PRODUCT_NAME "Wrompler" COMPANY_NAME "Aweussom" BUNDLE_ID "com.aweussom.TommyRompler"
   PLUGIN_MANUFACTURER_CODE Awsm PLUGIN_CODE TmSm FORMATS VST3 Standalone VST3_CATEGORIES Instrument Sampler
   IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE IS_MIDI_EFFECT FALSE EDITOR_WANTS_KEYBOARD_FOCUS FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
 
@@ -54,14 +54,14 @@ add_custom_command(TARGET TommyRompler_VST3 POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E rm -f "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/library/made"
   # the kit table for hosts that split a drum part (JJazzLab: kit pieces to a GM-mapped drum plug-in, the rest here); read at run time
   COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/docs/kit-keys.tsv"
-    "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/TommyRompler-kit-keys.tsv" VERBATIM)
+    "$<TARGET_FILE_DIR:TommyRompler_VST3>/../Resources/Wrompler-kit-keys.tsv" VERBATIM)
 
 include(FetchContent)
 FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.8.1 GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(Catch2)
 add_executable(Tests tests/EngineTests.cpp "${TOMMY_COMMON}/tests/Main.cpp")
 target_link_libraries(Tests PRIVATE Plugin Catch2::Catch2)
-target_compile_definitions(Tests PRIVATE JucePlugin_Name="TommyRompler" JUCE_STANDALONE_APPLICATION=0 JUCE_MODAL_LOOPS_PERMITTED=1
+target_compile_definitions(Tests PRIVATE JucePlugin_Name="Wrompler" JUCE_STANDALONE_APPLICATION=0 JUCE_MODAL_LOOPS_PERMITTED=1
   TOMMYROMPLER_SHIPPED="${gm_library}")
 add_dependencies(Tests gm_library)
 add_dependencies(TommyRompler_VST3 rompler) # built with the plug-in

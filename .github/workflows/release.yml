@@ -1,4 +1,4 @@
-# Builds TommyRompler on GitHub with TommyCommon's workflow: a tag v1.2.3 makes that release; "Run workflow" only builds, to try.
+# Builds TommyRompler on GitHub with Wcommon's workflow: a tag v1.2.3 makes that release; "Run workflow" only builds, to try.
 # The library inside the plug-in is made while building, from the Discord SFZ GM Bank and the VSCO 2 CE folders the maps use
 # (tools/make_gm_pack.py; Python and ffmpeg): nothing of them is kept in this repository.
 name: release
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 jobs:
   plugin:
-    uses: aweussom/TommyCommon/.github/workflows/plugin.yml@main
+    uses: aweussom/Wcommon/.github/workflows/plugin.yml@main
     with:
       folder: sampler/TommyRompler
       python: true

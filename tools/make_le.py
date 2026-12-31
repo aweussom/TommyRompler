@@ -8,7 +8,7 @@ pointing at them, other files are copied. Run it again after the library grows: 
 folder that the library no longer has are removed.
 
 Mono: a sample whose side (L-R)/2 is more than --mono-below dB under its mid (L+R)/2 is made mono, as the mid (TommyRompler plays a
-mono sample on both sides). Kits (a folder under genos-sett) get --kits-q: cymbals and hi-hats show lossy coding first (pre-echo).
+mono sample on both sides). Kits (a folder under genos-sett, or a voice folder of a drum bank) get --kits-q: cymbals and hi-hats show lossy coding first (pre-echo).
 --keep: what lies under a folder of this name is copied as it is, and so is an SFZ that plays from it (percussion, say).
 Voices are mono (the user, 2026-12-30: heard, the width has no musical meaning): a folder named msb-lsb-program-name that is not a drum
 kit is made mono, and if it was stereo its .sfz asks TommyRompler for width again (x_width, x_dimension; recipe() says which). Kits stay
@@ -47,15 +47,17 @@ def frames(path):
 VOICE = re.compile(r"^(\d{3})-\d{3}-(\d{3})-(.+)$")
 FULL, WIDE, BRASS = (0.45, 1.0), (0.9, 0.0), (0.9, 0.15)  # (x_width, x_dimension), as the user chose them by ear (2026-12-30)
 NONE = (0, 0)  # bass stays plain mono
+DRUM_BANKS = (120, 126, 127)  # GM2/GS/XG drum kits: stereo, coded as kits
 # stays stereo: soft by up to 5.7 dB on some keys and strengths in mono, which one level cannot mend (measured; the user, 2026-12-30)
-STEREO = {"008-000-005-DistortionGuitar"}
+# Marimba the same: -9 to 0 dB from key to key in mono (measured, 2026-12-31)
+STEREO = {"008-000-005-DistortionGuitar", "000-000-012-Marimba"}
 
 
 def recipe(folder):
     """(x_width, x_dimension) for a voice's folder; None for what is not a voice or is a drum kit: left as it is. Dimension is not for
     piano or solo instruments, only a little for brass, and bass gets nothing at all; the name decides before the program does."""
     m = VOICE.match(folder)
-    if not m or int(m[1]) in (126, 127) or folder in STEREO:
+    if not m or int(m[1]) in DRUM_BANKS or folder in STEREO:
         return None
     program, name = int(m[2]), m[3]
     has = lambda words: re.search(words, name, re.IGNORECASE)
@@ -289,7 +291,8 @@ def main():
             dst = o.le / rel.with_suffix(".ogg")
             wanted.add(dst)
             if not dst.exists() or dst.stat().st_mtime < f.stat().st_mtime or voice_of(rel) in changed:
-                kit = "genos-sett" in rel.parts or "Drums" in rel.parts
+                bank = VOICE.match(rel.parts[0])
+                kit = "genos-sett" in rel.parts or "Drums" in rel.parts or bool(bank) and int(bank[1]) in DRUM_BANKS
                 work.append((f, dst, o.kits_q if kit else o.voices_q, voice_of(rel) is not None))
         else:
             dst = o.le / rel

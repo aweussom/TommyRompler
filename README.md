@@ -1,7 +1,7 @@
 # Wrompler
 
-**[Download Wrompler for Windows (TommyRompler-Setup.exe)](https://github.com/aweussom/Wrompler/releases/latest/download/TommyRompler-Setup.exe)**,
-or [all the W instruments at once](https://github.com/aweussom/Wcommon/releases/latest/download/TommyInstruments-Setup.exe) (a small installer that lets you tick the ones you want and fetches them).
+**[Download Wrompler for Windows (Wrompler-Setup.exe)](https://github.com/aweussom/Wrompler/releases/latest/download/Wrompler-Setup.exe)**,
+or [all the W instruments at once](https://github.com/aweussom/Wcommon/releases/latest/download/W-Instruments-Setup.exe) (a small installer that lets you tick the ones you want and fetches them).
 Windows 10 or 11, 64-bit; it installs the VST3 plug-in where every host looks for it, with a complete General MIDI set inside (about
 600 MB of free samples), so it plays out of the box. Windows may say the installer is from an unknown publisher (it is not code-signed):
 click *More info*, then *Run anyway*. Uninstall it under *Settings > Apps*.
